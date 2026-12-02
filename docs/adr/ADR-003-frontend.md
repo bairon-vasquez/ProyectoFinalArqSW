@@ -6,7 +6,7 @@
 | Autor | Bairon Vásquez |
 | Fecha | 27/11/2026 |
 | Aprobación de arquitectura | Sergio Velásquez (gerente de desarrollo), aprobado |
-| Relacionados | [ADR-001](ADR-001-estilo-arquitectonico.md) (estilo hexagonal), [ADR-002](ADR-002-backend.md) (API REST con FastAPI y OpenAPI), `vision.md` (RT-02, RT-06, RT-07, RT-11, OB-02, R-01) |
+| Relacionados | [ADR-001](ADR-001-estilo-arquitectonico.md) (estilo hexagonal), [ADR-002](ADR-002-backend.md) (API REST con FastAPI y OpenAPI), `vision.md` (RT-02, RT-06, RT-07, RT-11, OB-02) |
 
 ## 1. Contexto
 
@@ -20,7 +20,6 @@ El frontend debe cumplir lo siguiente:
 - Mantener separadas las dos partes del producto.
 - Consumir la API REST del backend, cuyo contrato documenta FastAPI con OpenAPI ([ADR-002](ADR-002-backend.md)).
 - Poder instalarse y ejecutarse desde cero siguiendo el README (RT-11).
-- Entregarse en el plazo del enunciado con 3 personas (R-01).
 
 ## 2. Drivers de decisión
 
@@ -35,7 +34,7 @@ El frontend debe cumplir lo siguiente:
 
 El conocimiento previo del equipo se registra como **factor adicional** (fila C7 de la comparación y punto 7 de la decisión). No es un driver y no decide por sí solo.
 
-*Los ID C1 a C6 son locales a este ADR: [drivers.md](../drivers.md) ya existe y no incluye estos criterios [NECESITA ACLARACIÓN: ¿se incorporan a `drivers.md` o se mantienen locales a cada ADR?].*
+*Los ID C1 a C6 son locales a este ADR: [drivers.md](../drivers.md) ya existe y no incluye estos criterios; se mantienen locales a cada ADR (decisión del 2026-12-02).*
 
 ## 3. Alternativas consideradas
 
@@ -62,14 +61,14 @@ Escala: **Alto** = favorece el driver; **Medio** = lo permite con disciplina o c
 | C3. Módulos `admin/` y `comprador/` | **Alto.** Dos rutas raíz con carga diferida (`loadChildren`) y una estructura de carpetas que propone la CLI | **Medio.** Se separa con carpetas de plantillas y routers de FastAPI, por convención y sin una herramienta que la imponga | **Medio.** Se separa con carpetas y rutas por convención; el equipo debe definir la estructura |
 | C4. Consumo de la API (CORS y contrato) | **Alto.** `HttpClient` tipado, proxy de desarrollo (`proxy.conf.json`) que evita CORS al desarrollar, y cliente generable desde el OpenAPI. En ejecución normal el backend necesita CORS para el origen del frontend | **Medio.** No hay CORS porque comparten origen, pero nadie consume el contrato OpenAPI: la API REST que el [ADR-002](ADR-002-backend.md) documenta queda sin consumidor | **Alto.** Equivale a Angular, pero el cliente HTTP y el manejo de estado del servidor son decisiones adicionales |
 | C5. Imagen del QR | **Alto.** Una etiqueta `img` con la URL del endpoint o con una imagen incrustada (data URL) | **Alto.** Igual: la plantilla incluye la etiqueta `img` | **Alto.** Igual que Angular |
-| C6. Instalación desde cero con el README | **Medio.** Segundo proyecto con Node `<versión>` y Angular CLI `<versión>` [NECESITA ACLARACIÓN: ¿qué versiones de Node y de Angular CLI se fijan? El enunciado no las define y no las fijé por el equipo] | **Alto.** Sin Node: `jinja2` es una dependencia más del backend y se instala con un solo gestor | **Medio.** Segundo proyecto con Node `<versión>` y su gestor de paquetes; no requiere CLI global, pero sí un empaquetador |
-| C7. Conocimiento del equipo (factor, no driver) | Dato pendiente [NECESITA ACLARACIÓN: ¿cuántos integrantes han usado Angular?] | Dato pendiente [NECESITA ACLARACIÓN: ¿cuántos han usado Jinja2?] | Dato pendiente [NECESITA ACLARACIÓN: ¿cuántos han usado React?] |
+| C6. Instalación desde cero con el README | **Medio.** Segundo proyecto con Node 22 LTS y Angular CLI 21 | **Alto.** Sin Node: `jinja2` es una dependencia más del backend y se instala con un solo gestor | **Medio.** Segundo proyecto con Node 22 LTS y su gestor de paquetes; no requiere CLI global, pero sí un empaquetador |
+| C7. Conocimiento del equipo (factor, no driver) | Dato personal, no condiciona la decisión | Dato personal, no condiciona la decisión | Dato personal, no condiciona la decisión |
 
 ### Argumentos por alternativa
 
 - **A1** cumple C2, C3 y C4 con las herramientas que trae. Su costo es C6: un segundo proyecto con Node y Angular CLI.
 - **A2** es la más simple de instalar y de construir (C1, C6), pero deja la lógica de presentación dentro del proceso del núcleo (C2) y no consume la API REST del [ADR-002](ADR-002-backend.md) (C4). La separación entre el núcleo y su adaptador de entrada pasa a depender de la disciplina del equipo.
-- **A3** cumple C2 y C4 igual que A1. Pierde frente a A1 en C3 y en el trabajo de integración: el equipo debe elegir y mantener el enrutamiento, los formularios y el cliente HTTP (R-01).
+- **A3** cumple C2 y C4 igual que A1. Pierde frente a A1 en C3 y en el trabajo de integración: el equipo debe elegir y mantener el enrutamiento, los formularios y el cliente HTTP.
 
 ## 5. Decisión
 
@@ -81,9 +80,9 @@ Razones, ligadas a los drivers:
 2. **C3 y RT-06:** `admin/` y `comprador/` son dos rutas raíz con carga diferida, y la CLI impone la estructura de carpetas. La separación de las dos partes del producto queda en la herramienta y no solo en una convención.
 3. **C4:** Angular consume el contrato OpenAPI que genera FastAPI ([ADR-002](ADR-002-backend.md), C3). `HttpClient` y los tipos de TypeScript permiten reflejar los endpoints en el frontend, y el proxy de desarrollo evita CORS al programar.
 4. **C1 y C5:** las tres alternativas cubren las pantallas y el QR, por lo que estos drivers no desempatan. Como el diseño visual no se evalúa (RT-06), no se añade una biblioteca de componentes visuales.
-5. **Angular frente a React:** Angular trae enrutamiento, formularios y cliente HTTP. Con 3 personas y 2 semanas (R-01), esto evita decisiones de bibliotecas que React deja abiertas.
+5. **Angular frente a React:** Angular trae enrutamiento, formularios y cliente HTTP. Esto evita decisiones de bibliotecas que React deja abiertas.
 6. **Costo aceptado:** Jinja2 gana en C6, porque instalar un solo proyecto es más simple. El equipo acepta el costo de un segundo proyecto a cambio de C2, C3 y C4, y lo mitiga con el README (sección 6).
-7. **Factor adicional, no único:** el equipo conoce Angular [NECESITA ACLARACIÓN: ¿cuántos integrantes ya han usado Angular? Este dato no está en el enunciado ni en `vision.md`]. Reduce el riesgo de plazo, pero la decisión se sostiene sin él por las razones 1 a 6.
+7. **Factor adicional, no único:** la experiencia previa de cada integrante con Angular es un dato personal y no condiciona la decisión. La decisión se sostiene sin él por las razones 1 a 6.
 
 ## 6. Consecuencias
 

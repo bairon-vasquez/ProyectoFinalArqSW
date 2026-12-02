@@ -5,7 +5,7 @@
 | Estado | Aceptado |
 | Autor | Bairon Vásquez |
 | Fecha | 27/11/2026 |
-| Aprobación de arquitectura | Sergio Velásquez (gerente de desarrollo) [NECESITA ACLARACIÓN: según `normas.md` en arquitectura decide Sergio; ¿ya aprobó esta decisión para dejarla en estado Aceptado?] |
+| Aprobación de arquitectura | Sergio Velásquez (gerente de desarrollo) (la revisión de Sergio se registra en el pull request que incorpora este ADR) |
 | Relacionados | [ADR-001](ADR-001-estilo-arquitectonico.md) (estilo hexagonal), [ADR-002](ADR-002-backend.md) (backend), `vision.md` (RT-02, RT-04, S-14, OB-04, R-04), `drivers.md` (EAC-04, PA-04, PA-07, CU-09), issue TEC-03 |
 
 ## 1. Contexto
@@ -30,9 +30,8 @@ Si el núcleo leyera la hora del sistema, demostrar estas reglas obligaría a es
 | C3 | Elegir el reloj por configuración, sin editar código | RT-04, PA-04 |
 | C4 | Una hora única y consistente en cada operación, en America/Bogota | S-14, R-04 |
 | C5 | Que el control del tiempo no se pueda usar por error ni por abuso en operación normal | Preocupación derivada de la decisión (el reloj controlable altera reglas de negocio) |
-| C6 | Poco código adicional, por el plazo de 2 semanas con 3 personas | RT-10, R-01 |
 
-*Los ID C1 a C6 son locales a este ADR. Cuando `drivers.md` los incorpore, deben reemplazarse por sus ID [NECESITA ACLARACIÓN: ¿qué ID tendrán estos drivers en `drivers.md`?].*
+*Los ID C1 a C5 son locales a este ADR. Cuando `drivers.md` los incorpore, deben reemplazarse por sus ID (por ahora no se incorporan a `drivers.md`).*
 
 ## 3. Alternativas consideradas
 
@@ -59,24 +58,23 @@ Escala: **Alto** = favorece el driver; **Medio** = lo permite con disciplina o c
 | C3. Selección por configuración | **Bajo.** No hay nada que elegir | **Alto.** La variable `RELOJ` del `.env` elige el adaptador en la raíz de composición | **Bajo.** No hay un adaptador intercambiable; el cambio de hora sería una decisión de cada adaptador de entrada |
 | C4. Hora única y zona America/Bogota | **Bajo.** Cada llamada lee un instante distinto y la zona depende de la máquina | **Alto.** Un solo origen del tiempo; `RelojSistema` entrega la hora con zona de America/Bogota y un caso de uso puede consultarla una vez y reutilizarla | **Medio.** Hay una hora por solicitud, pero cada adaptador debe aplicar la zona por su cuenta |
 | C5. Sin uso indebido del control del tiempo | **Alto.** No hay control del tiempo que usar mal | **Medio.** Con `RELOJ` en modo sistema no existe el control; en modo controlable se debe limitar al modo demo (sección 5) | **Bajo.** Si la API recibe la hora del cliente, cualquiera podría enviar una hora falsa y saltarse el cierre de la venta |
-| C6. Poco código | **Alto.** Una línea | **Medio.** Un puerto y dos adaptadores pequeños, más pasar el reloj a los casos de uso | **Medio.** Un parámetro más en cada caso de uso y en cada llamada |
 
 ### Argumentos por alternativa
 
-- **A1** es la más simple (C6), pero incumple C1, C2, C3 y C4, y contradice RT-04. No es viable.
-- **A2** cumple C1 a C4. Su costo es C6 y el riesgo de C5, que se acota con la regla de modo demo (sección 5).
+- **A1** es la más simple, pero incumple C1, C2, C3 y C4, y contradice RT-04. No es viable.
+- **A2** cumple C1 a C4. Su riesgo está en C5, que se acota con la regla de modo demo (sección 5).
 - **A3** aleja la lectura de la hora del núcleo, pero no cumple RT-04 (no hay puerto) y deja sin dueño al vencimiento por el reloj. Añade el riesgo de C5.
 
 ## 5. Decisión
 
 El equipo adopta la **alternativa A2: un puerto Reloj en el núcleo con dos adaptadores**.
 
-1. **Puerto:** vive en `src/backend/nucleo/puertos/`. Su operación entrega el instante actual con zona horaria. Los casos de uso lo reciben por su constructor y no leen la hora de ninguna otra forma.
+1. **Puerto:** vive en `src/backend/nucleo/puertos/salida/`. Su operación entrega el instante actual con zona horaria. Los casos de uso lo reciben por su constructor y no leen la hora de ninguna otra forma.
 2. **Adaptadores:** `RelojSistema` y `RelojControlable`, en `src/backend/adaptadores/salida/reloj/`.
-3. **Elección:** la variable **`RELOJ`** del `.env` elige el adaptador; la raíz de composición lo construye al arrancar. Cambiar de reloj no edita código. `RELOJ` admite `sistema` y `controlable` ([.env.example](../../.env.example)) [NECESITA ACLARACIÓN: ¿qué pasa si falta `RELOJ`? El ADR-005 solo fija que el backend no arranca si faltan `PASARELA_PAGO`, `MENSAJERIA` o `SIA`; es la preocupación PA-04].
+3. **Elección:** la variable **`RELOJ`** del `.env` elige el adaptador; la raíz de composición lo construye al arrancar. Cambiar de reloj no edita código. `RELOJ` admite `sistema` y `controlable` ([.env.example](../../.env.example)) (decisión: si falta `RELOJ` o tiene un valor no válido, el backend no arranca y muestra los valores válidos, igual que con las otras variables del ADR-005).
 4. **Solo en modo demo:** el `RelojControlable` se adelanta únicamente cuando `RELOJ` lo selecciona, es decir, en modo demo. Con `RelojSistema` no hay forma de modificar el tiempo (C5).
-5. **Cómo se adelanta el reloj en la demostración:** [NECESITA ACLARACIÓN: ¿se adelanta desde un endpoint de administración o desde un script? El endpoint es lo más simple porque el reloj vive en el proceso de la API y lo comparte con los casos de uso. Un script corre en otro proceso, así que el reloj tendría que guardar su estado fuera de la memoria (un archivo o la base de datos). Cualquiera de las dos debe existir solo en modo demo].
-6. **Cómo se resuelve el vencimiento de 10 minutos:** [NECESITA ACLARACIÓN: ¿tarea programada cada N segundos, evaluación al consultar o pagar, o ambas? Ver la sección 5.1].
+5. **Cómo se adelanta el reloj en la demostración:** **Decisión:** desde un endpoint de administración que solo se registra cuando `RELOJ=controlable`; con `RELOJ=sistema` la ruta no existe.
+6. **Cómo se resuelve el vencimiento de 10 minutos:** **Decisión:** V3, tarea periódica más evaluación al consultar o pagar (ver la sección 5.1).
 
 ### 5.1 Opciones para el vencimiento (PA-07), para decidir
 
@@ -88,7 +86,7 @@ El cupo disponible es el aforo menos las boletas pagadas y las reservas **vigent
 | V2. Tarea programada cada N segundos | Una tarea periódica marca como vencidas las reservas cuyo plazo pasó, con la hora del puerto Reloj | Tras adelantar el reloj hay que esperar hasta N segundos reales al siguiente ciclo (EAC-04 propone no esperar más de 1 minuto real) |
 | V3. Ambas | La evaluación asegura la corrección en cada consulta; la tarea mantiene el estado y dispara lo que depende del vencimiento | Libera al instante y además deja el estado al día |
 
-La recomendación del líder es **V3**: V1 da corrección exacta (reserva vigente a los 9:59 y vencida a los 10:00 según EAC-04) y respuesta inmediata en la demostración, y V2 cubre el estado de las reservas que nadie consulta. Queda como recomendación hasta que el equipo fije N [NECESITA ACLARACIÓN: ¿cada cuántos segundos corre la tarea? El enunciado no lo define].
+La recomendación del líder es **V3**: V1 da corrección exacta (reserva vigente a los 9:59 y vencida a los 10:00 según EAC-04) y respuesta inmediata en la demostración, y V2 cubre el estado de las reservas que nadie consulta. Se adopta V3 con N = 30 segundos.
 
 Con cualquiera de las opciones, el ritmo de la tarea se mide en tiempo real, pero la hora con la que decide qué reservas vencieron siempre viene del puerto Reloj.
 
