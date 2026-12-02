@@ -58,5 +58,5 @@ La consulta es de solo lectura: no reserva, no bloquea cupo y no cambia ningún 
 
 | ID | Tema | Decisión provisional |
 |---|---|---|
-| P-01 | Evento cuya hora de inicio ya pasó | Provisional: no aparece, como dice la [vista lógica](../../docs/vistas/01-logica.md) ("estado PUBLICADO y venta abierta"). El enunciado solo dice que desde esa hora no se aceptan reservas ni pagos [NECESITA ACLARACIÓN: ¿un evento ya iniciado sigue en la cartelera sin poder reservarse, o desaparece?] |
-| P-02 | Orden de la lista | Propuesta: por fecha y hora de inicio, el más próximo primero. El enunciado no define orden [NECESITA ACLARACIÓN: ¿se confirma ese orden?] |
+| P-01 | Evento cuya hora de inicio ya pasó | Provisional: no aparece, como dice la [vista lógica](../../docs/vistas/01-logica.md) ("estado PUBLICADO y venta abierta"). El enunciado solo dice que desde esa hora no se aceptan reservas ni pagos Decisión: desaparece de la cartelera |
+| P-02 | Orden de la lista | Propuesta: por fecha y hora de inicio, el más próximo primero. El enunciado no define orden. Confirmado. |
