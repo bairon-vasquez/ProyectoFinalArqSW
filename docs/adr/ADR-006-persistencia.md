@@ -178,13 +178,15 @@ El script (`src/backend/scripts/`) usa **los mismos repositorios y la misma `Uni
 - **EAC-05:** dos intentos simultáneos de pagar la misma reserva producen un solo pago activo; el segundo recibe el rechazo de RN-06.
 - **Regla de dependencia:** la búsqueda de imports del [checklist](../equipo/checklist-revision.md) devuelve vacío para `sqlalchemy` en `src/backend/nucleo/`.
 
-## Qué debe confirmarse tras la clase de arquitectura hexagonal
+## Qué debía confirmarse tras la clase de arquitectura hexagonal
 
-| # | Qué confirmar | Opción propuesta |
+Revisado y aprobado el 03/12/2026 por Sergio Velásquez (gerente de desarrollo).
+
+| # | Qué confirmar | Decisión |
 |---|---|---|
-| 1 | Puertos como clase abstracta o `Protocol` (punto 1 del ADR-005) | Clase abstracta (`abc.ABC`) |
-| 2 | Dónde vive el puerto `UnidadDeTrabajo` | En `repositorios.py`: resuelto en la vista de desarrollo |
-| 3 | Estado `INICIADO` del pago, previo a la llamada a la pasarela | Aceptarlo; es lo que hace posible impedir el doble pago antes de cobrar |
-| 4 | Bloqueo por comprador para el límite de 4 boletas (RN-04) | Sí: el comprador tiene fila propia (resuelto en la vista de desarrollo) |
-| 5 | Aprobación de Sergio Velásquez como gerente de desarrollo (`normas.md`, sección 3) | Pendiente: este ADR se marcó Aceptado según lo pedido por el equipo |
-| 6 | Si este ADR sigue válido en caso de que ADR-001 cambie a Clean Architecture | Sí: los repositorios pasan a ser gateways y el resto se mantiene |
+| 1 | Puertos como clase abstracta o `Protocol` (punto 1 del ADR-005) | **Decidido:** clase abstracta (`abc.ABC`) |
+| 2 | Dónde vive el puerto `UnidadDeTrabajo` | **Decidido:** en `repositorios.py` ([vista de desarrollo](../vistas/03-desarrollo.md)) |
+| 3 | Estado `INICIADO` del pago, previo a la llamada a la pasarela | **Decidido (02/12/2026):** se acepta; es lo que impide el doble pago antes de cobrar. El caso de un pago que queda `INICIADO` sin resultado es la DT-02 |
+| 4 | Bloqueo por comprador para el límite de 4 boletas (RN-04) | **Decidido:** sí; el comprador tiene fila propia ([vista de desarrollo](../vistas/03-desarrollo.md)) |
+| 5 | Aprobación de Sergio Velásquez como gerente de desarrollo (`normas.md`, sección 3) | **Aprobado** en el PR #13 (03/12/2026) y confirmado en esta revisión |
+| 6 | Si este ADR sigue válido en caso de que ADR-001 cambie a Clean Architecture | **No aplica:** el ADR-001 se aceptó con arquitectura hexagonal el 03/12/2026 |
