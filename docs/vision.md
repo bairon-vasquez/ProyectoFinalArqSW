@@ -70,20 +70,20 @@ Las pone el docente y no se negocian. Las tecnologías concretas **no** son rest
 
 ### Supuestos
 
-Todos se validan con el docente. Los que dicen *provisional* son decisiones nuestras mientras tanto.
+Todos se validan con el docente. S-05, S-11 y S-12 quedaron validados el 03/12/2026 con la decisión que el equipo había propuesto.
 
 - **S-01. Volumen.** El sistema se dimensiona para una demostración.
 - **S-02. Concurrencia.** Varios compradores compiten por el último cupo y nunca se supera. Falta definir cuántos.
 - **S-03. Acceso del organizador.** Hay al menos un organizador, cargado por el script. El mecanismo de acceso se decide en un ADR.
 - **S-04. Datos del SIA.** Con un documento, el SIA responde si es estudiante, egresado, ambos o ninguno. Nada más.
-- **S-05. SIA sin respuesta** (o documento no encontrado). *Provisional:* se cobra tarifa de público general y se avisa antes de pagar.
+- **S-05. SIA sin respuesta** (o documento no encontrado). *Decisión validada con el docente (03/12/2026):* se cobra tarifa de público general y se avisa antes de pagar.
 - **S-06. Sistemas externos.** Valen adaptadores simulados, como los define el enunciado.
 - **S-07. Notificaciones.** El adaptador de mensajería decide si usa correo o celular.
 - **S-08. Borrador.** El organizador puede editar un evento mientras esté en borrador.
 - **S-09. Reembolso.** La pasarela permite reembolsar un pago aprobado.
 - **S-10. Comprador.** El número de documento lo identifica para el máximo de 4 boletas y el descuento.
-- **S-11. Pago pendiente de un evento cancelado.** *Provisional:* si la confirmación llega después de cancelar, se reembolsa y se avisa.
-- **S-12. Confirmación tardía con más de 4 boletas.** *Provisional:* si confirmar deja al comprador con más de 4 en el evento, se reembolsa y se avisa.
+- **S-11. Pago pendiente de un evento cancelado.** *Decisión validada con el docente (03/12/2026):* si la confirmación llega después de cancelar, se reembolsa y se avisa.
+- **S-12. Confirmación tardía con más de 4 boletas.** *Decisión validada con el docente (03/12/2026):* si confirmar deja al comprador con más de 4 en el evento, se reembolsa y se avisa.
 - **S-13. Redondeo.** Los montos son pesos enteros, redondeados al peso.
 - **S-14. Zona horaria.** El vencimiento y el cierre de venta usan la hora de America/Bogota, que entrega el puerto Reloj.
 

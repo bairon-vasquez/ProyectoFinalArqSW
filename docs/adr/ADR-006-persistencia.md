@@ -165,7 +165,7 @@ El script (`src/backend/scripts/`) usa **los mismos repositorios y la misma `Uni
 - El mapeo entre dominio y modelos duplica estructuras y hay que mantenerlas alineadas. Es el costo de RT-02 y se acepta.
 - Una operación que cambie el cupo y olvide el bloqueo rompe la garantía. Mitigación: el orden de bloqueos y el paso 2-3 están en este ADR; el revisor lo comprueba en cada pull request ([checklist](../equipo/checklist-revision.md)); el escenario de concurrencia está en `validacion.md`.
 - Con el bloqueo por localidad, un evento con una sola localidad muy pedida procesa sus reservas una tras otra. Para el volumen de demostración (S-01) se acepta.
-- Si el proceso se cae entre la transacción 1 y la 2, el pago queda `INICIADO` sin resultado. No se cobra dos veces, porque el índice bloquea un segundo intento, pero el estado no se resuelve solo (decisión: no se resuelve automáticamente; queda como deuda técnica DT-02 en `arquitectura.md`).
+- Si el proceso se cae entre la transacción 1 y la 2, el pago queda `INICIADO` sin resultado. No se cobra dos veces, porque el índice bloquea un segundo intento, pero el estado no se resuelve solo. **Decisión (03/12/2026):** al vencer la reserva, `VencerReservas` (CU-09) libera el cupo, marca el pago `RECHAZADO` con el motivo "sin respuesta de la pasarela" y notifica al comprador. No se vuelve a consultar a la pasarela. Queda como DT-02 en `arquitectura.md`.
 - Los nombres de los métodos de los repositorios son ilustrativos hasta que se escriban los `plan.md`; los de los repositorios y los archivos de `persistencia/` están en la vista de desarrollo.
 
 **Riesgos aceptados**

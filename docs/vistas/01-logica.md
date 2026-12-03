@@ -138,7 +138,7 @@ stateDiagram-v2
     state "Pago" as P {
         [*] --> INICIADO : antes de llamar a la pasarela (ADR-006)
         INICIADO --> APROBADO
-        INICIADO --> RECHAZADO
+        INICIADO --> RECHAZADO : error o sin respuesta al vencer la reserva (DT-02)
         INICIADO --> PENDIENTE
         PENDIENTE --> APROBADO : notificación (CU-10)
         PENDIENTE --> RECHAZADO : notificación (CU-10)
