@@ -1,63 +1,67 @@
 # Roles del equipo LasPalomas (modelo TSPi)
 
-**Integrantes:** Bairon Vásquez, Sergio Velásquez, Mariana García
+**Integrantes:** Bairon Vásquez, Sergio Velásquez y Mariana García
 
 ## 1. Asignación actual
 
-| Rol | Responsable | Fecha de rotación |
-|---|---|---|
-| Líder de equipo | Bairon Vásquez | Sin rotación prevista |
-| Gerente de soporte | Bairon Vásquez | Sin rotación prevista |
-| Gerente de desarrollo | Sergio Velásquez | Sin rotación prevista |
-| Gerente de planeación | Mariana García | Sin rotación prevista |
-| Gerente de calidad y proceso | Mariana García | Sin rotación prevista |
+- **Líder de equipo:** Bairon Vásquez.
+- **Gerente de soporte:** Bairon Vásquez.
+- **Gerente de desarrollo:** Sergio Velásquez.
+- **Gerente de planeación:** Mariana García.
+- **Gerente de calidad y proceso:** Mariana García.
+
+No hay rotaciones previstas.
 
 ## 2. Justificación de la doble asignación
 
-- El enunciado prevé equipos de 5 personas, con un rol TSPi por integrante. En equipos de menos de 5, una persona asume el rol que elija y, además, el de gerente de soporte, y `roles.md` debe dejar explícita la doble asignación.
-- Con 3 personas hay 5 roles por cubrir, así que hay **dos dobles**:
-  - Bairon: Líder de equipo + Gerente de soporte (la doble que prevé el enunciado).
-  - Mariana: Gerente de planeación + Gerente de calidad y proceso.
-- Sergio queda **solo como Gerente de desarrollo**. Así, quien custodia la arquitectura no concentra otros roles, y sus planes y documentos los revisa otra persona (sección 4).
-- La doble de Mariana va más allá de lo que dice el enunciado literalmente; el equipo la confirmó con el docente el **[NECESITA ACLARACIÓN: ¿qué fecha se confirmó con el docente?]**.
+El enunciado piensa en equipos de 5, con un rol por persona. Si el equipo es más pequeño, alguien suma el rol de soporte, y eso debe quedar escrito aquí. Somos 3 para 5 roles, así que hay **dos dobles**:
+
+- **Bairon:** líder y soporte. Es la doble que prevé el enunciado.
+- **Mariana:** planeación y calidad.
+
+**Sergio** queda solo como gerente de desarrollo. Así quien cuida la arquitectura no acumula otros roles, y sus planes y documentos los revisa otra persona (sección 4).
+
+La doble de Mariana va más allá de lo que dice el enunciado, así que falta que el docente la confirme. La fecha de confirmación se anotará aquí.
 
 ## 3. Responsabilidades por rol y evidencia en el repositorio
 
-Las responsabilidades y evidencias son las que fija el enunciado.
+Son las que fija el enunciado.
 
-| Rol | Responsable | Responsabilidad | Evidencia en el repositorio |
-|---|---|---|---|
-| Líder de equipo | Bairon Vásquez | Convoca las ceremonias; es el interlocutor ante el docente | Actas de planeación y de revisión en `docs/ceremonias/iteracion-01/` y `docs/ceremonias/iteracion-02/` |
-| Gerente de desarrollo | Sergio Velásquez | Custodia visión, drivers, ADR, vistas y arquitectura; aprueba cada `plan.md` frente a la arquitectura | `vision.md`, `drivers.md`, `docs/adr/`, `docs/vistas/`, `arquitectura.md`; aprobación de los `plan.md` en los pull requests |
-| Gerente de planeación | Mariana García | Administra el tablero, la capacidad y la selección de ítems; compara lo planeado con lo real en cada revisión | Tablero de GitHub Projects al día; capacidad y comparación planeado vs. real en las actas de revisión |
-| Gerente de calidad y proceso | Mariana García | Mantiene la lista de verificación de revisión de código; vigila la regla de dependencia en cada pull request; revisa los `validacion.md`; modera las retrospectivas | Lista de verificación de revisión; revisiones de pull requests; revisión de los `validacion.md`; actas de retrospectiva |
-| Gerente de soporte | Bairon Vásquez | Administra el repositorio, las ramas y los permisos; mantiene el README, la configuración de adaptadores y el script de datos de demostración | `README.md`, ramas y permisos del repositorio, archivo de configuración de adaptadores (`.env`), script de datos de demostración |
+### Líder de equipo (Bairon)
+- **Hace:** convoca las ceremonias y habla con el docente.
+- **Evidencia:** actas de planeación y revisión en `docs/ceremonias/iteracion-01/` y `iteracion-02/`.
+
+### Gerente de desarrollo (Sergio)
+- **Hace:** cuida visión, drivers, ADR, vistas y arquitectura, y aprueba cada `plan.md` frente a la arquitectura.
+- **Evidencia:** esos documentos y la aprobación de los `plan.md` en los pull requests.
+
+### Gerente de planeación (Mariana)
+- **Hace:** administra el tablero, la capacidad y la selección de ítems, y compara lo planeado con lo real en cada revisión.
+- **Evidencia:** el tablero de GitHub Projects al día y la comparación en las actas de revisión.
+
+### Gerente de calidad y proceso (Mariana)
+- **Hace:** mantiene la lista de verificación, vigila la regla de dependencia en cada pull request, revisa los `validacion.md` y modera las retrospectivas.
+- **Evidencia:** la [lista de verificación](checklist-revision.md), las revisiones de pull requests y de `validacion.md`, y las actas de retrospectiva.
+
+### Gerente de soporte (Bairon)
+- **Hace:** administra el repositorio, las ramas y los permisos, y mantiene el README, la configuración de adaptadores y el script de datos de demostración.
+- **Evidencia:** `README.md`, ramas y permisos, el archivo `.env` de ejemplo y el script.
 
 ## 4. Revisión cruzada
 
-| Artefacto | Autor | Revisor o aprobador |
-|---|---|---|
-| `plan.md` (cada uno, frente a la arquitectura) | Todos | Sergio aprueba |
-| `spec.md`, `tasks.md`, `validacion.md` y `plan.md` | Sergio | Mariana revisa |
-| `spec.md` y `validacion.md` | Mariana | Sergio revisa |
-| `tasks.md` | Mariana | Bairon revisa |
-| `spec.md`, `tasks.md` y `validacion.md` | Bairon | [NECESITA ACLARACIÓN: ¿quién revisa los `spec.md` y `tasks.md` de Bairon? Por el rol de calidad, Mariana revisa sus `validacion.md`] |
+- **`plan.md`:** Sergio los aprueba todos frente a la arquitectura.
+- **Lo de Sergio** (`spec.md`, `plan.md`, `tasks.md` y `validacion.md`): lo revisa Mariana.
+- **Lo de Mariana:** Sergio revisa `spec.md` y `validacion.md`, y Bairon revisa `tasks.md`.
+- **Lo de Bairon** (`spec.md`, `tasks.md` y `validacion.md`): lo revisa Sergio. Mariana revisa además los `validacion.md`, por su rol de calidad.
 
-- Ninguna persona aprueba su propio `plan.md`: los de Sergio los revisa Mariana.
-- Todo cambio llega por pull request y lo revisa alguien distinto del autor, como dicen las normas del equipo ([normas.md](normas.md)).
+Nadie aprueba su propio `plan.md`. Todo cambio entra por pull request y lo revisa alguien distinto del autor ([normas](normas.md)).
 
 ## 5. Áreas de desarrollo
 
-| Responsable | Área |
-|---|---|
-| Bairon Vásquez | Frontend Angular; adaptadores de pasarela de pago, mensajería, SIA y reloj |
-| Sergio Velásquez | Núcleo (dominio y casos de uso) y reglas de tiempo |
-| Mariana García | Persistencia en PostgreSQL y API de administración |
+- **Bairon:** frontend Angular y adaptadores de pasarela, mensajería, SIA y reloj.
+- **Sergio:** núcleo (dominio, aplicación y puertos) y reglas de tiempo.
+- **Mariana:** persistencia en PostgreSQL y API de administración y del comprador.
 
 ## 6. Historial de rotaciones
 
-| Fecha | Rol | De | A | Motivo |
-|---|---|---|---|---|
-| | | | | |
-
-*(Vacío: no hay rotaciones.)*
+Todavía no hay rotaciones. Cada una se anota con fecha, rol, quién lo deja, quién lo toma y el motivo.
