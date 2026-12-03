@@ -32,7 +32,7 @@ Responsable propuesto: según el área técnica de [roles](roles.md) (sección 5
 
 - **Etiquetas:** técnico · sin cuadrante (—)
 - **Cuerpo:** Como equipo de desarrollo quiero crear la estructura de `src/backend/` (núcleo con dominio, aplicación y puertos de entrada y de salida; adaptadores de entrada y de salida) y el esqueleto de los puertos, para que ningún archivo del núcleo importe un adaptador y el resto de los issues tenga dónde construirse.
-- **Origen:** [drivers](../drivers.md): RT-01, RT-02, PA-01; [ADR-001](../adr/ADR-001-estilo-arquitectonico.md) (propuesto).
+- **Origen:** [drivers](../drivers.md): RT-01, RT-02, PA-01; [ADR-001](../adr/ADR-001-estilo-arquitectonico.md) (aceptado).
 - **Especificación:** sin especificar.
 - **Criterios de aceptación:** se completan desde la vista de desarrollo y el ADR-001; la verificación del [lista de verificación](checklist-revision.md) (grupo 1) devuelve vacío.
 - **Responsable propuesto:** Sergio Velásquez (núcleo).

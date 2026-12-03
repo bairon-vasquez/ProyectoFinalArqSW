@@ -95,6 +95,6 @@ Todos se validan con el docente. Los que dicen *provisional* son decisiones nues
 - **R-04. Errores con pagos pendientes, doble pago o confirmaciones tardías.** Afecta a OB-01 y OB-04. *Qué hacemos:* un escenario por regla, usando el reloj controlable.
 - **R-05. Que un sistema externo funcione distinto a lo que suponemos.** Afecta a OB-03 y OB-05. *Qué hacemos:* hablar con ellos solo por puertos y usar simulados (S-06).
 - **R-07. Documentación que no coincide con el código.** Afecta a OB-03. *Qué hacemos:* Sergio la custodia, hay revisión cruzada y la [arquitectura](arquitectura.md) se actualiza en la iteración 2.
-- **R-09. Que cambie el estilo después de la clase de hexagonal.** Afecta a OB-03. *Qué hacemos:* ajustar la vista de desarrollo.
+- **R-09. Que cambie el estilo después de la clase de hexagonal.** Afecta a OB-03. *Qué hacemos:* ajustar la vista de desarrollo. *Cerrado el 03/12/2026:* el ADR-001 se aceptó con arquitectura hexagonal, sin cambios.
 
 R-06 (plazo) y R-08 (autoría) se unieron en R-01, y esos números no se vuelven a usar.

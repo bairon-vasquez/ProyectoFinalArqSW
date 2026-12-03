@@ -1,6 +1,6 @@
 # Plan CU-07: Pagar reserva
 
-Autor: Bairon Vásquez · Aprueba frente a la arquitectura: Sergio Velásquez · Revisa: Mariana García · Estado: borrador para revisión
+Autor: Bairon Vásquez · Aprueba frente a la arquitectura: Sergio Velásquez · Revisa: Mariana García · Estado: aprobado (PR #17, 2026-12-03) con cambios menores pendientes
 
 Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y archivos que ya fijan los ADR y la [vista de desarrollo](../../docs/vistas/03-desarrollo.md). Lo marcado *propuesta* lo confirma Sergio al aprobar el plan.
 
@@ -134,6 +134,6 @@ Revisor: gerente de desarrollo (Sergio Velásquez) · Fecha: 27/11/2026 · Lista
 | O-03 | Si la reserva vence mientras se espera a la pasarela, T2 usa la `ahora` tomada al inicio, así que el pago aprobado confirma la reserva: el plazo se evalúa al momento de la solicitud. Con las pasarelas simuladas la espera es inmediata; se acepta y se documenta en el plan. |
 | O-04 | Agregar TEC-01 a las dependencias. |
 
-**Dictamen propuesto:** **aprobar con cambios menores**; O-01 necesita una decisión del equipo antes de implementar T-07-02.
+**Dictamen:** **aprobar con cambios menores**; O-01 necesita una decisión del equipo antes de implementar T-07-02.
 
-**Aprobación:** pendiente de la firma de Sergio Velásquez o de su aprobación en el pull request.
+**Aprobación:** aprobado por Sergio Velásquez en el PR #17 (2026-12-03). Cambios menores pendientes: O-03 y O-04, a cargo de Bairon Vásquez. O-01 quedó resuelto en la spec (P-01) y registrado como DT-06 en `arquitectura.md`.

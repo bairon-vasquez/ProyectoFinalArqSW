@@ -20,7 +20,7 @@ classDiagram
         hora_inicio
         lugar
         estado : EstadoEvento
-        publicar()
+        publicar(ahora)
         cancelar()
         venta_abierta(ahora) bool
     }
@@ -125,7 +125,7 @@ stateDiagram-v2
     state "Evento" as E {
         [*] --> BORRADOR : registrar (CU-01)
         BORRADOR --> BORRADOR : editar (CU-02, S-08)
-        BORRADOR --> PUBLICADO : publicar (CU-03)
+        BORRADOR --> PUBLICADO : publicar antes de la hora de inicio (CU-03)
         PUBLICADO --> CANCELADO : cancelar (CU-04)
     }
     state "Reserva" as R {
@@ -197,6 +197,10 @@ Solo en `BORRADOR` se agregan, quitan o cambian localidades. En otro estado se l
 ### Cierre de la venta (RN-11, RN-07)
 
 `Evento.venta_abierta(ahora)` es falso desde la hora de inicio, y reservar y pagar lo consultan. Una confirmación que llega después se reembolsa (CU-10).
+
+### Evento ya iniciado (RN-11)
+
+No se registra ni se publica un evento cuya fecha y hora de inicio ya pasaron (decisión del 03/12/2026). `Evento` lo comprueba al crearse y en `publicar(ahora)`, con la hora del puerto `Reloj`; si no se cumple, lanza una excepción de dominio. Un evento publicado que ya inició desaparece de la cartelera (CU-05 P-01).
 
 ### Cartelera (RN-02)
 

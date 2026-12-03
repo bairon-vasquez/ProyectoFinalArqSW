@@ -2,7 +2,7 @@
 
 Autor: Sergio Velásquez (gerente de desarrollo) · Equipo LasPalomas · 27/11/2026
 
-Esta vista dice dónde va cada cosa en el código y fija los nombres que los ADR dejaron como ejemplo. Sale de los ADR ([001](../adr/ADR-001-estilo-arquitectonico.md) a [007](../adr/ADR-007-reloj-como-puerto.md)), los [drivers](../drivers.md) y la [vista lógica](01-logica.md). El ADR-001 sigue propuesto: si cambia después de la clase de hexagonal, esta vista se ajusta (R-09).
+Esta vista dice dónde va cada cosa en el código y fija los nombres que los ADR dejaron como ejemplo. Sale de los ADR ([001](../adr/ADR-001-estilo-arquitectonico.md) a [007](../adr/ADR-007-reloj-como-puerto.md)), los [drivers](../drivers.md) y la [vista lógica](01-logica.md). El ADR-001 se aceptó el 03/12/2026, después de la clase de hexagonal, sin cambios de estilo.
 
 ## 1. Árbol de `src/`
 
@@ -166,7 +166,7 @@ Cada caso de uso tiene tres piezas:
 - **El adaptador de entrada**, que solo conoce el puerto. `arranque.py` le entrega el servicio.
 
 **Los llama `rutas_admin`:**
-- `RegistrarEvento`, `EditarEvento` y `PublicarEvento` (CU-01 a CU-03). Usan los repositorios y `UnidadDeTrabajo`.
+- `RegistrarEvento`, `EditarEvento` y `PublicarEvento` (CU-01 a CU-03). Usan los repositorios y `UnidadDeTrabajo`; `RegistrarEvento` y `PublicarEvento` usan además `Reloj` para rechazar un evento ya iniciado.
 - `CancelarEvento` (CU-04). Además usa `PasarelaPago` y `ServicioMensajeria`.
 - `AccederAdministracion` (CU-12). Usa los repositorios; el mecanismo está por definir (S-03, PA-08).
 

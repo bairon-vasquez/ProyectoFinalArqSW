@@ -17,5 +17,6 @@ Spec: [spec.md](spec.md). Formato según la sección 7 de [estandares.md](../../
 | CU03-E07 Evento inexistente | Pendiente | Pendiente |
 | CU03-E08 El estado se guarda | Pendiente | Pendiente |
 | CU03-E09 El organizador elige entre sus borradores | Pendiente | Pendiente |
+| CU03-E10 Borrador cuya fecha ya pasó (hora simulada: pendiente) | Pendiente | Pendiente |
 
 **Regla de dependencia:** los comandos de la sección 4 de la [vista de desarrollo](../../docs/vistas/03-desarrollo.md) devuelven vacío: pendiente.

@@ -16,7 +16,7 @@ Como organizador quiero publicar un evento en borrador, para que aparezca en la 
 | Precondición | Existe un evento en estado borrador, registrado con CU-01. El organizador está en la parte de administración; el mecanismo de acceso lo decide CU-12 (S-03) |
 | Entrada | El evento que se publica |
 | Resultado | El evento pasa de borrador a publicado, con sus localidades sin cambios |
-| Dependencias | CU-01 (los borradores), TEC-01, TEC-04, TEC-05 y TEC-06 (estructura, persistencia y esqueletos), TEC-07 (datos de demostración, para validar) |
+| Dependencias | CU-01 (los borradores), TEC-01, TEC-03, TEC-04, TEC-05 y TEC-06 (estructura, Reloj, persistencia y esqueletos), TEC-07 (datos de demostración, para validar) |
 
 ## 3. Reglas de negocio que aplica
 
@@ -39,7 +39,7 @@ Supuesto que aplica: S-08 (en borrador el evento se puede editar con CU-02; al p
 
 **Excepciones:** el evento no existe; el evento ya está publicado; el evento está cancelado. En todos se rechaza la operación con un error que dice por qué, y no se cambia nada.
 
-Esta operación no calcula cupo ni toma bloqueos de cupo. No usa la hora del puerto Reloj (ver P-03).
+Esta operación no calcula cupo ni toma bloqueos de cupo. Usa la hora del puerto Reloj solo para rechazar la publicación de un evento cuya fecha y hora de inicio ya pasaron (ver P-03).
 
 ## 5. Escenarios
 
@@ -54,6 +54,7 @@ Esta operación no calcula cupo ni toma bloqueos de cupo. No usa la hora del pue
 | CU03-E07 | Evento inexistente | Un identificador de evento que no existe | El organizador intenta publicarlo | Se rechaza con un error de evento no encontrado; no se crea ni cambia nada | — |
 | CU03-E08 | El estado se guarda | El evento de CU03-E01 publicado | Se reinicia el backend | Al consultar la base, el evento sigue publicado con sus dos localidades | RN-02 |
 | CU03-E09 | El organizador elige entre sus borradores | Dos eventos en borrador y uno ya publicado | El organizador abre la lista para publicar | Ve los dos borradores y no el publicado (provisional, ver P-01) | RN-02 |
+| CU03-E10 | Borrador cuya fecha ya pasó | Un evento en borrador con fecha 05/12/2026 y hora de inicio 19:00, y el reloj controlable activo | Se adelanta el reloj hasta el 05/12/2026 a las 19:00 y el organizador intenta publicarlo | Se rechaza con un error que indica que la fecha y hora de inicio ya pasaron; el evento sigue en borrador | RN-11, P-03 |
 
 ## 6. Fuera de alcance
 
@@ -70,7 +71,7 @@ Esta operación no calcula cupo ni toma bloqueos de cupo. No usa la hora del pue
 |---|---|---|
 | P-01 | Cómo elige el organizador qué borrador publicar | Ningún caso de uso del catálogo lista los eventos en borrador. Provisional: CU-03 incluye mostrar la lista de borradores para poder elegir (CU03-E09); es una lectura, sin regla de negocio nueva. Responde la pregunta P-05 de la spec de CU-01. Decisión: aceptado |
 | P-02 | Publicar un evento ya publicado | Provisional: se rechaza con un error. Otra opción sería aceptarlo sin cambios (idempotente). Decisión: se rechaza con un error |
-| P-03 | Publicar un evento con fecha y hora de inicio ya pasadas | Provisional: se publica sin validar la hora, igual que en CU-01 (P-02), por lo que CU-03 no usa el puerto Reloj. El evento no admitiría reservas (RN-11) y, según la spec de CU-05 (P-01), no aparecería en la cartelera. Decisión: no se rechaza, igual que en CU-01 (P-02) |
+| P-03 | Publicar un evento con fecha y hora de inicio ya pasadas | **Decisión (03/12/2026, reemplaza la del 02/12):** se rechaza, igual que el registro en CU-01 (P-02). CU-03 compara la fecha y hora de inicio con la hora del puerto Reloj (CU03-E10). Un borrador registrado a tiempo puede quedar vencido antes de publicarse; por eso se comprueba también aquí |
 | P-04 | Publicar y editar a la vez | Si CU-02 se construye, publicar y editar el mismo evento al mismo tiempo podría dejar localidades modificadas en un evento publicado, contra RN-02. Haría falta que ambas operaciones se serialicen sobre la fila del evento, y el orden de bloqueos del [ADR-006](../../docs/adr/ADR-006-persistencia.md) no incluye el evento. Decisión: sí, el evento se agrega al orden de bloqueos del ADR-006. Sin CU-02, el riesgo no existe |
 | P-05 | Cómo se valida CU03-E04 sin CU-02 | CU-02 está fuera de las dos iteraciones en la matriz. Si no se construye, no hay operación que modifique localidades y el escenario se valida comprobando que el contrato OpenAPI no ofrece ninguna, y que el dominio rechaza el cambio al intentarlo directamente |
 | P-06 | CU03-E06 sin CU-04 | CU-04 es el primer recorte si la capacidad no alcanza (DP-04 de [priorizacion.md](../../docs/priorizacion.md)). Sin CU-04 no existen eventos cancelados y este escenario queda sin poder ejecutarse; se registra como no validado |

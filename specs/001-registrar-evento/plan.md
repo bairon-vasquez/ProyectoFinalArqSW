@@ -1,6 +1,6 @@
 # Plan CU-01: Registrar evento en borrador con sus localidades
 
-Autora: Mariana García · Aprueba frente a la arquitectura: Sergio Velásquez · Estado: borrador para revisión
+Autora: Mariana García · Aprueba frente a la arquitectura: Sergio Velásquez · Estado: aprobado (PR #15, 2026-12-03)
 
 Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y archivos que ya fijan los ADR y la [vista de desarrollo](../../docs/vistas/03-desarrollo.md). Los nombres que no aparecen allí están marcados *propuesta* y los confirma Sergio al aprobar el plan.
 
@@ -13,6 +13,7 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 | [ADR-003](../../docs/adr/ADR-003-frontend.md) | La pantalla vive en `admin/` y no contiene reglas: muestra los errores que devuelve la API |
 | [ADR-004](../../docs/adr/ADR-004-base-de-datos.md) | Los datos se guardan en PostgreSQL |
 | [ADR-006](../../docs/adr/ADR-006-persistencia.md) | El evento y sus localidades se guardan en una sola unidad de trabajo, con mapeo explícito entre dominio y modelos. Esta operación no toma bloqueos: crea filas nuevas |
+| [ADR-007](../../docs/adr/ADR-007-reloj-como-puerto.md) | La hora sale del puerto Reloj, una vez por operación, para rechazar un evento ya iniciado (spec P-02) |
 
 ## 2. Puertos y adaptadores que toca
 
@@ -24,17 +25,19 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 | Excepciones de dominio | `nucleo/dominio/excepciones.py` | Error de validación al registrar (*propuesta de nombre*) |
 | Puerto `RepositorioEventos` | `nucleo/puertos/salida/repositorios.py` | Guardar un evento con sus localidades |
 | Puerto `UnidadDeTrabajo` | `nucleo/puertos/salida/repositorios.py` | Confirma o revierte el guardado completo |
+| Puerto `Reloj` | `nucleo/puertos/salida/reloj.py` | Hora actual, para comprobar que el evento no ha iniciado |
 | Adaptador de persistencia | `adaptadores/salida/persistencia/modelos.py`, `mapeadores.py`, `repositorios_sql.py`, `unidad_trabajo.py`, `migraciones/` | Tablas de evento y localidad, mapeo explícito, repositorio y migración |
 | Adaptador de entrada | `adaptadores/entrada/api/rutas_admin.py`, `esquemas.py`, `errores.py` | Endpoint de registro, esquemas Pydantic y traducción del error a HTTP |
 | Frontend | `src/frontend/src/app/admin/` y `api/` | Formulario de registro y cliente del contrato OpenAPI |
 
-No se crean puertos ni adaptadores nuevos. CU-01 **no usa** el puerto `Reloj` (spec P-02).
+No se crean puertos ni adaptadores nuevos. CU-01 usa el puerto `Reloj` solo para rechazar un evento ya iniciado (spec P-02, CU01-E10).
 
 ## 3. Diseño
 
 **Dominio.** `Evento` se crea con sus datos y su lista de `Localidad`, siempre en `EstadoEvento.BORRADOR`. Las invariantes se comprueban en el dominio, no en la API ni en Angular (spec CU01-E04 a E08):
 
 - nombre, fecha, hora de inicio y lugar presentes;
+- fecha y hora de inicio posteriores a `ahora`, la hora que el caso de uso pide al `Reloj` (spec P-02, CU01-E10);
 - al menos una localidad;
 - cada localidad con nombre, aforo entero mayor que 0 y precio entero mayor que 0 (spec P-01);
 - sin nombres de localidad repetidos (spec P-03).
@@ -88,7 +91,8 @@ Formulario en `admin/` para registrar el evento: sus cuatro datos y una lista de
 | Depende de | Motivo |
 |---|---|
 | TEC-01 | Estructura y puertos del núcleo |
-| TEC-02 | Raíz de composición que conecta la persistencia |
+| TEC-02 | Raíz de composición que conecta la persistencia y el `Reloj` |
+| TEC-03 | Puerto `Reloj` (CU01-E10) |
 | TEC-04 | Persistencia en PostgreSQL y Alembic |
 | TEC-05, TEC-06 | Esqueletos de la API y de Angular |
 | TEC-07 | Datos de demostración y organizador para validar |
@@ -107,7 +111,7 @@ Revisor: gerente de desarrollo (Sergio Velásquez) · Fecha: 27/11/2026 · Lista
 | Cita los ADR que aplican | Sí (001, 002, 003, 004, 006) |
 | Solo usa puertos, adaptadores y archivos de la vista de desarrollo; lo nuevo está marcado *propuesta* | Sí |
 | Respeta la regla de dependencia (Pydantic, SQLAlchemy y FastAPI fuera del núcleo; DTO como `dataclass`) | Sí |
-| El tiempo llega por el puerto `Reloj` o el plan justifica no usarlo | No lo usa; justificado (spec P-02) |
+| El tiempo llega por el puerto `Reloj` o el plan justifica no usarlo | Sí, desde el 03/12/2026 (spec P-02) |
 | Errores: excepciones de dominio traducidas a HTTP solo en `errores.py` | Sí: validación del dominio → 422, igual que CU-06 |
 | El frontend no contiene reglas de negocio | Sí |
 | Respeta el orden de bloqueos del ADR-006 | No aplica: crea filas nuevas |
@@ -117,8 +121,8 @@ Revisor: gerente de desarrollo (Sergio Velásquez) · Fecha: 27/11/2026 · Lista
 | ID | Observación |
 |---|---|
 | O-01 | Las restricciones propuestas en la base (aforo y precio mayores que 0, nombre de localidad único por evento) son coherentes con el ADR-006: la base respalda lo que se puede expresar. El nombre único por evento sale de un supuesto de la spec (P-03), no del enunciado. |
-| O-02 | Falta TEC-03 en dependencias solo si más adelante se valida la fecha con el Reloj; hoy no aplica. |
+| O-02 | Con la decisión del 03/12/2026 (spec P-02) se valida la fecha con el Reloj: TEC-03 se agregó a las dependencias. |
 
-**Dictamen propuesto:** **aprobar** sin cambios obligatorios.
+**Dictamen:** **aprobar** sin cambios obligatorios.
 
-**Aprobación:** pendiente de la firma de Sergio Velásquez o de su aprobación en el pull request.
+**Aprobación:** aprobado por Sergio Velásquez en el PR #15 (2026-12-03). El 03/12/2026 se agregó el uso del `Reloj` para rechazar un evento ya iniciado (spec P-02 / P-03), decidido por Sergio Velásquez; ese cambio se revisa en su propio PR.

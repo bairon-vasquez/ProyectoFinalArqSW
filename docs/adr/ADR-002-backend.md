@@ -14,7 +14,7 @@ El enunciado permite cualquier tecnología para el backend, pero exige que cada 
 
 El backend debe cumplir lo siguiente:
 
-- Alojar el núcleo (dominio y casos de uso) sin dependencias de frameworks, base de datos, web ni proveedores (RT-02), según el estilo hexagonal propuesto en el ADR-001.
+- Alojar el núcleo (dominio y casos de uso) sin dependencias de frameworks, base de datos, web ni proveedores (RT-02), según el estilo hexagonal del ADR-001.
 - Exponer una API REST que consuma la interfaz web de administración y de usuario (RT-06).
 - Conectar la pasarela de pago, la mensajería, el SIA y el reloj como adaptadores elegidos por configuración, sin tocar el núcleo (RT-04, RT-05, OB-03).
 - Persistir en una base de datos relacional con transacciones, para que no se venda por encima del cupo con compras simultáneas (RT-03, OB-01, R-03). La elección de la base de datos se justifica en el [ADR-004](ADR-004-base-de-datos.md) y la estrategia de integridad en el [ADR-006](ADR-006-persistencia.md).

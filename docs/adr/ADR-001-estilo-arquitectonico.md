@@ -1,8 +1,8 @@
 # ADR-001: Estilo arquitectónico del sistema de boletería
 
-- Estado: Propuesto | Fecha: 27/11/2026, actualizado el 02/12/2026 (puertos de entrada explícitos) | Autor: Sergio Velásquez
+- Estado: Aceptado | Fecha: 27/11/2026, actualizado el 02/12/2026 (puertos de entrada explícitos), aceptado el 03/12/2026 | Autor: Sergio Velásquez
 
-Relacionados: [vision.md](../vision.md), [drivers.md](../drivers.md), [ADR-002](ADR-002-backend.md) (backend), [ADR-003](ADR-003-frontend.md) (frontend), [ADR-004](ADR-004-base-de-datos.md) (base de datos), [ADR-005](ADR-005-integracion-pasarelas-mensajeria.md) (integración), [ADR-006](ADR-006-persistencia.md) (persistencia), [ADR-007](ADR-007-reloj-como-puerto.md) (reloj) y la [vista de desarrollo](../vistas/03-desarrollo.md), que fija los nombres de carpetas y archivos. Según el enunciado, este ADR queda **propuesto** en la semana 0 y se **acepta** en la iteración 1, después de la clase de arquitectura hexagonal (RT-01).
+Relacionados: [vision.md](../vision.md), [drivers.md](../drivers.md), [ADR-002](ADR-002-backend.md) (backend), [ADR-003](ADR-003-frontend.md) (frontend), [ADR-004](ADR-004-base-de-datos.md) (base de datos), [ADR-005](ADR-005-integracion-pasarelas-mensajeria.md) (integración), [ADR-006](ADR-006-persistencia.md) (persistencia), [ADR-007](ADR-007-reloj-como-puerto.md) (reloj) y la [vista de desarrollo](../vistas/03-desarrollo.md), que fija los nombres de carpetas y archivos. Según el enunciado, este ADR quedó **propuesto** en la semana 0 y se **aceptó** en la iteración 1 (03/12/2026), después de la clase de arquitectura hexagonal (RT-01).
 
 ## Contexto
 
@@ -83,7 +83,7 @@ Efecto sobre el driver: **+** lo favorece, **0** neutro o lo permite con trabajo
 
 ## Decisión
 
-Se propone **arquitectura hexagonal** (puertos y adaptadores).
+Se adopta **arquitectura hexagonal** (puertos y adaptadores).
 
 Razones:
 
@@ -179,13 +179,15 @@ flowchart LR
 - Que la revisión en clase pida otra organización interna y haya que ajustar la vista de desarrollo (R-09). Se acepta porque el cambio sería dentro del núcleo, no de la frontera.
 - Que, sin las capas de Clean, la lógica de negocio se filtre a los adaptadores (por ejemplo, el cálculo del descuento en el adaptador del SIA o el bloqueo del doble pago en la API). Se mitiga con la regla de [ADR-003](ADR-003-frontend.md) y [estandares.md](../equipo/estandares.md): toda regla de negocio vive en el núcleo, y el revisor lo comprueba en cada pull request.
 
-## Qué debe confirmarse tras la clase de arquitectura hexagonal
+## Qué debía confirmarse tras la clase de arquitectura hexagonal
 
-| # | Qué confirmar | Opción propuesta |
+Revisado el 03/12/2026 por Sergio Velásquez, después de la clase.
+
+| # | Qué confirmar | Decisión |
 |---|---|---|
-| 1 | ¿Los puertos de entrada son interfaces explícitas o los casos de uso son el puerto de entrada? | Interfaces explícitas (`abc.ABC`) en `puertos/entrada/`, implementadas por un servicio en `aplicacion/`, como en la presentación de la clase |
-| 2 | ¿`puertos/` se divide en `entrada/` y `salida/`? | Sí |
-| 3 | Dónde vive la raíz de composición que lee el `.env` y ensambla los adaptadores | Fuera del núcleo y de `adaptadores/`, en `src/backend/arranque.py` (resuelto en la [vista de desarrollo](../vistas/03-desarrollo.md)) |
-| 4 | Cómo se verifica la regla de dependencia | Búsqueda de imports en la lista de verificación de revisión; evaluar una herramienta que la compruebe en cada pull request |
-| 5 | Dónde se genera la imagen QR (PA-09) | En un adaptador de salida (`adaptadores/salida/qr/`) detrás del puerto `GeneradorQR`, para no meter la librería en el núcleo (resuelto en la vista de desarrollo) |
-| 6 | Si la decisión se mantiene | Pasar este ADR a **Aceptado** y completar la vista de desarrollo; si cambia, escribir un ADR nuevo que lo reemplace y ajustar la vista |
+| 1 | ¿Los puertos de entrada son interfaces explícitas o los casos de uso son el puerto de entrada? **Decidido (02/12/2026):** interfaces explícitas (`abc.ABC`) en `puertos/entrada/`, implementadas por un servicio en `aplicacion/`, como en la presentación de la clase |
+| 2 | ¿`puertos/` se divide en `entrada/` y `salida/`? | **Decidido (02/12/2026):** sí |
+| 3 | Dónde vive la raíz de composición que lee el `.env` y ensambla los adaptadores | **Decidido:** fuera del núcleo y de `adaptadores/`, en `src/backend/arranque.py` ([vista de desarrollo](../vistas/03-desarrollo.md)) |
+| 4 | Cómo se verifica la regla de dependencia | **Pendiente:** hoy, búsqueda de imports con `grep` en la lista de verificación de revisión. Falta decidir si se agrega una herramienta que la compruebe sola en cada pull request |
+| 5 | Dónde se genera la imagen QR (PA-09) | **Decidido:** en un adaptador de salida (`adaptadores/salida/qr/`) detrás del puerto `GeneradorQR`, para no meter la librería en el núcleo ([vista de desarrollo](../vistas/03-desarrollo.md)) |
+| 6 | Si la decisión se mantiene | **Decidido (03/12/2026):** la decisión se mantiene y el ADR pasa a **Aceptado**, igual que las tecnologías de los ADR-002 a ADR-007 |
