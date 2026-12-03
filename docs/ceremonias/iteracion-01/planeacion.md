@@ -58,7 +58,7 @@ Todas las tareas son de máximo 4 horas y salen de los `tasks.md`. Las horas son
 ### Sergio Velásquez: 20,5 h
 
 - **T-01-01** (1,5 h): Dominio `Evento` y `Localidad` y caso de uso `RegistrarEvento`.
-- **T-03-01** (1 h): `Evento.publicar()` y caso de uso `PublicarEvento`.
+- **T-03-01** (1 h): `Evento.publicar(ahora)` y caso de uso `PublicarEvento`.
 - **T-05-01** (1,5 h): Caso de uso `ConsultarCartelera`.
 - **T-06-01** (2 h): Dominio: `Comprador`, `TipoPublico`, cupo y venta abierta.
 - **T-06-02** (3 h): Dominio: `Reserva` con monto y vigencia.
