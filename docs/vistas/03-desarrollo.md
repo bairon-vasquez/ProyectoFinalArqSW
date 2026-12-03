@@ -178,7 +178,7 @@ Cada caso de uso tiene tres piezas:
 
 **Los dispara el propio sistema:**
 - `EmitirBoletas` (CU-08), llamado por `PagarReserva` y `ProcesarConfirmacionPago`. Usa los repositorios, `GeneradorQR` y `ServicioMensajeria`.
-- `VencerReservas` (CU-09), disparado por una tarea periódica cada 30 s (opción V3 del ADR-007), con su adaptador en `adaptadores/entrada/`. Usa los repositorios, `UnidadDeTrabajo` y `Reloj`.
+- `VencerReservas` (CU-09), disparado por una tarea periódica cada 30 s (opción V3 del ADR-007), con su adaptador en `adaptadores/entrada/`. Usa los repositorios, `UnidadDeTrabajo` y `Reloj`, y `ServicioMensajeria` para avisar al comprador cuando vence una reserva con un pago `INICIADO` sin respuesta (DT-02).
 - `ProcesarConfirmacionPago` (CU-10), llamado por `rutas_notificaciones_pago`. Usa los repositorios, `UnidadDeTrabajo`, `PasarelaPago`, `ServicioMensajeria` y `Reloj`.
 
 ### Puertos de salida y sus adaptadores

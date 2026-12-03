@@ -30,7 +30,7 @@ Como comprador (que usa el SIA) quiero reservar de 1 a 4 boletas de una localida
 | RN-09 | Descuento según el SIA: 50 % estudiante, 30 % egresado, 50 % si es ambos; solo a una boleta por evento, la del propio comprador | Si el comprador es estudiante o egresado y aún no tiene una boleta con descuento en el evento (en una reserva vigente o pagada), una boleta lleva descuento; las demás pagan precio completo |
 | RN-11 | Desde la hora de inicio no se aceptan reservas | Se rechaza la reserva si la venta del evento está cerrada según el Reloj |
 
-Supuestos que aplica: S-05 (SIA sin respuesta: tarifa general con aviso, provisional), S-10 (el documento identifica al comprador), S-13 (montos enteros en COP, redondeados al peso) y S-14 (hora de America/Bogota).
+Supuestos que aplica: S-05 (SIA sin respuesta: tarifa general con aviso, validado con el docente), S-10 (el documento identifica al comprador), S-13 (montos enteros en COP, redondeados al peso) y S-14 (hora de America/Bogota).
 
 ## 4. Flujo principal y resultados
 

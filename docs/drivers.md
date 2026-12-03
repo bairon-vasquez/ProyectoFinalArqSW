@@ -164,7 +164,7 @@ Usamos los atributos de ISO/IEC 25010. Las medidas que no salen del enunciado di
 - **Estímulo:** no responde o no encuentra el documento.
 - **Artefacto:** adaptador del SIA y caso de uso de reserva.
 - **Entorno:** operación normal, con el SIA simulado sin responder.
-- **Respuesta:** se cobra la tarifa de público general y se avisa antes de pagar (S-05, provisional).
+- **Respuesta:** se cobra la tarifa de público general y se avisa antes de pagar (S-05, validado con el docente).
 - **Medida:** el **100 %** de las reservas sigue sin error y el aviso aparece en la pantalla de pago en el **100 %** de los casos.
 
 **En la práctica:** un estudiante reserva cuando el SIA no responde. Ve el precio completo y un aviso de que no se pudo verificar su tipo de público, y decide si paga.

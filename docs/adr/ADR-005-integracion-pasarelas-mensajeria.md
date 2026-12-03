@@ -170,11 +170,11 @@ El núcleo pide el reembolso con `PasarelaPago.reembolsar(referencia, monto)` so
 - CU-10, en la confirmación tardía sin cupo, después de la hora de inicio, con el evento cancelado (S-11) o si el comprador superaría 4 boletas (S-12).
 - CU-04, al cancelar un evento, por cada boleta pagada.
 
-Tras el reembolso, el núcleo notifica al comprador por `ServicioMensajeria`. El enunciado no dice qué hacer si el reembolso falla; los simulados siempre lo aprueban y el caso queda registrado como deuda técnica DT-01 en `arquitectura.md` Decisión: se registra el fallo y el reembolso queda para gestión manual; no se reintenta automáticamente.
+Tras el reembolso, el núcleo notifica al comprador por `ServicioMensajeria`. El enunciado no dice qué hacer si el reembolso falla. **Decisión (03/12/2026):** si la pasarela rechaza el reembolso, el sistema registra el fallo, no lo reintenta y le envía al comprador una notificación por `ServicioMensajeria` para que se contacte directamente con la pasarela de pago. Los simulados siempre aprueban el reembolso; el caso queda como DT-01 en `arquitectura.md`.
 
 ### SIA no disponible
 
-Si el SIA no responde o no encuentra el documento, el adaptador lanza una excepción de dominio y CU-06 aplica la tarifa de público general con aviso al comprador antes de pagar (S-05, provisional).
+Si el SIA no responde o no encuentra el documento, el adaptador lanza una excepción de dominio y CU-06 aplica la tarifa de público general con aviso al comprador antes de pagar (S-05, validado con el docente).
 
 ### Procedimiento para agregar una pasarela nueva
 
@@ -207,7 +207,7 @@ Si el SIA no responde o no encuentra el documento, el adaptador lanza una excepc
 
 **Riesgos aceptados**
 - Que una pasarela real necesite algo que los simulados no muestran (firma de las notificaciones, montos en otra unidad). Se acepta porque la integración real está fuera de alcance (S-06); la validación del origen quedaría en su adaptador.
-- Que el reembolso falle sin un manejo definido (DT-01).
+- Que el reembolso falle: el comprador debe resolverlo directamente con la pasarela (DT-01).
 
 ## Qué debía confirmarse tras la clase de arquitectura hexagonal
 

@@ -104,8 +104,8 @@ Los riesgos del proyecto (R-01 a R-09) están en la [visión](vision.md#riesgos)
 
 ### Deuda técnica
 
-- **DT-01. Reembolso rechazado por la pasarela** ([ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)). El comprador no recibiría su dinero sin que el sistema lo note. Los simulados siempre aprueban; el caso se gestiona a mano.
-- **DT-02. Pago que queda `INICIADO`** si el proceso se cae entre las dos transacciones ([ADR-006](adr/ADR-006-persistencia.md)). Esa reserva no se puede volver a pagar, aunque tampoco se cobra doble. No se resuelve automáticamente.
+- **DT-01. Reembolso rechazado por la pasarela** ([ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)). *Regla (03/12/2026):* el sistema registra el fallo, no reintenta y notifica al comprador que se contacte directamente con la pasarela de pago. Es deuda porque el sistema no gestiona la devolución; los simulados siempre aprueban.
+- **DT-02. Pago que queda `INICIADO`** si el proceso se cae entre las dos transacciones o la pasarela nunca responde ([ADR-006](adr/ADR-006-persistencia.md)). *Regla (03/12/2026):* no se consulta de nuevo a la pasarela. Cuando vence el plazo de 10 minutos, la reserva vence, el cupo se libera, el pago se marca `RECHAZADO` con el motivo "sin respuesta de la pasarela" y se notifica al comprador. No cambia el ADR-005. Es deuda porque, si la pasarela sí cobró, el comprador debe resolverlo con ella.
 - **DT-03. Un proveedor nuevo obliga a editar una línea de `arranque.py`** ([ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)). No es solo configuración, aunque el núcleo no se toca. Lo aceptamos porque el enunciado permite agregar adaptadores.
 - **DT-04. Las reservas de una misma localidad se atienden una por una** por el bloqueo, y no se ha probado con volumen real ([ADR-006](adr/ADR-006-persistencia.md), S-01, S-02). Lo aceptamos para la demostración.
 - **DT-05. Casos de uso que no se alcancen a construir** ([priorización](priorizacion.md), DP-05). Se listan aquí al cerrar la iteración 2, con su issue en el tablero.
