@@ -25,3 +25,7 @@ Thumbs.db
 
 # Registros generados por el adaptador MensajeriaArchivo
 *.log
+
+# Documentos de trabajo del equipo
+docs/equipo/lista-tareas-iteraciones.md
+docs/decisiones-2026-12-02.md
