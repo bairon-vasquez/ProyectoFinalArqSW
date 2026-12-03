@@ -19,10 +19,10 @@ Instrucciones para el agente de IA. Se cargan a mano al iniciar cada sesión (RT
 
 Hexagonal ([ADR-001](docs/adr/ADR-001-estilo-arquitectonico.md)).
 
-- **Núcleo:** `src/backend/nucleo/`, con `dominio/` (entidades y reglas), `casos_uso/` (un archivo por caso de uso: son los puertos de entrada) y `puertos/` (puertos de salida).
+- **Núcleo:** `src/backend/nucleo/`, con `dominio/` (entidades y reglas), `puertos/entrada/` (una interfaz por caso de uso, con sus DTO), `puertos/salida/` (lo que el núcleo necesita de afuera) y `aplicacion/` (un servicio por caso de uso que implementa su puerto de entrada, por ejemplo `ServicioReservarBoletas`).
 - **Adaptadores:** `src/backend/adaptadores/entrada/` (API FastAPI) y `src/backend/adaptadores/salida/` (persistencia, pasarelas, mensajería, SIA, reloj, QR).
 - **Regla de dependencia:** nada en `nucleo/` importa adaptadores, `fastapi`, `pydantic`, `sqlalchemy`, `datetime.now` ni librerías de proveedores. Verifícalo con los comandos de la [sección 4 de la vista de desarrollo](docs/vistas/03-desarrollo.md#4-regla-de-dependencia-verificable) antes de terminar.
-- **Puertos:** clases abstractas (`abc.ABC`) o `typing.Protocol` [NECESITA ACLARACIÓN: el equipo no ha elegido; los ADR-005 y ADR-006 recomiendan `abc.ABC`. Hasta que se decida, usa `abc.ABC`].
+- **Puertos:** clases abstractas (`abc.ABC`) y no `typing.Protocol` (decisión: `abc.ABC`, ver ADR-005 y ADR-006). Los adaptadores solo conocen puertos: ninguno importa `nucleo/aplicacion/`; solo `arranque.py` crea los servicios.
 - **Persistencia:** PostgreSQL con SQLAlchemy y Alembic, solo en `adaptadores/salida/persistencia/` ([ADR-006](docs/adr/ADR-006-persistencia.md)). Las entidades del dominio no heredan del ORM.
 - **Tiempo:** siempre por el puerto `Reloj` ([ADR-007](docs/adr/ADR-007-reloj-como-puerto.md)). Nunca leas la hora del sistema en el núcleo.
 - **Configuración:** los adaptadores se conectan en `src/backend/arranque.py` según el `.env` ([ADR-005](docs/adr/ADR-005-integracion-pasarelas-mensajeria.md), [.env.example](.env.example)).
@@ -33,14 +33,15 @@ Hexagonal ([ADR-001](docs/adr/ADR-001-estilo-arquitectonico.md)).
 
 - **Python 3.12** con anotaciones de tipo en todas las funciones y clases.
 - **Nombres en español** según el glosario de [arquitectura.md, sección 10](docs/arquitectura.md#10-glosario), sin tildes ni `ñ` en los identificadores.
-- **DTO de entrada y salida** en cada caso de uso: clases simples del núcleo (por ejemplo, `dataclass`), no modelos de Pydantic. La API traduce entre sus esquemas y esos DTO ([ADR-002](docs/adr/ADR-002-backend.md)).
+- **DTO de entrada y salida** en cada caso de uso, junto a su puerto de entrada: clases simples del núcleo (por ejemplo, `dataclass`), no modelos de Pydantic. La API traduce entre sus esquemas y esos DTO ([ADR-002](docs/adr/ADR-002-backend.md)).
 - **Errores:** el núcleo lanza excepciones de dominio; solo `adaptadores/entrada/api/errores.py` las traduce a HTTP ([estandares.md, sección 5](docs/equipo/estandares.md#5-manejo-de-errores)).
 - **Clean Code y SOLID** (RT-11): funciones cortas, una responsabilidad por clase, dependencias por constructor.
-- **Formateo y lint de Python:** Ruff [NECESITA ACLARACIÓN: `estandares.md` propone Ruff en lugar de Black; falta que el equipo lo confirme].
-- **Angular** `<versión>` [NECESITA ACLARACIÓN: ¿qué versión de Angular se fija? Es la pregunta abierta del ADR-003], con un componente por caso de uso dentro de `admin/` o `comprador/`.
+- **Formateo y lint de Python:** Ruff (confirmado, ver `docs/equipo/estandares.md`).
+- **Angular** (decisión: Angular 21 con Node.js 22 LTS, ver ADR-003), con un componente por caso de uso dentro de `admin/` o `comprador/`.
 
 ## 4. Forma de trabajar
 
+0. **Prompts por fase:** cada sesión empieza con [prompts/arranque.md](prompts/arranque.md) y ejecuta una fase: `prompts/1-especificar.md`, `2-planear.md`, `3-descomponer.md`, `4-implementar.md` o `5-validar.md`.
 1. **Una tarea de `tasks.md` por sesión.** Lee antes su `spec.md` y su `plan.md`.
 2. Implementa solo lo que pide la tarea. **No inventes requisitos**: si falta algo, pregunta.
 3. Si el comportamiento cambia, actualiza `spec.md` en el mismo commit.

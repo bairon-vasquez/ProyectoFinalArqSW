@@ -13,7 +13,7 @@ Fuerzas:
 - **El pago no es una llamada simple.** Tiene tres resultados (aprobado, rechazado, pendiente). Un pago pendiente se confirma después, quizá con la reserva ya vencida, después de la hora de inicio o con el evento cancelado (RN-06, RN-07, S-11, S-12). Hay reembolsos automáticos por el mismo medio de pago (RN-07, RN-10, S-09).
 - **Los sistemas son simulados** (S-06), pero deben comportarse como los reales en lo que importa: resultados distintos, confirmación posterior y reembolso.
 - **El SIA puede no responder** y el caso de uso debe seguir con la tarifa de público general (S-05, EAC-06).
-- **Plazo y agente de IA:** la solución debe ser simple de construir en 2 semanas (R-01) y fácil de revisar (RT-08, R-02).
+- **Agente de IA:** la solución debe ser fácil de revisar (RT-08, R-02).
 
 ## Drivers relacionados
 
@@ -26,7 +26,7 @@ Fuerzas:
 | EAC-06, S-05 | El SIA no disponible no detiene la compra |
 | RT-02 | Ningún SDK ni librería de proveedor dentro del núcleo |
 | PA-03, PA-04 | Preocupaciones de fallas de integración y de configuración de adaptadores |
-| RT-10, R-01, RT-08, R-02 | 3 personas, 2 semanas, código del agente revisado a mano |
+| RT-08, R-02 | Código del agente revisado a mano |
 
 ## Alternativas consideradas
 
@@ -66,7 +66,6 @@ Efecto sobre el driver: **+** lo favorece, **0** neutro o lo permite con trabajo
 | EAC-05 pendiente, tardía, reembolso | **0** Posible, pero mezclado con el SDK | **+** Resultado modelado en el dominio; reembolso como operación del puerto | **0** Posible, con estados repartidos entre eventos y suscriptores |
 | EAC-06 SIA no disponible | **0** El caso de uso maneja errores del SDK | **+** El puerto lanza una excepción de dominio; el caso de uso aplica S-05 | **0** La consulta al SIA es petición y respuesta: no encaja en eventos |
 | PA-04 configuración | **−** No hay punto de configuración | **+** Un solo punto: `arranque.py` | **0** Hay que configurar el bus y los suscriptores |
-| RT-10, R-01 plazo | **+** Lo más corto para un proveedor | **+** Pocas interfaces y un archivo de arranque | **−** Bus, eventos y suscriptores adicionales |
 | RT-08, R-02 revisión del código del agente | **−** El agente mezcla SDK y reglas | **+** Interfaces explícitas, fáciles de verificar | **−** Flujo indirecto, difícil de seguir |
 
 ## Decisión
@@ -75,7 +74,7 @@ Se adopta **A2: puertos en el núcleo con un adaptador por proveedor, elegido po
 
 ### Puertos
 
-En `src/backend/nucleo/puertos/`, como clases abstractas o `Protocol` de Python [NECESITA ACLARACIÓN: ¿clases abstractas o `Protocol`? Se recomienda clase abstracta (`abc.ABC`): un adaptador al que le falta un método falla al instanciarse, lo que ayuda a revisar el código del agente]. Los nombres de métodos son ilustrativos; se fijan en la vista de desarrollo.
+En `src/backend/nucleo/puertos/salida/`, como clases abstractas (`abc.ABC`; un adaptador al que le falta un método falla al instanciarse, lo que ayuda a revisar el código del agente). Los nombres de métodos son ilustrativos; se fijan en la vista de desarrollo.
 
 | Puerto | Operaciones | Usado por |
 |---|---|---|
@@ -121,7 +120,7 @@ PASARELAS = {
 | `RECHAZADO` | La reserva sigue vigente; el comprador puede reintentar dentro del plazo (RN-06) |
 | `PENDIENTE` | Guarda el pago como pendiente; CU-07 rechaza un nuevo intento sobre la misma reserva mientras exista un pago pendiente (RN-06). El plazo de 10 minutos sigue corriendo (RN-05) |
 
-`ResultadoPago` es lo que responde la pasarela. El estado que el núcleo **guarda** para cada intento de pago tiene dos valores más: `INICIADO`, que se registra antes de llamar a la pasarela para impedir el doble pago (propuesto en el [ADR-006](ADR-006-persistencia.md), pendiente de confirmar), y `REEMBOLSADO`, tras un reembolso (ver la [vista lógica](../vistas/01-logica.md)).
+`ResultadoPago` es lo que responde la pasarela. El estado que el núcleo **guarda** para cada intento de pago tiene dos valores más: `INICIADO`, que se registra antes de llamar a la pasarela para impedir el doble pago ([ADR-006](ADR-006-persistencia.md)), y `REEMBOLSADO`, tras un reembolso (ver la [vista lógica](../vistas/01-logica.md)).
 
 ### Confirmación posterior de un pago pendiente
 
@@ -132,7 +131,7 @@ Se compararon dos mecanismos:
 | **Endpoint de notificación** (simula el webhook de una pasarela real) | Es como funcionan las pasarelas reales; en la demostración se dispara a mano desde la documentación OpenAPI, en el momento que se quiera, también después del vencimiento | Requiere validar que la notificación corresponde a un pago conocido |
 | **Consulta periódica** a la pasarela | No requiere exponer un endpoint | Necesita una tarea periódica; el momento de la confirmación no se controla en la demostración |
 
-**Decisión para este punto: endpoint de notificación** [NECESITA ACLARACIÓN: el equipo dejó este punto abierto; ¿se confirma el endpoint de notificación?].
+**Decisión para este punto: endpoint de notificación** (confirmado por el equipo el 2026-12-02).
 
 - El adaptador de entrada expone un único endpoint de notificaciones de pago. Recibe los datos en el formato de la pasarela y se los pasa a `PasarelaPago.interpretar_notificacion`, del adaptador activo, que los traduce a un `ResultadoPago`. Así, el formato de cada proveedor queda en su adaptador y el endpoint no cambia al agregar una pasarela.
 - Con el `ResultadoPago`, el endpoint llama a CU-10, que aplica RN-07, RN-11, S-11 y S-12 con la hora del puerto Reloj.
@@ -171,7 +170,7 @@ El núcleo pide el reembolso con `PasarelaPago.reembolsar(referencia, monto)` so
 - CU-10, en la confirmación tardía sin cupo, después de la hora de inicio, con el evento cancelado (S-11) o si el comprador superaría 4 boletas (S-12).
 - CU-04, al cancelar un evento, por cada boleta pagada.
 
-Tras el reembolso, el núcleo notifica al comprador por `ServicioMensajeria`. El enunciado no dice qué hacer si el reembolso falla; los simulados siempre lo aprueban y el caso queda registrado como deuda técnica DT-01 en `arquitectura.md` [NECESITA ACLARACIÓN: ¿qué debe pasar si la pasarela rechaza un reembolso?].
+Tras el reembolso, el núcleo notifica al comprador por `ServicioMensajeria`. El enunciado no dice qué hacer si el reembolso falla; los simulados siempre lo aprueban y el caso queda registrado como deuda técnica DT-01 en `arquitectura.md` Decisión: se registra el fallo y el reembolso queda para gestión manual; no se reintenta automáticamente.
 
 ### SIA no disponible
 
@@ -187,7 +186,7 @@ Si el SIA no responde o no encuentra el documento, el adaptador lanza una excepc
 | 4 | `.env` (no versionado) | `PASARELA_PAGO=<nueva>` y reinicio del backend |
 
 **No se tocan:**
-- Todo `src/backend/nucleo/`: `dominio/`, `casos_uso/` y `puertos/`.
+- Todo `src/backend/nucleo/`: `dominio/`, `aplicacion/` y `puertos/`.
 - El adaptador de entrada, incluido el endpoint de notificaciones.
 - Los demás adaptadores y el frontend.
 

@@ -1,6 +1,6 @@
 # ADR-001: Estilo arquitectónico del sistema de boletería
 
-- Estado: Propuesto | Fecha: 27/11/2026 | Autor: Sergio Velásquez
+- Estado: Propuesto | Fecha: 27/11/2026, actualizado el 02/12/2026 (puertos de entrada explícitos) | Autor: Sergio Velásquez
 
 Relacionados: [vision.md](../vision.md), [drivers.md](../drivers.md), [ADR-002](ADR-002-backend.md) (backend), [ADR-003](ADR-003-frontend.md) (frontend), [ADR-004](ADR-004-base-de-datos.md) (base de datos), [ADR-005](ADR-005-integracion-pasarelas-mensajeria.md) (integración), [ADR-006](ADR-006-persistencia.md) (persistencia), [ADR-007](ADR-007-reloj-como-puerto.md) (reloj) y la [vista de desarrollo](../vistas/03-desarrollo.md), que fija los nombres de carpetas y archivos. Según el enunciado, este ADR queda **propuesto** en la semana 0 y se **acepta** en la iteración 1, después de la clase de arquitectura hexagonal (RT-01).
 
@@ -17,9 +17,8 @@ La universidad quiere vender boletas en línea y cobrar por medios electrónicos
 Fuerzas que tensionan la decisión:
 
 - **Muchos sistemas externos para un núcleo pequeño.** El núcleo habla con cuatro sistemas que deben poder reemplazarse o simularse: pasarela, mensajería, SIA y reloj, además de la base de datos. El riesgo principal no está en la complejidad del dominio sino en sus fronteras (PA-01, PA-03, PA-04).
-- **Poco tiempo y pocas personas.** 3 personas y dos iteraciones de una semana (RT-10, R-01). Cada capa extra es código y revisión adicional.
 - **Un agente de IA escribe buena parte del código.** Las decisiones de arquitectura no se delegan y todo se revisa a mano (RT-08). Cuantas más capas y reglas, más fácil que el agente ponga código en el lugar equivocado y más difícil revisarlo (R-02).
-- **La regla de dependencia se evalúa en el código** (30 % de la nota): debe poder verificarse de forma simple en cada pull request (RT-02, RT-09).
+
 
 ## Drivers relacionados
 
@@ -31,7 +30,6 @@ Fuerzas que tensionan la decisión:
 | RT-02, R-02 | Regla de dependencia verificable: ningún archivo del núcleo importa un adaptador, FastAPI, Pydantic ni SQLAlchemy |
 | RT-04, EAC-04 | El reloj debe ser un puerto con dos adaptadores para demostrar vencimiento y cierre sin esperar |
 | RT-03, PA-02 | La persistencia en PostgreSQL va detrás de repositorios; la protección del cupo (EAC-03) vive en el adaptador sin filtrar SQL al núcleo |
-| RT-10, R-01 | 3 personas, 2 semanas de construcción |
 | RT-08, R-02 | El agente debe respetar la estructura; menos capas, menos lugares donde equivocarse |
 | PA-01 | Preocupación de estructura general que este ADR resuelve |
 
@@ -62,7 +60,7 @@ Fuerzas que tensionan la decisión:
 - La regla de dependencia es igual de estricta; el enunciado acepta los términos puerto y adaptador para este estilo también.
 
 **Desventajas.**
-- Más capas y más tipos de componentes por caso de uso (frontera de entrada, modelos de petición y respuesta, presentador, controlador): más archivos para 12 casos de uso en 2 semanas.
+- Más capas y más tipos de componentes por caso de uso: además de la interfaz de entrada y sus modelos, pide controlador y presentador.
 - Hay que verificar la dependencia entre cuatro círculos, no solo entre núcleo y exterior.
 - Con FastAPI y Angular, los presentadores duplican lo que ya hacen los esquemas de Pydantic y el cliente Angular.
 - Más reglas de ubicación para que el agente de IA las respete y para que el revisor las compruebe.
@@ -78,11 +76,10 @@ Efecto sobre el driver: **+** lo favorece, **0** neutro o lo permite con trabajo
 | RT-02 regla de dependencia verificable | **+** Una frontera: `nucleo/` no importa `adaptadores/` ni librerías externas; se comprueba con una búsqueda de imports | **0** Es igual de estricta, pero hay que comprobar cuatro círculos y la dirección entre cada par |
 | RT-04 reloj como puerto | **+** Puerto de salida con adaptadores `sistema` y `controlable` | **+** Gateway con las mismas dos implementaciones |
 | RT-03 PostgreSQL detrás de repositorios | **+** Repositorios como puertos de salida; SQLAlchemy y el bloqueo de filas solo en el adaptador | **+** Repositorios como gateways; mismo resultado |
-| RT-10, R-01 3 personas, 2 semanas | **+** Tres carpetas principales (núcleo, adaptadores de entrada, adaptadores de salida) | **−** Frontera de entrada, modelos de petición y respuesta y presentador por caso de uso: más archivos y más revisión |
 | RT-08, R-02 el agente respeta la estructura | **+** Pocas reglas de ubicación, fáciles de escribir en `AGENTS.md` y de revisar | **−** Más capas donde el agente puede poner lógica en el lugar equivocado (por ejemplo, reglas en el presentador o en el controlador) |
 | PA-01 vocabulario compartido con el enunciado | **+** Núcleo, puerto, adaptador y simulado son los términos del enunciado | **0** El enunciado acepta los términos, pero el estilo usa otros (gateway, presentador, frontera) |
 
-**Lectura.** En los drivers técnicos de intercambio (EAC-01, EAC-02, RT-04, RT-03) las dos alternativas empatan: ambas aíslan el núcleo con interfaces. La diferencia está en el costo: hexagonal logra lo mismo con menos capas (RT-10, R-01), con reglas más fáciles de verificar (RT-02) y de transmitir al agente (RT-08, R-02).
+**Lectura.** En los drivers técnicos de intercambio (EAC-01, EAC-02, RT-04, RT-03) las dos alternativas empatan: ambas aíslan el núcleo con interfaces. La diferencia está en que hexagonal logra lo mismo con reglas más fáciles de verificar (RT-02) y de transmitir al agente (RT-08, R-02).
 
 ## Decisión
 
@@ -92,7 +89,7 @@ Razones:
 
 1. El problema central del sistema es intercambiar sistemas externos (pasarela, mensajería, SIA y reloj), y hexagonal está construida alrededor de esa idea: cada sistema externo es un puerto y cada proveedor o simulado es un adaptador (OB-03, EAC-01, EAC-02, RT-04).
 2. Su vocabulario es el del enunciado, lo que hace que la documentación, el código y la revisión hablen el mismo idioma (PA-01).
-3. Logra el mismo aislamiento que Clean Architecture con menos capas, lo que encaja con 3 personas, 2 semanas y un agente de IA que debe respetar la estructura (RT-10, R-01, RT-08, R-02).
+3. Logra el mismo aislamiento que Clean Architecture con menos capas, lo que encaja con un agente de IA que debe respetar la estructura (RT-08, R-02).
 
 ### Estructura
 
@@ -101,8 +98,10 @@ src/
 ├── backend/
 │   ├── nucleo/
 │   │   ├── dominio/          # entidades y reglas de negocio (RN-01 a RN-11)
-│   │   ├── casos_uso/        # un caso de uso por CU del catálogo (puertos de entrada)
-│   │   └── puertos/          # puertos de salida: interfaces que el núcleo necesita
+│   │   ├── aplicacion/       # servicios: implementan los puertos de entrada, uno por CU
+│   │   └── puertos/
+│   │       ├── entrada/      # lo que el núcleo ofrece: una interfaz por CU, con sus DTO
+│   │       └── salida/       # lo que el núcleo necesita de afuera
 │   ├── adaptadores/
 │   │   ├── entrada/          # API REST con FastAPI y Pydantic
 │   │   └── salida/
@@ -122,8 +121,9 @@ Los valores de los adaptadores son los de las variables del `.env` documentadas 
 ### Reglas de dependencia
 
 - `nucleo/dominio/` no depende de nada fuera de sí mismo.
-- `nucleo/casos_uso/` depende de `dominio/` y de `puertos/`.
 - `nucleo/puertos/` depende solo de `dominio/`.
+- `nucleo/aplicacion/` depende de `dominio/` y de `puertos/`.
+- Los adaptadores de entrada llaman a los puertos de entrada y los de salida implementan los puertos de salida. Ninguno importa `aplicacion/`: solo `arranque.py` conoce los servicios y los conecta.
 - `adaptadores/` depende de `nucleo/`; nunca al revés.
 - Nada en `nucleo/` importa `adaptadores/`, `fastapi`, `pydantic`, `sqlalchemy`, librerías de proveedores ni lee la hora del sistema: el tiempo llega por el puerto Reloj ([estandares.md](../equipo/estandares.md)).
 - Angular no es parte del backend: es un cliente que solo habla con el adaptador de entrada por HTTP ([ADR-003](ADR-003-frontend.md)).
@@ -135,11 +135,17 @@ flowchart LR
         Entrada["API REST<br/>FastAPI + Pydantic"]
     end
     subgraph Nucleo["nucleo"]
-        CasosUso["casos_uso"] --> Dominio["dominio"]
-        CasosUso --> Puertos["puertos"]
-        Puertos --> Dominio
+        Entradas["puertos/entrada"]
+        Aplicacion["aplicacion"]
+        Salidas["puertos/salida"]
+        Dominio["dominio"]
+        Aplicacion -.implementa.-> Entradas
+        Aplicacion --> Salidas
+        Aplicacion --> Dominio
+        Entradas --> Dominio
+        Salidas --> Dominio
     end
-    Entrada --> CasosUso
+    Entrada --> Entradas
     subgraph Adaptadores_salida["adaptadores/salida"]
         Persistencia["persistencia<br/>PostgreSQL"]
         Pasarelas["pasarelas"]
@@ -147,11 +153,11 @@ flowchart LR
         SIA["sia"]
         Reloj["reloj"]
     end
-    Persistencia -.implementa.-> Puertos
-    Pasarelas -.implementa.-> Puertos
-    Mensajeria -.implementa.-> Puertos
-    SIA -.implementa.-> Puertos
-    Reloj -.implementa.-> Puertos
+    Persistencia -.implementa.-> Salidas
+    Pasarelas -.implementa.-> Salidas
+    Mensajeria -.implementa.-> Salidas
+    SIA -.implementa.-> Salidas
+    Reloj -.implementa.-> Salidas
 ```
 
 ## Consecuencias
@@ -164,20 +170,21 @@ flowchart LR
 - Las reglas de ubicación caben en pocas líneas de `AGENTS.md`.
 
 **Negativas**
-- Hexagonal no dice cómo dividir el núcleo; la división `dominio/`, `casos_uso/`, `puertos/` es una decisión del equipo y debe mantenerse con disciplina.
+- Hexagonal no dice cómo dividir el núcleo; la división `dominio/`, `aplicacion/`, `puertos/` es una decisión del equipo y debe mantenerse con disciplina.
+- Cada caso de uso pide una interfaz de entrada además de su servicio.
 - Hay que traducir entre los esquemas de Pydantic y las clases del dominio, y entre los modelos de SQLAlchemy y el dominio ([ADR-002](ADR-002-backend.md), [ADR-004](ADR-004-base-de-datos.md)).
 - Ningún mecanismo del lenguaje impide un import prohibido: depende de la revisión.
 
 **Riesgos aceptados**
-- Que la clase de arquitectura hexagonal muestre una variante distinta (por ejemplo, puertos de entrada explícitos o carpetas por caso de uso) y haya que ajustar la vista de desarrollo (R-09). Se acepta porque el cambio sería de organización dentro del núcleo, no de la frontera.
+- Que la revisión en clase pida otra organización interna y haya que ajustar la vista de desarrollo (R-09). Se acepta porque el cambio sería dentro del núcleo, no de la frontera.
 - Que, sin las capas de Clean, la lógica de negocio se filtre a los adaptadores (por ejemplo, el cálculo del descuento en el adaptador del SIA o el bloqueo del doble pago en la API). Se mitiga con la regla de [ADR-003](ADR-003-frontend.md) y [estandares.md](../equipo/estandares.md): toda regla de negocio vive en el núcleo, y el revisor lo comprueba en cada pull request.
 
 ## Qué debe confirmarse tras la clase de arquitectura hexagonal
 
 | # | Qué confirmar | Opción propuesta |
 |---|---|---|
-| 1 | ¿Los puertos de entrada son interfaces explícitas o los casos de uso son el puerto de entrada? | Los casos de uso son el puerto de entrada; `puertos/` contiene solo los de salida |
-| 2 | ¿`puertos/` se divide en `entrada/` y `salida/`? | Depende de la respuesta 1 |
+| 1 | ¿Los puertos de entrada son interfaces explícitas o los casos de uso son el puerto de entrada? | Interfaces explícitas (`abc.ABC`) en `puertos/entrada/`, implementadas por un servicio en `aplicacion/`, como en la presentación de la clase |
+| 2 | ¿`puertos/` se divide en `entrada/` y `salida/`? | Sí |
 | 3 | Dónde vive la raíz de composición que lee el `.env` y ensambla los adaptadores | Fuera del núcleo y de `adaptadores/`, en `src/backend/arranque.py` (resuelto en la [vista de desarrollo](../vistas/03-desarrollo.md)) |
 | 4 | Cómo se verifica la regla de dependencia | Búsqueda de imports en la lista de verificación de revisión; evaluar una herramienta que la compruebe en cada pull request |
 | 5 | Dónde se genera la imagen QR (PA-09) | En un adaptador de salida (`adaptadores/salida/qr/`) detrás del puerto `GeneradorQR`, para no meter la librería en el núcleo (resuelto en la vista de desarrollo) |

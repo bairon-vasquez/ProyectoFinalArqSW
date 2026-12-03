@@ -1,8 +1,8 @@
 # Contexto del sistema de boletería
 
-Autor: Sergio Velásquez (gerente de desarrollo) · Equipo LasPalomas · Fecha: 27/11/2026
+Autor: Sergio Velásquez (gerente de desarrollo) · Equipo LasPalomas · 27/11/2026
 
-Fuentes: el enunciado, [vision.md](vision.md), [drivers.md](drivers.md) y los ADR de [docs/adr/](adr/). Los nombres siguen los de los ADR y `drivers.md`; el glosario formal irá en `arquitectura.md`.
+Este documento muestra con quién habla el sistema. Sale del enunciado, la [visión](vision.md), los [drivers](drivers.md) y los [ADR](adr/). El glosario está en la [arquitectura](arquitectura.md).
 
 ## 1. Diagrama de contexto (C4, nivel 1)
 
@@ -11,8 +11,8 @@ Fuentes: el enunciado, [vision.md](vision.md), [drivers.md](drivers.md) y los AD
 title: Contexto del sistema de boletería (C4 nivel 1)
 ---
 flowchart TB
-    Comprador["👤 Comprador<br/>[Persona]<br/>Estudiante, egresado o público general.<br/>Sin contraseña: documento, correo y celular"]
-    Organizador["👤 Organizador de eventos<br/>[Persona]<br/>Registra, publica y cancela eventos"]
+    Comprador[" Comprador<br/>[Persona]<br/>Estudiante, egresado o público general.<br/>Sin contraseña: documento, correo y celular"]
+    Organizador[" Organizador de eventos<br/>[Persona]<br/>Registra, publica y cancela eventos"]
 
     Sistema["Sistema de boletería<br/>[Sistema de software]<br/>Cartelera, reservas, pagos, boletas con QR<br/>y control del cupo"]
 
@@ -31,7 +31,7 @@ flowchart TB
 
     subgraph Leyenda
         direction LR
-        L1["👤 Persona"]
+        L1[" Persona"]
         L2["Sistema en construcción"]
         L3["Sistema externo"]
     end
@@ -44,32 +44,52 @@ flowchart TB
     class Pasarela,SIA,Mensajeria,L3 externo
 ```
 
-Las flechas indican quién inicia el intercambio. Los tres sistemas externos se usan en su versión simulada (S-06), según la definición del enunciado.
+Las flechas muestran quién inicia cada intercambio. Los tres sistemas externos son simulados (S-06), como los define el enunciado.
 
 ## 2. Catálogo de elementos
 
-| Elemento | Tipo | Responsabilidad | Qué intercambia con el sistema | Fuente |
-|---|---|---|---|---|
-| Comprador | Persona | Consulta eventos, compra boletas y las recibe | **Envía:** documento, correo, celular, evento, localidad, cantidad (1 a 4), orden de pago. **Recibe:** cartelera con cupo, precio con descuento o aviso de tarifa general (S-05), estado de la reserva y del pago | Enunciado (actor); RN-04 |
-| Organizador de eventos | Persona | Gestiona los eventos y sus localidades | **Envía:** nombre, fecha, hora de inicio, lugar, localidades (aforo y precio en COP), órdenes de publicar y cancelar. **Recibe:** el evento con su estado | Enunciado (actor); RN-01, RN-02, RN-10; acceso según S-03 |
-| Sistema de boletería | Sistema en construcción | Aplica las reglas de negocio RN-01 a RN-11: cupo, reservas, pagos, tarifas, boletas, cancelación y cierre de la venta | — | Enunciado |
-| Pasarela de pago | Sistema externo | Cobra, notifica el resultado y reembolsa | **Recibe:** solicitud de pago (reserva, monto en COP) y solicitud de reembolso (referencia del pago, monto). **Envía:** resultado aprobado, rechazado o pendiente, con su referencia; notificación posterior de un pago pendiente | Enunciado (actor); RN-06, RN-07, RN-10; [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md) |
-| SIA | Sistema externo | Indica el tipo de público de un documento | **Recibe:** número de documento. **Envía:** estudiante, egresado, ambos o ninguno (S-04); puede no responder (S-05) | Enunciado (actor); RN-09; [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md) |
-| Servicio de mensajería | Sistema externo | Entrega las notificaciones al comprador | **Recibe:** boletas con código y QR, aviso de reembolso, aviso de cancelación del evento. **Entrega** al comprador por correo o celular (S-07); el simulado escribe en consola o archivo | Enunciado (actor); RN-07, RN-08, RN-10; [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md) |
+### Personas
 
-El tiempo no aparece como sistema externo: es un puerto interno (Reloj) con un adaptador del sistema y uno controlable ([ADR-007](adr/ADR-007-reloj-como-puerto.md)). La base de datos tampoco: es parte del sistema ([ADR-004](adr/ADR-004-base-de-datos.md)).
+**Comprador.** Consulta eventos, compra boletas y las recibe (enunciado, RN-04).
+- Envía: documento, correo, celular, evento, localidad, cantidad (1 a 4) y la orden de pago.
+- Recibe: la cartelera con el cupo, el precio con descuento o el aviso de tarifa general (S-05) y el estado de su reserva y su pago.
+
+**Organizador de eventos.** Gestiona los eventos y sus localidades (enunciado, RN-01, RN-02, RN-10; acceso según S-03).
+- Envía: nombre, fecha, hora de inicio, lugar, localidades (aforo y precio en pesos) y las órdenes de publicar o cancelar.
+- Recibe: el evento con su estado.
+
+### Sistema en construcción
+
+**Sistema de boletería.** Aplica las reglas RN-01 a RN-11: cupo, reservas, pagos, tarifas, boletas, cancelación y cierre de la venta.
+
+### Sistemas externos
+
+**Pasarela de pago.** Cobra, avisa el resultado y reembolsa (RN-06, RN-07, RN-10, [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)).
+- Recibe: la solicitud de pago (reserva y monto) y la de reembolso (referencia del pago y monto).
+- Envía: aprobado, rechazado o pendiente, con su referencia, y después la notificación de un pago que estaba pendiente.
+
+**SIA.** Dice qué tipo de público es un documento (RN-09, [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)).
+- Recibe: el número de documento.
+- Envía: estudiante, egresado, ambos o ninguno (S-04). Puede no responder (S-05).
+
+**Servicio de mensajería.** Entrega las notificaciones al comprador (RN-07, RN-08, RN-10, [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)).
+- Recibe: las boletas con código y QR, el aviso de reembolso y el de cancelación del evento.
+- Entrega: por correo o celular (S-07). El simulado escribe en la consola o en un archivo.
+
+El tiempo no aparece como sistema externo porque es un puerto interno, el Reloj, con un adaptador del sistema y otro controlable ([ADR-007](adr/ADR-007-reloj-como-puerto.md)). La base de datos tampoco, porque es parte del sistema ([ADR-004](adr/ADR-004-base-de-datos.md)).
 
 ## 3. Justificación
 
-| Decisión del diagrama | Drivers | ADR |
-|---|---|---|
-| Solo dos personas y tres sistemas externos: los actores del enunciado, sin agregar otros | Enunciado (actores); [vision.md](vision.md) sección 4 | — |
-| Cada sistema externo se conecta por un puerto propio, con adaptadores simulados intercambiables | OB-03, RT-05, EAC-01, EAC-02, S-06 | [ADR-001](adr/ADR-001-estilo-arquitectonico.md), [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md) |
-| La pasarela inicia un intercambio (notificación posterior), no solo responde | RN-06, RN-07, EAC-05, PA-03 | [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md) |
-| El SIA puede no responder y la compra sigue | RN-09, EAC-06, S-05 | [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md) |
-| Comprador y organizador usan una interfaz web con pantallas | RT-06 | [ADR-003](adr/ADR-003-frontend.md) |
-| El comprador no tiene contraseña | RN-04, PA-05, S-10 | — |
+- **Solo dos personas y tres sistemas externos.** Son los actores del enunciado, sin agregar otros (ver también los stakeholders de la [visión](vision.md)).
+- **Cada sistema externo tiene su propio puerto**, con adaptadores simulados que se pueden cambiar. Responde a OB-03, RT-05, EAC-01, EAC-02 y S-06 ([ADR-001](adr/ADR-001-estilo-arquitectonico.md), [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)).
+- **La pasarela también inicia un intercambio**, porque notifica después. Responde a RN-06, RN-07, EAC-05 y PA-03 ([ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)).
+- **Si el SIA no responde, la compra sigue.** Responde a RN-09, EAC-06 y S-05 ([ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)).
+- **Comprador y organizador usan pantallas web.** Responde a RT-06 ([ADR-003](adr/ADR-003-frontend.md)).
+- **El comprador no tiene contraseña.** Responde a RN-04, PA-05 y S-10.
 
 ## 4. Comportamiento
 
-Secuencias que recorren este contexto: compra de punta a punta (CU-05, CU-06, CU-07, CU-08), pago pendiente con confirmación tardía (CU-07, CU-10) y cancelación de un evento (CU-04). **Pendiente Iteración 1.**
+Faltan las secuencias que recorren este contexto, previstas para la iteración 1:
+- Compra completa (CU-05, CU-06, CU-07, CU-08).
+- Pago pendiente con confirmación tardía (CU-07, CU-10).
+- Cancelación de un evento (CU-04).

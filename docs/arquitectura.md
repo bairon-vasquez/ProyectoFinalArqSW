@@ -1,136 +1,152 @@
 # Documento de arquitectura: sistema de boletería para los eventos culturales de la universidad
 
-- Versión: 0.1 | Estado: en construcción | Fecha: 27/11/2026 | Autor: Sergio Velásquez (gerente de desarrollo)
+Versión 0.1, en construcción · Autor: Sergio Velásquez (gerente de desarrollo) · 27/11/2026
 
-Adaptación de arc42. Este documento **enlaza** los artefactos de arquitectura y no copia su contenido: si algo cambia, se cambia en su documento de origen. Lo que vive solo aquí es la estrategia de solución (sección 4), los conceptos transversales (6), la deuda técnica (9) y el glosario (10).
+Seguimos la idea de arc42. Este documento **enlaza** a los demás en vez de copiarlos: si algo cambia, se cambia en su documento original. Solo aquí están la estrategia de solución (sección 4), los conceptos transversales (6), la deuda técnica (9) y el glosario (10).
 
 ## 1. Introducción y objetivos
 
-La universidad vende hoy las boletas de sus conciertos, obras de teatro y conferencias en efectivo, en taquilla y con listas impresas, lo que produce filas y sobreventa. El sistema vende en línea, cobra por medios electrónicos y controla el cupo. La pasarela de pago y el servicio de mensajería pueden cambiar sin modificar el dominio ni los casos de uso.
+Hoy la universidad vende las boletas de sus conciertos, obras y conferencias en efectivo, en taquilla y con listas impresas, y eso produce filas y sobreventa. El sistema vende en línea, cobra por medios electrónicos y controla el cupo. La pasarela de pago y la mensajería se pueden cambiar sin tocar el dominio ni los casos de uso.
 
-- Problema, objetivos de negocio (OB-01 a OB-05), alcance y stakeholders: [vision.md](vision.md).
-- Casos de uso y reglas de negocio: [drivers.md, sección 1](drivers.md#1-casos-de-uso).
-- Objetivos de calidad: sección 8 de este documento.
+- El problema, los objetivos (OB-01 a OB-05), el alcance y los interesados están en la [visión](vision.md).
+- Los casos de uso y las reglas de negocio, en los [drivers](drivers.md#1-casos-de-uso).
+- Los objetivos de calidad, en la sección 8.
 
 ## 2. Restricciones
 
-Las restricciones RT-01 a RT-11 son de origen docente y no se negocian. Están con su tipo e impacto en [drivers.md, sección 3](drivers.md#3-restricciones) y con su texto original en [vision.md, sección 5](vision.md#5-restricciones).
+Las restricciones RT-01 a RT-11 las pone el docente y no se negocian. Su texto está en la [visión](vision.md#5-restricciones) y lo que implica cada una en los [drivers](drivers.md#3-restricciones).
 
 ## 3. Contexto
 
-Comprador, organizador, pasarela de pago, SIA y servicio de mensajería, con lo que se intercambia con cada uno: [contexto.md](contexto.md).
+Con quién habla el sistema (comprador, organizador, pasarela, SIA y mensajería) y qué intercambia con cada uno está en el [contexto](contexto.md).
 
 ## 4. Estrategia de solución
 
-| Driver | Enfoque | ADR |
-|---|---|---|
-| OB-03, RT-01, RT-02, PA-01 | Arquitectura hexagonal: núcleo (dominio, casos de uso, puertos) rodeado de adaptadores de entrada y de salida, con una sola frontera verificable | [ADR-001](adr/ADR-001-estilo-arquitectonico.md) |
-| RT-02, RT-06, RT-07 | Backend en Python 3.12 + FastAPI como API REST con OpenAPI; FastAPI y Pydantic solo en el adaptador de entrada | [ADR-002](adr/ADR-002-backend.md) |
-| RT-06, RT-02 | Frontend Angular como SPA aparte, con `admin/` y `comprador/`; sin reglas de negocio | [ADR-003](adr/ADR-003-frontend.md) |
-| RT-03, OB-01, EAC-03 | PostgreSQL con docker-compose; SQLAlchemy y Alembic solo en el adaptador de persistencia, detrás de repositorios | [ADR-004](adr/ADR-004-base-de-datos.md), [ADR-006](adr/ADR-006-persistencia.md) |
-| OB-03, RT-05, EAC-01, EAC-02, PA-03, PA-04 | Un puerto por sistema externo (`PasarelaPago`, `ServicioMensajeria`, `ConsultaSIA`) con un adaptador por proveedor, elegido por el `.env` en `arranque.py` | [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md) |
-| RT-04, OB-04, EAC-04 | Puerto `Reloj` con `RelojSistema` y `RelojControlable`, elegido por la variable `RELOJ` | [ADR-007](adr/ADR-007-reloj-como-puerto.md) |
+- **Arquitectura hexagonal.** Un núcleo (dominio, aplicación y puertos de entrada y de salida) rodeado de adaptadores de entrada y de salida, con una sola frontera que se puede verificar. Responde a OB-03, RT-01, RT-02 y PA-01 ([ADR-001](adr/ADR-001-estilo-arquitectonico.md)).
+- **Backend en Python 3.12 con FastAPI**, como API REST con OpenAPI. FastAPI y Pydantic solo viven en el adaptador de entrada. Responde a RT-02, RT-06 y RT-07 ([ADR-002](adr/ADR-002-backend.md)).
+- **Frontend en Angular** como aplicación aparte, con `admin/` y `comprador/` y sin reglas de negocio. Responde a RT-06 y RT-02 ([ADR-003](adr/ADR-003-frontend.md)).
+- **PostgreSQL con docker-compose.** SQLAlchemy y Alembic solo en el adaptador de persistencia, detrás de repositorios. Responde a RT-03, OB-01 y EAC-03 ([ADR-004](adr/ADR-004-base-de-datos.md), [ADR-006](adr/ADR-006-persistencia.md)).
+- **Un puerto por sistema externo** (`PasarelaPago`, `ServicioMensajeria`, `ConsultaSIA`) y un adaptador por proveedor, elegido en el `.env` y conectado en `arranque.py`. Responde a OB-03, RT-05, EAC-01, EAC-02, PA-03 y PA-04 ([ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)).
+- **El tiempo es un puerto**, `Reloj`, con `RelojSistema` y `RelojControlable`, elegido por la variable `RELOJ`. Responde a RT-04, OB-04 y EAC-04 ([ADR-007](adr/ADR-007-reloj-como-puerto.md)).
 
 ## 5. Vistas
 
-Vistas 4+1:
+Usamos las vistas 4+1.
 
-| Vista | Documento | Estado |
-|---|---|---|
-| Lógica | [vistas/01-logica.md](vistas/01-logica.md): modelo de dominio, estados y reglas por entidad | Disponible |
-| Procesos | `vistas/02-procesos.md` | Pendiente Iteración 1 |
-| Desarrollo | [vistas/03-desarrollo.md](vistas/03-desarrollo.md): árbol de `src/`, componentes, puertos, adaptadores y regla de dependencia | Disponible |
-| Física | `vistas/04-fisica.md` | Pendiente Iteración 1 |
-| Escenarios (+1) | Casos de uso en [drivers.md, sección 1](drivers.md#1-casos-de-uso); diagramas de secuencia de los casos de uso primarios | Secuencias pendientes Iteración 1 |
+- **Lógica** (disponible): [modelo de dominio](vistas/01-logica.md), estados y reglas por entidad.
+- **Desarrollo** (disponible): [carpetas, componentes, puertos, adaptadores](vistas/03-desarrollo.md) y regla de dependencia.
+- **Procesos** (pendiente, iteración 1): irá en `vistas/02-procesos.md`.
+- **Física** (pendiente, iteración 1): irá en `vistas/04-fisica.md`.
+- **Escenarios**: los [casos de uso](drivers.md#1-casos-de-uso). Faltan las secuencias de los primarios, para la iteración 1.
 
 ## 6. Conceptos transversales
 
-| Concepto | Cómo se resuelve | Dónde se ve |
-|---|---|---|
-| Configuración de adaptadores | `arranque.py` lee `PASARELA_PAGO`, `MENSAJERIA`, `SIA`, `RELOJ` y `DATABASE_URL` del `.env` y conecta cada puerto con su adaptador. Si una variable falta o tiene un valor inválido, el backend no arranca. Cambiar de adaptador no edita código | [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md), [ADR-007](adr/ADR-007-reloj-como-puerto.md), [.env.example](../.env.example), [README](../README.md#configuración-de-adaptadores), [vista de desarrollo, sección 3](vistas/03-desarrollo.md#3-catálogo-de-elementos) |
-| Manejo de errores de integración | `ResultadoPago` con estados aprobado, rechazado y pendiente. La confirmación posterior llega por un endpoint de notificación y es idempotente. El reembolso se pide sobre la referencia del pago. Sin respuesta del SIA se aplica la tarifa general con aviso (S-05). El núcleo lanza excepciones de dominio y la API las traduce a HTTP en un solo lugar | [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md), [ADR-006](adr/ADR-006-persistencia.md) (doble pago), [estandares.md, sección 5](equipo/estandares.md#5-manejo-de-errores) |
-| Concurrencia del cupo | Transacción corta: se bloquea la fila de la localidad (`SELECT ... FOR UPDATE`) y luego se calcula el cupo. Orden fijo de bloqueos: comprador → localidad → reserva → pago. La base respalda con `CHECK` y con índices únicos | [ADR-006](adr/ADR-006-persistencia.md), [vista lógica, sección 4](vistas/01-logica.md#4-reglas-de-negocio-por-entidad), EAC-03 |
-| Tiempo | Toda regla que depende de la hora (vencimiento, cierre de la venta, confirmación tardía) la recibe del puerto `Reloj`, en America/Bogota. El núcleo nunca lee la hora del sistema y la base nunca decide vigencias | [ADR-007](adr/ADR-007-reloj-como-puerto.md), [vista de desarrollo, regla D2](vistas/03-desarrollo.md#4-regla-de-dependencia-verificable), EAC-04 |
+### Configuración de adaptadores
+
+`arranque.py` lee `PASARELA_PAGO`, `MENSAJERIA`, `SIA`, `RELOJ` y `DATABASE_URL` del `.env` y conecta cada puerto con su adaptador. Si una variable falta o está mal, el backend no arranca. Cambiar de adaptador no requiere editar código.
+
+Más detalle: [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md), [ADR-007](adr/ADR-007-reloj-como-puerto.md), [ejemplo del .env](../.env.example), [README](../README.md#configuración-de-adaptadores) y [vista de desarrollo](vistas/03-desarrollo.md#3-catálogo-de-elementos).
+
+### Errores de integración
+
+El resultado de un pago es aprobado, rechazado o pendiente. La confirmación que llega después entra por un endpoint de notificación y, si llega repetida, no hace nada dos veces. El reembolso se pide sobre la referencia del pago. Si el SIA no responde, se cobra tarifa general y se avisa (S-05). El núcleo lanza excepciones de dominio y la API las convierte a HTTP en un solo lugar.
+
+Más detalle: [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md), [ADR-006](adr/ADR-006-persistencia.md) (doble pago) y [estándares](equipo/estandares.md#5-manejo-de-errores).
+
+### Concurrencia del cupo
+
+En una transacción corta se bloquea la fila de la localidad (`SELECT ... FOR UPDATE`) y después se calcula el cupo. Los bloqueos siempre se toman en el mismo orden: comprador → localidad → reserva → pago. La base ayuda con `CHECK` e índices únicos.
+
+Más detalle: [ADR-006](adr/ADR-006-persistencia.md), [vista lógica](vistas/01-logica.md#4-reglas-de-negocio-por-entidad) y EAC-03.
+
+### Tiempo
+
+Todo lo que depende de la hora (vencimiento, cierre de venta y confirmación tardía) la recibe del puerto `Reloj`, en America/Bogota. El núcleo nunca lee la hora del sistema y la base nunca decide si algo venció.
+
+Más detalle: [ADR-007](adr/ADR-007-reloj-como-puerto.md), [regla de dependencia](vistas/03-desarrollo.md#4-regla-de-dependencia-verificable) y EAC-04.
 
 ## 7. Decisiones
 
-| ADR | Decisión | Estado | Drivers |
-|---|---|---|---|
-| [ADR-001](adr/ADR-001-estilo-arquitectonico.md) | Arquitectura hexagonal | Propuesto (se acepta tras la clase de arquitectura hexagonal) | OB-03, RT-01, RT-02, RT-10, RT-08, EAC-01, EAC-02 |
-| [ADR-002](adr/ADR-002-backend.md) | Python 3.12 + FastAPI | Aceptado | RT-02, RT-05, RT-06, RT-07, OB-01 |
-| [ADR-003](adr/ADR-003-frontend.md) | Angular como SPA | Aceptado | RT-02, RT-06, RT-11 |
-| [ADR-004](adr/ADR-004-base-de-datos.md) | PostgreSQL con docker-compose | Aceptado | RT-03, OB-01, RT-11 |
-| [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md) | Puertos con un adaptador por proveedor, elegido por el `.env` | Aceptado | OB-03, RT-05, EAC-01, EAC-02, EAC-05, EAC-06 |
-| [ADR-006](adr/ADR-006-persistencia.md) | SQLAlchemy 2 + Alembic detrás de repositorios; bloqueo de la localidad para el cupo | Aceptado | OB-01, RT-02, RT-03, EAC-03, EAC-05 |
-| [ADR-007](adr/ADR-007-reloj-como-puerto.md) | Puerto Reloj con reloj del sistema y reloj controlable | Aceptado | RT-04, OB-04, EAC-04 |
+- [ADR-001](adr/ADR-001-estilo-arquitectonico.md): arquitectura hexagonal. **Propuesto**; se acepta después de la clase de hexagonal. Drivers: OB-03, RT-01, RT-02, RT-08, EAC-01, EAC-02.
+- [ADR-002](adr/ADR-002-backend.md): Python 3.12 con FastAPI. Aceptado. Drivers: RT-02, RT-05, RT-06, RT-07, OB-01.
+- [ADR-003](adr/ADR-003-frontend.md): Angular como aplicación de una sola página. Aceptado. Drivers: RT-02, RT-06, RT-11.
+- [ADR-004](adr/ADR-004-base-de-datos.md): PostgreSQL con docker-compose. Aceptado. Drivers: RT-03, OB-01, RT-11.
+- [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md): puertos con un adaptador por proveedor, elegido en el `.env`. Aceptado. Drivers: OB-03, RT-05, EAC-01, EAC-02, EAC-05, EAC-06.
+- [ADR-006](adr/ADR-006-persistencia.md): SQLAlchemy 2 y Alembic detrás de repositorios, con bloqueo de la localidad para el cupo. Aceptado. Drivers: OB-01, RT-02, RT-03, EAC-03, EAC-05.
+- [ADR-007](adr/ADR-007-reloj-como-puerto.md): puerto Reloj con reloj del sistema y controlable. Aceptado. Drivers: RT-04, OB-04, EAC-04.
 
-[NECESITA ACLARACIÓN: ADR-002, ADR-004, ADR-006 y ADR-007 piden confirmar que Sergio aprobó su estado Aceptado, como exige `normas.md` para decisiones de arquitectura.]
+Sergio registra su revisión de los ADR-002, 004, 006 y 007 en el pull request, como piden las [normas](equipo/normas.md).
 
 ## 8. Requisitos de calidad
 
-Los escenarios completos, con sus seis partes y su medida, están en [drivers.md, sección 2](drivers.md#2-escenarios-de-atributos-de-calidad). La prioridad es una propuesta del equipo, a confirmar con el docente, y sigue los cuadrantes de [drivers.md, sección 5](drivers.md#5-matriz-de-priorización).
+Los escenarios completos con su medida están en los [drivers](drivers.md#2-escenarios-de-atributos-de-calidad). La prioridad sigue la [matriz de priorización](drivers.md#5-matriz-de-priorización).
 
-| EAC | Atributo (ISO/IEC 25010) | Prioridad | ADR | Se verifica en |
-|---|---|---|---|---|
-| EAC-01 | Mantenibilidad: modificabilidad (cambiar pasarela) | Alta | ADR-001, ADR-005 | `specs/007-pagar-reserva/validacion.md` |
-| EAC-02 | Mantenibilidad: modificabilidad (cambiar mensajería) | Alta | ADR-001, ADR-005 | `specs/008-emitir-boletas/validacion.md` |
-| EAC-03 | Adecuación funcional: corrección (integridad del cupo) | Alta | ADR-004, ADR-006 | `specs/006-reservar-boletas/validacion.md` |
-| EAC-04 | Mantenibilidad: capacidad de ser probado (reloj controlable) | Alta | ADR-007 | `specs/009-vencer-reservas/validacion.md` y `specs/006-reservar-boletas/validacion.md` (cierre de la venta) |
-| EAC-05 | Fiabilidad: tolerancia a fallos (pago pendiente, confirmación tardía) | Alta | ADR-005, ADR-006 | `specs/007-pagar-reserva/validacion.md` y `specs/010-procesar-confirmacion-pago/validacion.md` |
-| EAC-06 | Compatibilidad: interoperabilidad (SIA no disponible) | Media | ADR-005 | `specs/006-reservar-boletas/validacion.md` |
-| EAC-07 | Seguridad: integridad (códigos de boleta) | Media | ADR-006 | `specs/008-emitir-boletas/validacion.md` |
+- **EAC-01, cambiar la pasarela** (modificabilidad). Prioridad alta. ADR-001 y ADR-005. Se verifica en la validación de CU-07.
+- **EAC-02, cambiar la mensajería** (modificabilidad). Prioridad alta. ADR-001 y ADR-005. Se verifica en la validación de CU-08.
+- **EAC-03, integridad del cupo** (corrección funcional). Prioridad alta. ADR-004 y ADR-006. Se verifica en la validación de CU-06.
+- **EAC-04, reloj controlable** (capacidad de ser probado). Prioridad alta. ADR-007. Se verifica en CU-09 y, para el cierre de venta, en CU-06.
+- **EAC-05, pago pendiente y confirmación tardía** (tolerancia a fallos). Prioridad alta. ADR-005 y ADR-006. Se verifica en CU-07 y CU-10.
+- **EAC-06, SIA no disponible** (interoperabilidad). Prioridad media. ADR-005. Se verifica en CU-06.
+- **EAC-07, códigos de boleta** (integridad). Prioridad media. ADR-006. Se verifica en CU-08.
 
-Ninguna carpeta de `specs/` existe todavía. Las de CU-06 y CU-07 se crean en la semana 0; las de CU-08, CU-09 y CU-10 aún no tienen especificación ([drivers.md, sección 1.2](drivers.md#12-catálogo)).
+Ya existen las specs de [CU-06](../specs/006-reservar-boletas/validacion.md) y [CU-07](../specs/007-pagar-reserva/validacion.md). Las de CU-08, CU-09 y CU-10 todavía no ([catálogo](drivers.md#12-catálogo)).
 
 ## 9. Riesgos y deuda técnica
 
-Los riesgos de proyecto R-01 a R-09 están en [vision.md, sección 6](vision.md#riesgos). Aquí se registran los riesgos técnicos que surgen de los ADR y la deuda técnica aceptada.
+Los riesgos del proyecto (R-01 a R-09) están en la [visión](vision.md#riesgos). Aquí van los riesgos técnicos que salen de los ADR y la deuda que aceptamos.
 
-| ID | Riesgo o deuda | Origen | Impacto | Respuesta |
-|---|---|---|---|---|
-| R-10 | Riesgo: lógica de negocio que se filtra a los adaptadores, por haber menos capas que en Clean Architecture | [ADR-001](adr/ADR-001-estilo-arquitectonico.md) | Una regla fuera del núcleo no se puede probar con el reloj controlable y rompe la coherencia de la documentación con el código | Toda regla vive en el núcleo; el revisor lo comprueba en cada pull request ([checklist](equipo/checklist-revision.md)) |
-| R-11 | Riesgo: interbloqueo entre casos de uso que bloquean filas en distinto orden | [ADR-006](adr/ADR-006-persistencia.md) | La base aborta una transacción y el usuario recibe un error; nunca hay sobreventa | Orden fijo de bloqueos: comprador → localidad → reserva → pago |
-| R-12 | Riesgo: `RelojControlable` activo por error fuera de la demostración | [ADR-007](adr/ADR-007-reloj-como-puerto.md) | Cualquiera podría adelantar el tiempo y vencer reservas o cerrar la venta | El control solo existe con `RELOJ=controlable`; el README lo documenta como exclusivo de la demostración |
-| R-13 | Riesgo: el endpoint de notificaciones de pago no valida el origen | [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md) | Una notificación falsa podría confirmar un pago | Aceptado con los simulados (S-06); con una pasarela real, la validación iría en su adaptador |
-| DT-01 | Deuda: no está definido qué hacer si la pasarela rechaza un reembolso | [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md) | El comprador no recibe su dinero y el sistema no lo detecta | Los simulados siempre aprueban el reembolso. [NECESITA ACLARACIÓN: ¿qué debe pasar si la pasarela rechaza un reembolso?] |
-| DT-02 | Deuda: un pago queda `INICIADO` sin resultado si el proceso cae entre las dos transacciones | [ADR-006](adr/ADR-006-persistencia.md) | La reserva no puede volver a pagarse; no hay cobro doble | Se registra y no se resuelve automáticamente. [NECESITA ACLARACIÓN: ¿qué pasa con un pago `INICIADO` sin resultado cuando la reserva vence?] |
-| DT-03 | Deuda: integrar un proveedor nuevo edita una línea de `arranque.py` | [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md) | No es configuración pura, aunque no toca el núcleo | Aceptado: el enunciado permite agregar adaptadores; alternativa de carga por nombre en el punto 4 de "Qué confirmar" del ADR-005 |
-| DT-04 | Deuda: las reservas de una misma localidad se procesan una tras otra por el bloqueo, sin prueba con volumen real | [ADR-006](adr/ADR-006-persistencia.md), S-01, S-02 | Con mucha demanda en una sola localidad, las reservas esperan | Aceptado para el volumen de demostración |
-| DT-05 | Deuda: casos de uso que no se construyan en las dos iteraciones | [priorizacion.md](priorizacion.md) (DP-05) | Reglas del enunciado sin implementar | Se listan aquí al cierre de la iteración 2, con su issue en el tablero |
+### Riesgos técnicos
+
+- **R-10. Reglas de negocio que se cuelan en los adaptadores**, porque hexagonal tiene menos capas que Clean ([ADR-001](adr/ADR-001-estilo-arquitectonico.md)). Una regla fuera del núcleo no se puede probar con el reloj controlable. *Qué hacemos:* toda regla vive en el núcleo y se revisa en cada pull request con la [lista de verificación](equipo/checklist-revision.md).
+- **R-11. Interbloqueos** si dos casos de uso bloquean filas en distinto orden ([ADR-006](adr/ADR-006-persistencia.md)). La base aborta una transacción y el usuario ve un error, pero nunca hay sobreventa. *Qué hacemos:* un orden fijo de bloqueos.
+- **R-12. Reloj controlable activo por error** fuera de la demostración ([ADR-007](adr/ADR-007-reloj-como-puerto.md)). Cualquiera podría vencer reservas o cerrar la venta. *Qué hacemos:* solo existe con `RELOJ=controlable` y el README lo marca como exclusivo de la demostración.
+- **R-13. El endpoint de notificaciones no valida quién llama** ([ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)). Una notificación falsa podría confirmar un pago. *Qué hacemos:* lo aceptamos con simulados (S-06); con una pasarela real se validaría en su adaptador.
+
+### Deuda técnica
+
+- **DT-01. Reembolso rechazado por la pasarela** ([ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)). El comprador no recibiría su dinero sin que el sistema lo note. Los simulados siempre aprueban; el caso se gestiona a mano.
+- **DT-02. Pago que queda `INICIADO`** si el proceso se cae entre las dos transacciones ([ADR-006](adr/ADR-006-persistencia.md)). Esa reserva no se puede volver a pagar, aunque tampoco se cobra doble. No se resuelve automáticamente.
+- **DT-03. Un proveedor nuevo obliga a editar una línea de `arranque.py`** ([ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)). No es solo configuración, aunque el núcleo no se toca. Lo aceptamos porque el enunciado permite agregar adaptadores.
+- **DT-04. Las reservas de una misma localidad se atienden una por una** por el bloqueo, y no se ha probado con volumen real ([ADR-006](adr/ADR-006-persistencia.md), S-01, S-02). Lo aceptamos para la demostración.
+- **DT-05. Casos de uso que no se alcancen a construir** ([priorización](priorizacion.md), DP-05). Se listan aquí al cerrar la iteración 2, con su issue en el tablero.
 
 ## 10. Glosario
 
-Un mismo concepto tiene el mismo nombre en documentación, código, base de datos, API y pantallas ([estandares.md, sección 3](equipo/estandares.md#3-nombres)). Los nombres en el código vienen de la [vista lógica](vistas/01-logica.md) y la [vista de desarrollo](vistas/03-desarrollo.md).
+Cada concepto se llama igual en la documentación, el código, la base de datos, la API y las pantallas ([estándares](equipo/estandares.md#3-nombres)). Los nombres del código salen de la [vista lógica](vistas/01-logica.md) y la [vista de desarrollo](vistas/03-desarrollo.md).
 
-| Término | Definición | Nombre en el código |
-|---|---|---|
-| Evento | Concierto, obra de teatro o conferencia, con nombre, fecha, hora de inicio, lugar y localidades | `Evento` |
-| Borrador / publicado / cancelado | Estados del evento; solo el publicado aparece en la cartelera | `EstadoEvento.BORRADOR`, `PUBLICADO`, `CANCELADO` |
-| Localidad | Zona del escenario con aforo y precio propios en COP | `Localidad` |
-| Aforo | Número máximo de boletas de una localidad | `Localidad.aforo` |
-| Cupo disponible | Aforo menos boletas pagadas menos boletas en reservas vigentes | `Localidad.cupo_disponible()` |
-| Cartelera | Lista de eventos publicados con su cupo | `ConsultarCartelera` |
-| Comprador | Persona que compra; se identifica con documento, correo y celular, sin contraseña | `Comprador` |
-| Tipo de público | Estudiante, egresado, ambos o ninguno, según el SIA | `TipoPublico` |
-| Organizador | Persona que registra, publica y cancela eventos | Rol de la parte `admin/`; acceso por `AccederAdministracion` |
-| Reserva | Apartado de 1 a 4 boletas de una localidad durante 10 minutos | `Reserva` |
-| Reserva vigente | Reserva sin pago confirmado cuyo plazo no ha vencido según el Reloj | `Reserva.esta_vigente(ahora)` |
-| Vencimiento | Fin del plazo de 10 minutos; libera el cupo | `Reserva.vence_en`, `VencerReservas` |
-| Pago | Intento de pago de una reserva en la pasarela, con su resultado | `Pago`, `ResultadoPago` |
-| Pago pendiente | La pasarela aún no responde si aprueba o rechaza; bloquea un nuevo intento | `EstadoPago.PENDIENTE` |
-| Pago activo | Pago iniciado, pendiente o aprobado; impide otro pago de la misma reserva | `Pago.esta_activo()` |
-| Confirmación tardía | Confirmación de un pago que llega con la reserva ya vencida | `ProcesarConfirmacionPago` |
-| Reembolso | Devolución por el mismo medio de pago | `PasarelaPago.reembolsar()`, `EstadoPago.REEMBOLSADO` |
-| Boleta | Comprobante de un cupo pagado, con código y QR | `Boleta` |
-| Código de boleta | Identificador único, aleatorio y no consecutivo | `Boleta.codigo` |
-| Imagen QR | Imagen generada a partir del código de la boleta | `GeneradorQR` |
-| Cierre de la venta | Desde la hora de inicio no se aceptan reservas ni pagos | `Evento.venta_abierta(ahora)` |
-| Notificación | Mensaje al comprador: boletas con QR, aviso de reembolso o de cancelación | `Notificacion`, `ServicioMensajeria` |
-| Núcleo | Dominio y casos de uso, con sus puertos | `src/backend/nucleo/` |
-| Puerto | Interfaz del núcleo con lo que ofrece (casos de uso) o lo que necesita del exterior | `src/backend/nucleo/puertos/`, `src/backend/nucleo/casos_uso/` |
-| Adaptador | Componente fuera del núcleo que implementa o usa un puerto | `src/backend/adaptadores/` |
-| Simulado | Adaptador que imita un sistema externo sin conectarse a él | `PasarelaSimuladaA`, `PasarelaSimuladaB`, `MensajeriaConsola`, `MensajeriaArchivo`, `SIASimulado` |
-| Configuración | Variables del `.env` que eligen los adaptadores al arrancar | `.env`, `arranque.py` |
-| Raíz de composición | Punto que conecta cada puerto con su adaptador | `src/backend/arranque.py` |
-| Reloj controlable | Adaptador del Reloj que se puede adelantar en la demostración | `RelojControlable` |
-| Unidad de trabajo | Frontera de una transacción en la base de datos | `UnidadDeTrabajo` |
+### Negocio
+
+- **Evento** (`Evento`): concierto, obra o conferencia, con nombre, fecha, hora de inicio, lugar y localidades.
+- **Borrador, publicado, cancelado** (`EstadoEvento.BORRADOR`, `PUBLICADO`, `CANCELADO`): estados del evento. Solo el publicado sale en la cartelera.
+- **Localidad** (`Localidad`): zona del escenario con su aforo y su precio en pesos.
+- **Aforo** (`Localidad.aforo`): máximo de boletas de una localidad.
+- **Cupo disponible** (`Localidad.cupo_disponible()`): aforo menos boletas pagadas y en reservas vigentes.
+- **Cartelera** (`ConsultarCartelera`): lista de eventos publicados con su cupo.
+- **Comprador** (`Comprador`): quien compra; se identifica con documento, correo y celular, sin contraseña.
+- **Tipo de público** (`TipoPublico`): estudiante, egresado, ambos o ninguno, según el SIA.
+- **Organizador** (rol de la parte `admin/`, con acceso por `AccederAdministracion`): registra, publica y cancela eventos.
+- **Reserva** (`Reserva`): apartado de 1 a 4 boletas de una localidad durante 10 minutos.
+- **Reserva vigente** (`Reserva.esta_vigente(ahora)`): sin pago confirmado y todavía dentro del plazo según el Reloj.
+- **Vencimiento** (`Reserva.vence_en`, `VencerReservas`): fin de los 10 minutos; libera el cupo.
+- **Pago** (`Pago`, `ResultadoPago`): un intento de pago de una reserva, con su resultado.
+- **Pago pendiente** (`EstadoPago.PENDIENTE`): la pasarela aún no responde; no deja intentar de nuevo.
+- **Pago activo** (`Pago.esta_activo()`): iniciado, pendiente o aprobado; impide otro pago de la misma reserva.
+- **Confirmación tardía** (`ProcesarConfirmacionPago`): llega cuando la reserva ya venció.
+- **Reembolso** (`PasarelaPago.reembolsar()`, `EstadoPago.REEMBOLSADO`): devolución por el mismo medio de pago.
+- **Boleta** (`Boleta`): comprobante de un cupo pagado, con código y QR.
+- **Código de boleta** (`Boleta.codigo`): identificador único, aleatorio y no consecutivo.
+- **Imagen QR** (`GeneradorQR`): imagen generada a partir del código.
+- **Cierre de la venta** (`Evento.venta_abierta(ahora)`): desde la hora de inicio no hay reservas ni pagos.
+- **Notificación** (`Notificacion`, `ServicioMensajeria`): mensaje al comprador con sus boletas o un aviso de reembolso o cancelación.
+
+### Arquitectura
+
+- **Núcleo** (`src/backend/nucleo/`): dominio, aplicación (los servicios de los casos de uso) y puertos.
+- **Puerto** (`nucleo/puertos/entrada/` y `salida/`): interfaz del núcleo, con lo que ofrece o lo que necesita de afuera.
+- **Servicio** (`nucleo/aplicacion/`, por ejemplo `ServicioReservarBoletas`): implementa un puerto de entrada.
+- **Adaptador** (`src/backend/adaptadores/`): pieza fuera del núcleo que implementa o usa un puerto.
+- **Simulado** (`PasarelaSimuladaA`, `PasarelaSimuladaB`, `MensajeriaConsola`, `MensajeriaArchivo`, `SIASimulado`): adaptador que imita un sistema externo sin conectarse a él.
+- **Configuración** (`.env`, `arranque.py`): variables que eligen los adaptadores al arrancar.
+- **Raíz de composición** (`src/backend/arranque.py`): donde se conecta cada puerto con su adaptador.
+- **Reloj controlable** (`RelojControlable`): reloj que se puede adelantar en la demostración.
+- **Unidad de trabajo** (`UnidadDeTrabajo`): lo que agrupa una transacción de la base de datos.
