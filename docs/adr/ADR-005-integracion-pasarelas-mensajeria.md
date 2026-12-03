@@ -209,12 +209,14 @@ Si el SIA no responde o no encuentra el documento, el adaptador lanza una excepc
 - Que una pasarela real necesite algo que los simulados no muestran (firma de las notificaciones, montos en otra unidad). Se acepta porque la integración real está fuera de alcance (S-06); la validación del origen quedaría en su adaptador.
 - Que el reembolso falle sin un manejo definido (DT-01).
 
-## Qué debe confirmarse tras la clase de arquitectura hexagonal
+## Qué debía confirmarse tras la clase de arquitectura hexagonal
 
-| # | Qué confirmar | Opción propuesta |
+Revisado y aprobado el 03/12/2026 por Sergio Velásquez (gerente de desarrollo).
+
+| # | Qué confirmar | Decisión |
 |---|---|---|
-| 1 | Puertos como clase abstracta o `Protocol` | Clase abstracta (`abc.ABC`) |
-| 2 | Carpeta de `arranque.py` (punto 3 del ADR-001) | `src/backend/arranque.py`: resuelto en la [vista de desarrollo](../vistas/03-desarrollo.md) |
-| 3 | Confirmación de pagos pendientes | Endpoint de notificación que simula el webhook |
-| 4 | Si el registro de adaptadores se mantiene en `arranque.py` o se carga por nombre desde el `.env`, para que integrar un proveedor no edite ningún archivo existente | Registro en `arranque.py`: es más simple de revisar |
-| 5 | Si este ADR sigue válido en caso de que ADR-001 cambie a Clean Architecture | Sí: los puertos pasan a ser gateways y el resto se mantiene |
+| 1 | Puertos como clase abstracta o `Protocol` | **Decidido:** clase abstracta (`abc.ABC`), como fija `AGENTS.md` |
+| 2 | Carpeta de `arranque.py` (punto 3 del ADR-001) | **Decidido:** `src/backend/arranque.py` ([vista de desarrollo](../vistas/03-desarrollo.md)) |
+| 3 | Confirmación de pagos pendientes | **Decidido (02/12/2026):** endpoint de notificación que simula el webhook |
+| 4 | Si el registro de adaptadores se mantiene en `arranque.py` o se carga por nombre desde el `.env`, para que integrar un proveedor no edite ningún archivo existente | **Decidido:** registro en `arranque.py`, más simple de revisar; la edición de una línea al integrar un proveedor queda como DT-03 en `arquitectura.md` |
+| 5 | Si este ADR sigue válido en caso de que ADR-001 cambie a Clean Architecture | **No aplica:** el ADR-001 se aceptó con arquitectura hexagonal el 03/12/2026 |
