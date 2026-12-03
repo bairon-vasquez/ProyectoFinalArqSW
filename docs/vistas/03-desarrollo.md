@@ -1,8 +1,8 @@
 # Vista de desarrollo: estructura hexagonal
 
-Autor: Sergio Velásquez (gerente de desarrollo) · Equipo LasPalomas · Fecha: 27/11/2026
+Autor: Sergio Velásquez (gerente de desarrollo) · Equipo LasPalomas · 27/11/2026
 
-Fuentes: [ADR-001](../adr/ADR-001-estilo-arquitectonico.md) (estilo hexagonal, propuesto), [ADR-002](../adr/ADR-002-backend.md) a [ADR-007](../adr/ADR-007-reloj-como-puerto.md), [drivers.md](../drivers.md) y la [vista lógica](01-logica.md). Esta vista fija los nombres que los ADR dejaron como ilustrativos (repositorios y archivos). Si ADR-001 cambia tras la clase de arquitectura hexagonal, esta vista se ajusta (R-09).
+Esta vista dice dónde va cada cosa en el código y fija los nombres que los ADR dejaron como ejemplo. Sale de los ADR ([001](../adr/ADR-001-estilo-arquitectonico.md) a [007](../adr/ADR-007-reloj-como-puerto.md)), los [drivers](../drivers.md) y la [vista lógica](01-logica.md). El ADR-001 sigue propuesto: si cambia después de la clase de hexagonal, esta vista se ajusta (R-09).
 
 ## 1. Árbol de `src/`
 
@@ -16,28 +16,31 @@ src/
 │   │   │   ├── reserva.py              # Reserva, Boleta, EstadoReserva, EstadoBoleta
 │   │   │   ├── pago.py                 # Pago, EstadoPago, SolicitudPago, ResultadoPago, ResultadoReembolso
 │   │   │   ├── notificacion.py         # Notificacion
-│   │   │   └── excepciones.py          # excepciones de dominio (estandares.md, sección 5)
-│   │   ├── casos_uso/                  # PUERTOS DE ENTRADA: un archivo por caso de uso
-│   │   │   ├── registrar_evento.py     # CU-01
-│   │   │   ├── editar_evento.py        # CU-02
-│   │   │   ├── publicar_evento.py      # CU-03
-│   │   │   ├── cancelar_evento.py      # CU-04
-│   │   │   ├── consultar_cartelera.py  # CU-05
-│   │   │   ├── reservar_boletas.py     # CU-06
-│   │   │   ├── pagar_reserva.py        # CU-07
-│   │   │   ├── emitir_boletas.py       # CU-08
-│   │   │   ├── vencer_reservas.py      # CU-09
-│   │   │   ├── procesar_confirmacion_pago.py  # CU-10
-│   │   │   ├── consultar_estado_reserva.py    # CU-11
-│   │   │   └── acceder_administracion.py      # CU-12
-│   │   └── puertos/                    # PUERTOS DE SALIDA: interfaces que el núcleo necesita
-│   │       ├── repositorios.py         # RepositorioEventos, RepositorioCompradores,
-│   │       │                           # RepositorioReservas, RepositorioPagos, UnidadDeTrabajo
-│   │       ├── pasarela_pago.py        # PasarelaPago
-│   │       ├── servicio_mensajeria.py  # ServicioMensajeria
-│   │       ├── consulta_sia.py         # ConsultaSIA
-│   │       ├── reloj.py                # Reloj
-│   │       └── generador_qr.py         # GeneradorQR
+│   │   │   └── excepciones.py          # excepciones de dominio (estándares, sección 5)
+│   │   ├── aplicacion/                 # SERVICIOS: implementan los puertos de entrada, uno por archivo
+│   │   │   ├── registrar_evento.py                 # CU-01  ServicioRegistrarEvento
+│   │   │   ├── editar_evento.py                    # CU-02  ServicioEditarEvento
+│   │   │   ├── publicar_evento.py                  # CU-03  ServicioPublicarEvento
+│   │   │   ├── cancelar_evento.py                  # CU-04  ServicioCancelarEvento
+│   │   │   ├── consultar_cartelera.py              # CU-05  ServicioConsultarCartelera
+│   │   │   ├── reservar_boletas.py                 # CU-06  ServicioReservarBoletas
+│   │   │   ├── pagar_reserva.py                    # CU-07  ServicioPagarReserva
+│   │   │   ├── emitir_boletas.py                   # CU-08  ServicioEmitirBoletas
+│   │   │   ├── vencer_reservas.py                  # CU-09  ServicioVencerReservas
+│   │   │   ├── procesar_confirmacion_pago.py       # CU-10  ServicioProcesarConfirmacionPago
+│   │   │   ├── consultar_estado_reserva.py         # CU-11  ServicioConsultarEstadoReserva
+│   │   │   └── acceder_administracion.py           # CU-12  ServicioAccederAdministracion
+│   │   └── puertos/
+│   │       ├── entrada/                # PUERTOS DE ENTRADA: interfaz y DTO de cada caso de uso
+│   │       │   └── (los mismos nombres de archivo de aplicacion/: RegistrarEvento, ReservarBoletas…)
+│   │       └── salida/                 # PUERTOS DE SALIDA: interfaces que el núcleo necesita
+│   │           ├── repositorios.py     # RepositorioEventos, RepositorioCompradores,
+│   │           │                       # RepositorioReservas, RepositorioPagos, UnidadDeTrabajo
+│   │           ├── pasarela_pago.py    # PasarelaPago
+│   │           ├── servicio_mensajeria.py  # ServicioMensajeria
+│   │           ├── consulta_sia.py     # ConsultaSIA
+│   │           ├── reloj.py            # Reloj
+│   │           └── generador_qr.py     # GeneradorQR
 │   ├── adaptadores/
 │   │   ├── entrada/
 │   │   │   └── api/                    # FastAPI + Pydantic (ADR-002)
@@ -60,7 +63,7 @@ src/
 │   │       ├── reloj/                  # RelojSistema, RelojControlable (ADR-007)
 │   │       └── qr/                     # GeneradorQRImagen, con la librería qrcode (ADR-002, PA-09)
 │   ├── scripts/                        # script de datos de demostración (RT-11, ADR-006)
-│   └── arranque.py                     # raíz de composición: lee el .env y conecta puertos y adaptadores
+│   └── arranque.py                     # raíz de composición: lee el .env, crea los servicios y conecta puertos y adaptadores
 └── frontend/                           # Angular (ADR-003): cliente del adaptador de entrada
     └── src/app/
         ├── admin/                      # pantallas del organizador (carga diferida)
@@ -68,10 +71,10 @@ src/
         └── api/                        # cliente HTTP del contrato OpenAPI
 ```
 
-Ubicaciones que esta vista fija:
-- **`arranque.py`** va en `src/backend/arranque.py`, fuera de `nucleo/` y de `adaptadores/`. Con esto se resuelve el punto 3 pendiente del ADR-001 y el punto 2 del ADR-005.
-- **`adaptadores/salida/qr/`** no estaba en la lista inicial de carpetas. Se agrega porque la imagen del QR (RN-08) necesita una librería, y esa librería no puede entrar al núcleo (RT-02, PA-09).
-- **`rutas_demo.py`** es la opción "endpoint" del punto 5 del ADR-007, todavía pendiente. Si el equipo elige un script, el archivo sale de `api/` y pasa a `scripts/`.
+Esta vista fija tres ubicaciones:
+- **`arranque.py`** queda en `src/backend/`, fuera del núcleo y de los adaptadores. Resuelve un punto pendiente del ADR-001 y del ADR-005.
+- **`adaptadores/salida/qr/`** se agrega porque la imagen del QR (RN-08) necesita una librería que no puede entrar al núcleo (RT-02, PA-09).
+- **`rutas_demo.py`** es el endpoint para adelantar el reloj controlable (ADR-007).
 
 ## 2. Diagrama de componentes
 
@@ -93,11 +96,12 @@ flowchart LR
     end
 
     subgraph NUC["nucleo"]
-        subgraph CU["casos_uso = puertos de entrada"]
-            CUadm["RegistrarEvento · EditarEvento<br/>PublicarEvento · CancelarEvento<br/>AccederAdministracion"]
-            CUcomp["ConsultarCartelera · ReservarBoletas<br/>PagarReserva · ConsultarEstadoReserva"]
-            CUsis["EmitirBoletas · VencerReservas<br/>ProcesarConfirmacionPago"]
+        subgraph CU["puertos de entrada"]
+            CUadm(["RegistrarEvento · EditarEvento<br/>PublicarEvento · CancelarEvento<br/>AccederAdministracion"])
+            CUcomp(["ConsultarCartelera · ReservarBoletas<br/>PagarReserva · ConsultarEstadoReserva"])
+            CUsis(["EmitirBoletas · VencerReservas<br/>ProcesarConfirmacionPago"])
         end
+        APP["aplicacion<br/>un servicio por caso de uso"]
         DOM["dominio<br/>Evento · Localidad · Comprador<br/>Reserva · Pago · Boleta"]
         subgraph PS["puertos de salida"]
             PRepo(["Repositorios + UnidadDeTrabajo"])
@@ -127,8 +131,9 @@ flowchart LR
     RComp --> CUcomp
     RNotif --> CUsis
     RDemo -.-> ARel
-    CU --> DOM
-    CU --> PS
+    APP -.implementa.-> CU
+    APP --> DOM
+    APP --> PS
     APer -.implementa.-> PRepo
     APas -.implementa.-> PPas
     AMen -.implementa.-> PMen
@@ -138,106 +143,115 @@ flowchart LR
     APer --> DB
     ARR -.ensambla.-> IN
     ARR -.ensambla.-> OUT
+    ARR -.ensambla.-> APP
 
     subgraph LEY["Leyenda"]
         direction LR
-        Lp(["Puerto de salida (interfaz)"])
+        Lp(["Puerto (interfaz)"])
         La["Componente o adaptador"]
         Lx[" "] -->|"usa / llama"| Ly[" "]
         Lz[" "] -.->|"implementa / ensambla"| Lw[" "]
     end
 ```
 
-Todas las flechas que cruzan la frontera del núcleo apuntan hacia él o hacia sus puertos: ningún componente del núcleo apunta a un adaptador.
+Todas las flechas que cruzan la frontera del núcleo apuntan hacia él o hacia sus puertos. Ningún componente del núcleo apunta a un adaptador.
 
 ## 3. Catálogo de elementos
 
 ### Puertos de entrada (casos de uso)
 
-Siguiendo la opción propuesta en el punto 1 del ADR-001, los casos de uso **son** los puertos de entrada: no se definen interfaces aparte.
+Cada caso de uso tiene tres piezas:
+- **El puerto de entrada**, una clase abstracta (`abc.ABC`) en `puertos/entrada/` con el nombre del caso de uso (`ReservarBoletas`) y sus DTO (clases `dataclass`).
+- **El servicio** que lo implementa, en `aplicacion/` (`ServicioReservarBoletas`), con sus puertos de salida recibidos por el constructor.
+- **El adaptador de entrada**, que solo conoce el puerto. `arranque.py` le entrega el servicio.
 
-| Caso de uso | CU | Lo invoca | Puertos de salida que usa |
-|---|---|---|---|
-| `RegistrarEvento`, `EditarEvento`, `PublicarEvento` | CU-01, CU-02, CU-03 | `rutas_admin` | Repositorios, UnidadDeTrabajo |
-| `CancelarEvento` | CU-04 | `rutas_admin` | Repositorios, UnidadDeTrabajo, PasarelaPago, ServicioMensajeria |
-| `AccederAdministracion` | CU-12 | `rutas_admin` | Repositorios (mecanismo pendiente: S-03, PA-08) |
-| `ConsultarCartelera` | CU-05 | `rutas_comprador` | Repositorios, Reloj |
-| `ReservarBoletas` | CU-06 | `rutas_comprador` | Repositorios, UnidadDeTrabajo, ConsultaSIA, Reloj |
-| `PagarReserva` | CU-07 | `rutas_comprador` | Repositorios, UnidadDeTrabajo, PasarelaPago, Reloj; invoca `EmitirBoletas` si el pago se aprueba |
-| `ConsultarEstadoReserva` | CU-11 | `rutas_comprador` | Repositorios, Reloj |
-| `EmitirBoletas` | CU-08 | `PagarReserva`, `ProcesarConfirmacionPago` | Repositorios, GeneradorQR, ServicioMensajeria |
-| `VencerReservas` | CU-09 | Pendiente: opción V1, V2 o V3 del ADR-007 | Repositorios, UnidadDeTrabajo, Reloj |
-| `ProcesarConfirmacionPago` | CU-10 | `rutas_notificaciones_pago` | Repositorios, UnidadDeTrabajo, PasarelaPago, ServicioMensajeria, Reloj |
+**Los llama `rutas_admin`:**
+- `RegistrarEvento`, `EditarEvento` y `PublicarEvento` (CU-01 a CU-03). Usan los repositorios y `UnidadDeTrabajo`.
+- `CancelarEvento` (CU-04). Además usa `PasarelaPago` y `ServicioMensajeria`.
+- `AccederAdministracion` (CU-12). Usa los repositorios; el mecanismo está por definir (S-03, PA-08).
+
+**Los llama `rutas_comprador`:**
+- `ConsultarCartelera` (CU-05). Usa los repositorios y `Reloj`.
+- `ReservarBoletas` (CU-06). Usa los repositorios, `UnidadDeTrabajo`, `ConsultaSIA` y `Reloj`.
+- `PagarReserva` (CU-07). Usa los repositorios, `UnidadDeTrabajo`, `PasarelaPago` y `Reloj`, e invoca el puerto `EmitirBoletas` si el pago se aprueba.
+- `ConsultarEstadoReserva` (CU-11). Usa los repositorios y `Reloj`.
+
+**Los dispara el propio sistema:**
+- `EmitirBoletas` (CU-08), llamado por `PagarReserva` y `ProcesarConfirmacionPago`. Usa los repositorios, `GeneradorQR` y `ServicioMensajeria`.
+- `VencerReservas` (CU-09), disparado por una tarea periódica cada 30 s (opción V3 del ADR-007), con su adaptador en `adaptadores/entrada/`. Usa los repositorios, `UnidadDeTrabajo` y `Reloj`.
+- `ProcesarConfirmacionPago` (CU-10), llamado por `rutas_notificaciones_pago`. Usa los repositorios, `UnidadDeTrabajo`, `PasarelaPago`, `ServicioMensajeria` y `Reloj`.
 
 ### Puertos de salida y sus adaptadores
 
-| Puerto | Responsabilidad | Adaptadores | Variable del `.env` | Driver / ADR |
-|---|---|---|---|---|
-| `RepositorioEventos` | Guardar y leer eventos con sus localidades; bloquear la localidad para reservar | `repositorios_sql` | `DATABASE_URL` | RT-03, PA-02, EAC-03 / [ADR-006](../adr/ADR-006-persistencia.md) |
-| `RepositorioCompradores` | Guardar y leer compradores por documento; bloquear al comprador | `repositorios_sql` | `DATABASE_URL` | RN-04, S-10 / [ADR-006](../adr/ADR-006-persistencia.md) |
-| `RepositorioReservas` | Guardar y leer reservas con sus boletas; contar las vigentes con la hora recibida | `repositorios_sql` | `DATABASE_URL` | RN-03, RN-05, RN-08 / [ADR-006](../adr/ADR-006-persistencia.md) |
-| `RepositorioPagos` | Guardar intentos de pago; buscarlos por referencia | `repositorios_sql` | `DATABASE_URL` | RN-06, EAC-05 / [ADR-006](../adr/ADR-006-persistencia.md) |
-| `UnidadDeTrabajo` | Frontera de la transacción | `unidad_trabajo` | `DATABASE_URL` | EAC-03, EAC-05 / [ADR-006](../adr/ADR-006-persistencia.md) |
-| `PasarelaPago` | Iniciar pago, interpretar notificación, reembolsar | `PasarelaSimuladaA`, `PasarelaSimuladaB` | `PASARELA_PAGO` | OB-03, EAC-01 / [ADR-005](../adr/ADR-005-integracion-pasarelas-mensajeria.md) |
-| `ServicioMensajeria` | Enviar boletas y avisos | `MensajeriaConsola`, `MensajeriaArchivo` | `MENSAJERIA` | OB-03, EAC-02 / [ADR-005](../adr/ADR-005-integracion-pasarelas-mensajeria.md) |
-| `ConsultaSIA` | Tipo de público de un documento | `SIASimulado` | `SIA`, `SIA_DATOS` | RN-09, EAC-06 / [ADR-005](../adr/ADR-005-integracion-pasarelas-mensajeria.md) |
-| `Reloj` | Instante actual en America/Bogota | `RelojSistema`, `RelojControlable` | `RELOJ` | RT-04, EAC-04, S-14 / [ADR-007](../adr/ADR-007-reloj-como-puerto.md) |
-| `GeneradorQR` | Imagen QR a partir del código de una boleta | `GeneradorQRImagen` | — (un solo adaptador) | RN-08, PA-09, RT-02 / [ADR-002](../adr/ADR-002-backend.md) |
+**Persistencia** (variable `DATABASE_URL`, [ADR-006](../adr/ADR-006-persistencia.md)). Los implementan `repositorios_sql` y `unidad_trabajo`.
+- `RepositorioEventos`: guarda y lee eventos con sus localidades, y bloquea la localidad al reservar (RT-03, PA-02, EAC-03).
+- `RepositorioCompradores`: guarda y lee compradores por documento, y bloquea al comprador (RN-04, S-10).
+- `RepositorioReservas`: guarda y lee reservas con sus boletas, y cuenta las vigentes con la hora que recibe (RN-03, RN-05, RN-08).
+- `RepositorioPagos`: guarda los intentos de pago y los busca por referencia (RN-06, EAC-05).
+- `UnidadDeTrabajo`: marca dónde empieza y termina la transacción (EAC-03, EAC-05).
+
+**Sistemas externos y servicios**
+- `PasarelaPago`: inicia el pago, interpreta la notificación y reembolsa. Adaptadores `PasarelaSimuladaA` y `PasarelaSimuladaB`, variable `PASARELA_PAGO` (OB-03, EAC-01, [ADR-005](../adr/ADR-005-integracion-pasarelas-mensajeria.md)).
+- `ServicioMensajeria`: envía boletas y avisos. Adaptadores `MensajeriaConsola` y `MensajeriaArchivo`, variable `MENSAJERIA` (OB-03, EAC-02, ADR-005).
+- `ConsultaSIA`: dice el tipo de público de un documento. Adaptador `SIASimulado`, variables `SIA` y `SIA_DATOS` (RN-09, EAC-06, ADR-005).
+- `Reloj`: da el instante actual en America/Bogota. Adaptadores `RelojSistema` y `RelojControlable`, variable `RELOJ` (RT-04, EAC-04, S-14, [ADR-007](../adr/ADR-007-reloj-como-puerto.md)).
+- `GeneradorQR`: crea la imagen QR a partir del código de una boleta. Un solo adaptador, `GeneradorQRImagen`, sin variable (RN-08, PA-09, RT-02, [ADR-002](../adr/ADR-002-backend.md)).
 
 ### Otros componentes
 
-| Componente | Responsabilidad | Driver / ADR |
-|---|---|---|
-| `adaptadores/entrada/api` | Traduce HTTP a llamadas a los casos de uso y excepciones de dominio a códigos HTTP; inyección de dependencias de FastAPI solo aquí | RT-06 / [ADR-002](../adr/ADR-002-backend.md), [ADR-005](../adr/ADR-005-integracion-pasarelas-mensajeria.md), [estandares.md](../equipo/estandares.md) |
-| `arranque.py` | Raíz de composición: lee el `.env`, valida los valores y conecta cada puerto con su adaptador; si una variable falta o es inválida, no arranca | RT-05, PA-04 / [ADR-005](../adr/ADR-005-integracion-pasarelas-mensajeria.md) |
-| `scripts/` | Carga los datos de demostración por los mismos puertos que la API | RT-11 / [ADR-006](../adr/ADR-006-persistencia.md) |
-| `frontend/` (`admin/`, `comprador/`, `api/`) | Pantallas de las dos partes; sin reglas de negocio; solo habla con la API | RT-06 / [ADR-003](../adr/ADR-003-frontend.md) |
+- **`adaptadores/entrada/api`** convierte las peticiones HTTP en llamadas a los casos de uso y las excepciones de dominio en códigos HTTP. La inyección de dependencias de FastAPI solo se usa aquí (RT-06, [ADR-002](../adr/ADR-002-backend.md), [estándares](../equipo/estandares.md)).
+- **`arranque.py`** lee el `.env`, valida los valores y conecta cada puerto con su adaptador. Si una variable falta o está mal, no arranca (RT-05, PA-04, [ADR-005](../adr/ADR-005-integracion-pasarelas-mensajeria.md)).
+- **`scripts/`** carga los datos de demostración por los mismos puertos que la API (RT-11, ADR-006).
+- **`frontend/`** tiene las pantallas de las dos partes, sin reglas de negocio, y solo habla con la API (RT-06, [ADR-003](../adr/ADR-003-frontend.md)).
 
 ## 4. Regla de dependencia verificable
 
-| # | Regla | Cómo se verifica |
-|---|---|---|
-| D1 | Nada en `nucleo/` importa `adaptadores/`, `fastapi`, `pydantic`, `sqlalchemy`, `alembic`, `psycopg` ni librerías de proveedores o de QR (`qrcode`) | Comando 1: debe devolver vacío |
-| D2 | Nada en `nucleo/` lee la hora del sistema (`datetime.now`, `datetime.utcnow`, `date.today`, `time.time`): el tiempo llega por el puerto `Reloj` | Comando 1: debe devolver vacío |
-| D3 | `nucleo/dominio/` no importa `casos_uso/` ni `puertos/` | Comando 2: debe devolver vacío |
-| D4 | `nucleo/puertos/` no importa `casos_uso/` | Comando 3: debe devolver vacío |
-| D5 | `adaptadores/salida/` no importa `adaptadores/entrada/` | Comando 4: debe devolver vacío |
-| D6 | Cambiar entre adaptadores existentes no cambia ningún archivo de código, y agregar un adaptador no cambia ningún archivo del núcleo | `git diff --name-only main -- src/backend/nucleo` vacío (EAC-01, EAC-02) |
-| D7 | Angular no contiene reglas de negocio y solo usa la API | Revisión del PR (ítem 3.4 del [checklist](../equipo/checklist-revision.md)) |
+- **D1.** Nada en `nucleo/` importa `adaptadores/`, `fastapi`, `pydantic`, `sqlalchemy`, `alembic`, `psycopg` ni librerías de proveedores o de QR (`qrcode`). *Comando 1.*
+- **D2.** Nada en `nucleo/` lee la hora del sistema (`datetime.now`, `datetime.utcnow`, `date.today`, `time.time`): la hora llega por el puerto `Reloj`. *Comando 1.*
+- **D3.** `nucleo/dominio/` no importa `aplicacion/` ni `puertos/`. *Comando 2.*
+- **D4.** `nucleo/puertos/` no importa `aplicacion/`. *Comando 3.*
+- **D5.** `adaptadores/salida/` no importa `adaptadores/entrada/`. *Comando 4.*
+- **D6.** Cambiar entre adaptadores que ya existen no cambia código, y agregar uno no cambia ningún archivo del núcleo (EAC-01, EAC-02). *Se verifica con* `git diff --name-only main -- src/backend/nucleo`, que debe salir vacío.
+- **D7.** Angular no tiene reglas de negocio y solo usa la API. *Se revisa en el pull request* (ítem 3.4 de la [lista de verificación](../equipo/checklist-revision.md)).
+- **D8.** Los adaptadores no importan `nucleo/aplicacion/`: solo conocen puertos. Solo `arranque.py` conoce los servicios. *Comando 5.*
+
+Los cinco comandos deben salir vacíos:
 
 ```bash
 # 1. D1 y D2: imports prohibidos y lectura de la hora en el núcleo
 grep -rnE "^\s*(from|import)\s+[A-Za-z0-9_.]*(adaptadores|fastapi|pydantic|sqlalchemy|alembic|psycopg|qrcode)\b|datetime\.(now|utcnow)|date\.today|time\.time\(" src/backend/nucleo
 
-# 2. D3: el dominio no depende de casos de uso ni de puertos
-grep -rnE "^\s*(from|import)\s+[A-Za-z0-9_.]*(casos_uso|puertos)\b" src/backend/nucleo/dominio
+# 2. D3: el dominio no depende de la aplicación ni de los puertos
+grep -rnE "^\s*(from|import)\s+[A-Za-z0-9_.]*(aplicacion|puertos)\b" src/backend/nucleo/dominio
 
-# 3. D4: los puertos no dependen de los casos de uso
-grep -rnE "^\s*(from|import)\s+[A-Za-z0-9_.]*casos_uso\b" src/backend/nucleo/puertos
+# 3. D4: los puertos no dependen de la aplicación
+grep -rnE "^\s*(from|import)\s+[A-Za-z0-9_.]*aplicacion\b" src/backend/nucleo/puertos
 
 # 4. D5: los adaptadores de salida no dependen del de entrada
-grep -rnE "^\s*(from|import)\s+[A-Za-z0-9_.]*entrada\b" src/backend/adaptadores/salida
+grep -rnE "^\s*(from|import)\s+[A-Za-z0-9_.]*adaptadores\.entrada\b" src/backend/adaptadores/salida
+
+# 5. D8: los adaptadores no dependen de los servicios
+grep -rnE "^\s*(from|import)\s+[A-Za-z0-9_.]*aplicacion\b" src/backend/adaptadores
 ```
 
-Si se integra un proveedor con su propia librería, su nombre se agrega al patrón del comando 1 en el mismo pull request. El comando 1 amplía el del [checklist de revisión](../equipo/checklist-revision.md), que no cubre `alembic`, `psycopg`, `qrcode` ni las otras formas de leer la hora.
+Si se integra un proveedor con su propia librería, su nombre se agrega al comando 1 en el mismo pull request. Este comando cubre más que el de la [lista de verificación](../equipo/checklist-revision.md): suma `alembic`, `psycopg`, `qrcode` y las otras formas de leer la hora.
 
 ## 5. Justificación
 
-| Decisión de la vista | Drivers | ADR |
-|---|---|---|
-| Tres zonas (`nucleo/`, `adaptadores/entrada/`, `adaptadores/salida/`) con una sola frontera | RT-01, RT-02, PA-01, R-02 | [ADR-001](../adr/ADR-001-estilo-arquitectonico.md) |
-| Un puerto por sistema externo y un adaptador por proveedor, elegido por `.env` | OB-03, RT-05, EAC-01, EAC-02, PA-04 | [ADR-005](../adr/ADR-005-integracion-pasarelas-mensajeria.md) |
-| `Reloj` como puerto con dos adaptadores | RT-04, EAC-04, OB-04 | [ADR-007](../adr/ADR-007-reloj-como-puerto.md) |
-| Repositorios y `UnidadDeTrabajo` como puertos; SQLAlchemy solo en `persistencia/` | RT-02, RT-03, PA-02, EAC-03, EAC-05 | [ADR-004](../adr/ADR-004-base-de-datos.md), [ADR-006](../adr/ADR-006-persistencia.md) |
-| `GeneradorQR` como puerto | RN-08, PA-09, RT-02 | [ADR-002](../adr/ADR-002-backend.md) |
-| Un archivo por caso de uso, con el ID del catálogo | RT-08 (una carpeta de `specs/` por caso de uso), trazabilidad | — |
-| Angular como proceso aparte con `admin/` y `comprador/` | RT-06 | [ADR-003](../adr/ADR-003-frontend.md) |
-| Excepciones de dominio traducidas a HTTP solo en `api/errores.py` | RT-02 | [ADR-002](../adr/ADR-002-backend.md), [estandares.md](../equipo/estandares.md) |
-
-Pendientes que afectan esta vista:
-- [NECESITA ACLARACIÓN: ¿quién dispara `VencerReservas` (CU-09)? Si se elige V2 o V3 del ADR-007, hace falta un adaptador de entrada para la tarea periódica, que todavía no está en el árbol.]
-- [NECESITA ACLARACIÓN: ¿el reloj controlable se adelanta desde `rutas_demo.py` o desde un script? Es el punto 5 pendiente del ADR-007.]
+- **Tres zonas** (`nucleo/`, `adaptadores/entrada/` y `adaptadores/salida/`) con una sola frontera (RT-01, RT-02, PA-01, R-02, [ADR-001](../adr/ADR-001-estilo-arquitectonico.md)).
+- **Un puerto por sistema externo** y un adaptador por proveedor, elegido en el `.env` (OB-03, RT-05, EAC-01, EAC-02, PA-04, [ADR-005](../adr/ADR-005-integracion-pasarelas-mensajeria.md)).
+- **`Reloj` como puerto** con dos adaptadores (RT-04, EAC-04, OB-04, [ADR-007](../adr/ADR-007-reloj-como-puerto.md)).
+- **Repositorios y `UnidadDeTrabajo` como puertos**, con SQLAlchemy solo en `persistencia/` (RT-02, RT-03, PA-02, EAC-03, EAC-05, [ADR-004](../adr/ADR-004-base-de-datos.md), [ADR-006](../adr/ADR-006-persistencia.md)).
+- **`GeneradorQR` como puerto** (RN-08, PA-09, RT-02, [ADR-002](../adr/ADR-002-backend.md)).
+- **Puertos de entrada explícitos**, para que los adaptadores no dependan de los servicios (RT-02, [ADR-001](../adr/ADR-001-estilo-arquitectonico.md)).
+- **Un archivo por caso de uso** en `puertos/entrada/` y en `aplicacion/`, con el mismo número del catálogo que las carpetas de `specs/` (RT-08).
+- **Angular como proceso aparte**, con `admin/` y `comprador/` (RT-06, [ADR-003](../adr/ADR-003-frontend.md)).
+- **Las excepciones de dominio se traducen a HTTP solo en `api/errores.py`** (RT-02, ADR-002, [estándares](../equipo/estandares.md)).
 
 ## 6. Comportamiento
 
-Secuencias que recorren esta vista: reservar boletas atravesando API → `ReservarBoletas` → `ConsultaSIA`, `Reloj` y repositorios (CU-06); pagar con las dos pasarelas (CU-07); confirmación por `rutas_notificaciones_pago` (CU-10); vencimiento con `RelojControlable` (CU-09). **Pendiente Iteración 1.**
+Faltan las secuencias de esta vista, previstas para la iteración 1:
+- Reservar boletas, pasando por la API, `ReservarBoletas`, `ConsultaSIA`, `Reloj` y los repositorios (CU-06).
+- Pagar con las dos pasarelas (CU-07).
+- Recibir la confirmación por `rutas_notificaciones_pago` (CU-10).
+- Vencer reservas con `RelojControlable` (CU-09).
