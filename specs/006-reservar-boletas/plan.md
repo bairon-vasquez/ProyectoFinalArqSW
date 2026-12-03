@@ -8,7 +8,7 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 
 | ADR | Qué aplica a este caso de uso |
 |---|---|
-| [ADR-001](../../docs/adr/ADR-001-estilo-arquitectonico.md) | `ReservarBoletas` es el puerto de entrada; el núcleo no importa adaptadores |
+| [ADR-001](../../docs/adr/ADR-001-estilo-arquitectonico.md) | `ReservarBoletas` es un puerto de entrada que implementa `ServicioReservarBoletas`; los adaptadores solo conocen el puerto y `arranque.py` entrega el servicio; el núcleo no importa adaptadores |
 | [ADR-002](../../docs/adr/ADR-002-backend.md) | FastAPI y Pydantic solo en `rutas_comprador` y `esquemas`; la validación de formato (campos faltantes) la hace Pydantic; las excepciones de dominio se traducen a HTTP en `errores.py` |
 | [ADR-003](../../docs/adr/ADR-003-frontend.md) | La pantalla en `comprador/` muestra el monto y los errores que devuelve la API; no calcula descuentos ni valida el cupo |
 | [ADR-005](../../docs/adr/ADR-005-integracion-pasarelas-mensajeria.md) | Puerto `ConsultaSIA` con `consultar_tipo_publico(documento)`; adaptador `SIASimulado` elegido por `SIA`; si el SIA no responde, el adaptador lanza una excepción de dominio y el caso de uso aplica S-05 |
@@ -19,14 +19,15 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 
 | Componente | Archivo | Papel |
 |---|---|---|
-| Caso de uso `ReservarBoletas` | `nucleo/casos_uso/reservar_boletas.py` | Orquesta la reserva |
+| Puerto de entrada `ReservarBoletas` y sus DTO | `nucleo/puertos/entrada/reservar_boletas.py` | Interfaz que usa la API |
+| Servicio `ServicioReservarBoletas` | `nucleo/aplicacion/reservar_boletas.py` | Orquesta la reserva |
 | Dominio `Evento`, `Localidad` | `nucleo/dominio/evento.py` | `Evento.venta_abierta(ahora)`, estado `PUBLICADO`, `Localidad.cupo_disponible(...)` |
 | Dominio `Comprador`, `TipoPublico` | `nucleo/dominio/comprador.py` | Datos del comprador y tipo de público |
 | Dominio `Reserva` | `nucleo/dominio/reserva.py` | Creación con `cantidad` de 1 a 4, `vence_en`, `con_descuento`, cálculo del `monto` y `esta_vigente(ahora)` |
 | Excepciones de dominio | `nucleo/dominio/excepciones.py` | Errores de la sección 4 |
-| Puerto `ConsultaSIA` | `nucleo/puertos/consulta_sia.py` | `consultar_tipo_publico(documento) -> TipoPublico` |
-| Puerto `Reloj` | `nucleo/puertos/reloj.py` | Hora actual |
-| Puertos `RepositorioEventos`, `RepositorioCompradores`, `RepositorioReservas`, `UnidadDeTrabajo` | `nucleo/puertos/repositorios.py` | Bloquear comprador y localidad, contar boletas, guardar la reserva |
+| Puerto `ConsultaSIA` | `nucleo/puertos/salida/consulta_sia.py` | `consultar_tipo_publico(documento) -> TipoPublico` |
+| Puerto `Reloj` | `nucleo/puertos/salida/reloj.py` | Hora actual |
+| Puertos `RepositorioEventos`, `RepositorioCompradores`, `RepositorioReservas`, `UnidadDeTrabajo` | `nucleo/puertos/salida/repositorios.py` | Bloquear comprador y localidad, contar boletas, guardar la reserva |
 | Adaptador del SIA | `adaptadores/salida/sia/` | `SIASimulado`, que lee `datos/sia.json` (ruta en `SIA_DATOS`) |
 | Adaptador de persistencia | `adaptadores/salida/persistencia/` | Modelos, mapeo y repositorios de comprador y reserva; migración con el `CHECK` de 1 a 4 |
 | Raíz de composición | `src/backend/arranque.py` | Conecta `ConsultaSIA` con el adaptador de `SIA` |

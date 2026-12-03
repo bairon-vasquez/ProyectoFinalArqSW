@@ -88,9 +88,9 @@ Los compradores de prueba del script de demostración (TEC-07) y el archivo del 
 
 | ID | Tema | Decisión provisional |
 |---|---|---|
-| P-01 | Mismo documento con otro correo o celular (PA-05) | Propuesta: se guardan el correo y el celular de la última reserva, y las notificaciones van a esos datos [NECESITA ACLARACIÓN: ¿se actualizan, se conservan los primeros o se rechaza la reserva?] |
+| P-01 | Mismo documento con otro correo o celular (PA-05) | Propuesta: se guardan el correo y el celular de la última reserva, y las notificaciones van a esos datos Decisión: se actualizan con los de la última reserva |
 | P-02 | Aviso cuando el documento no está en el SIA | S-05 trata igual "no responde" y "no encuentra": tarifa general con aviso. Un comprador de público general que no está en el SIA verá ese aviso en cada reserva |
-| P-03 | Regla de redondeo | S-13 dice "redondeado al peso" sin el método. Propuesta: medio peso hacia arriba (CU06-E18) [NECESITA ACLARACIÓN: ¿se confirma el método de redondeo?] |
+| P-03 | Regla de redondeo | S-13 dice "redondeado al peso" sin el método. Propuesta: medio peso hacia arriba (CU06-E18) Confirmado. |
 | P-04 | Cómo simula el SIA la falta de respuesta | Propuesta: el archivo de `SIA_DATOS` puede marcar un documento como "sin respuesta", y el adaptador simulado responde a ese documento como si el SIA no respondiera. Así CU06-E06 se demuestra sin cambiar el `.env` |
 | P-05 | Consulta al SIA en cada reserva | Propuesta: se consulta en cada reserva y no se guarda el tipo de público entre reservas, porque puede cambiar |
 | P-06 | Límite de los 10 minutos | Una reserva creada en t0 está vencida en t0 + 10:00 (límite inclusivo, propuesta de EAC-04) |
