@@ -33,8 +33,8 @@ Equipo **LasPalomas**. El detalle de las responsabilidades y la revisión cruzad
 | Herramienta | Versión |
 |---|---|
 | Python | 3.12 |
-| Node.js | `<versión>` [NECESITA ACLARACIÓN: ¿qué versión de Node se fija? Es la misma pregunta abierta del ADR-003] |
-| Angular CLI | `<versión>` [NECESITA ACLARACIÓN: ¿qué versión de Angular CLI se fija? Ver ADR-003] |
+| Node.js | 22 LTS (22.12 o superior) |
+| Angular CLI | 21 (`npm install -g @angular/cli@21`) |
 | Docker (con Docker Compose) | Versión reciente |
 | Git | Versión reciente |
 
@@ -71,7 +71,7 @@ Edite `.env` y reemplace los marcadores `<usuario>`, `<clave>` y `<bd>` en `POST
 docker compose up -d
 ```
 
-La base queda en `localhost:5432` con un volumen persistente. [NECESITA ACLARACIÓN: ¿qué versión de PostgreSQL se fija? `docker-compose.yml` tiene `postgres:<versión>` y no arranca hasta fijarla. Ver ADR-004.]
+La base queda en `localhost:5432` con un volumen persistente. Se fija PostgreSQL 17 (`postgres:17` en `docker-compose.yml`, ADR-004).
 
 ### 4. Crear el entorno virtual e instalar las dependencias del backend
 

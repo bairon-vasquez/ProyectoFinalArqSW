@@ -3,9 +3,8 @@
 # Levantar: docker compose up -d
 services:
   postgres:
-    # [NECESITA ACLARACIÓN: ¿qué versión mayor de PostgreSQL se fija? (ADR-004).
-    # Reemplace <versión> por ese número; mientras tanto el archivo no arranca.]
-    image: postgres:<versión>
+    # Versión mayor fijada en el ADR-004 (PostgreSQL 17).
+    image: postgres:17
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?defina POSTGRES_USER en .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD en .env}
