@@ -8,7 +8,7 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 
 | ADR | Qué aplica a este caso de uso |
 |---|---|
-| [ADR-001](../../docs/adr/ADR-001-estilo-arquitectonico.md) | El caso de uso es el puerto de entrada; el núcleo no importa adaptadores |
+| [ADR-001](../../docs/adr/ADR-001-estilo-arquitectonico.md) | `RegistrarEvento` es un puerto de entrada que implementa `ServicioRegistrarEvento`; los adaptadores solo conocen el puerto y `arranque.py` entrega el servicio; el núcleo no importa adaptadores |
 | [ADR-002](../../docs/adr/ADR-002-backend.md) | La ruta usa FastAPI y Pydantic solo en el adaptador de entrada; las reglas viven en el dominio |
 | [ADR-003](../../docs/adr/ADR-003-frontend.md) | La pantalla vive en `admin/` y no contiene reglas: muestra los errores que devuelve la API |
 | [ADR-004](../../docs/adr/ADR-004-base-de-datos.md) | Los datos se guardan en PostgreSQL |
@@ -18,11 +18,12 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 
 | Componente | Archivo | Papel |
 |---|---|---|
-| Caso de uso `RegistrarEvento` | `nucleo/casos_uso/registrar_evento.py` | Orquesta el registro |
+| Puerto de entrada `RegistrarEvento` y sus DTO | `nucleo/puertos/entrada/registrar_evento.py` | Interfaz que usa la API |
+| Servicio `ServicioRegistrarEvento` | `nucleo/aplicacion/registrar_evento.py` | Orquesta el registro |
 | Dominio `Evento`, `Localidad`, `EstadoEvento` | `nucleo/dominio/evento.py` | Crear el evento en `BORRADOR` y comprobar sus invariantes |
 | Excepciones de dominio | `nucleo/dominio/excepciones.py` | Error de validación al registrar (*propuesta de nombre*) |
-| Puerto `RepositorioEventos` | `nucleo/puertos/repositorios.py` | Guardar un evento con sus localidades |
-| Puerto `UnidadDeTrabajo` | `nucleo/puertos/repositorios.py` | Confirma o revierte el guardado completo |
+| Puerto `RepositorioEventos` | `nucleo/puertos/salida/repositorios.py` | Guardar un evento con sus localidades |
+| Puerto `UnidadDeTrabajo` | `nucleo/puertos/salida/repositorios.py` | Confirma o revierte el guardado completo |
 | Adaptador de persistencia | `adaptadores/salida/persistencia/modelos.py`, `mapeadores.py`, `repositorios_sql.py`, `unidad_trabajo.py`, `migraciones/` | Tablas de evento y localidad, mapeo explícito, repositorio y migración |
 | Adaptador de entrada | `adaptadores/entrada/api/rutas_admin.py`, `esquemas.py`, `errores.py` | Endpoint de registro, esquemas Pydantic y traducción del error a HTTP |
 | Frontend | `src/frontend/src/app/admin/` y `api/` | Formulario de registro y cliente del contrato OpenAPI |
@@ -120,4 +121,4 @@ Revisor: gerente de desarrollo (Sergio Velásquez) · Fecha: 27/11/2026 · Lista
 
 **Dictamen propuesto:** **aprobar** sin cambios obligatorios.
 
-**Aprobación:** pendiente de la firma de Sergio Velásquez. [NECESITA ACLARACIÓN: el enunciado exige revisión humana; Sergio debe confirmar o corregir este dictamen y firmar aquí, o aprobar en el pull request]
+**Aprobación:** pendiente de la firma de Sergio Velásquez o de su aprobación en el pull request.

@@ -8,7 +8,7 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 
 | ADR | Qué aplica a este caso de uso |
 |---|---|
-| [ADR-001](../../docs/adr/ADR-001-estilo-arquitectonico.md) | El caso de uso es el puerto de entrada; el núcleo no importa adaptadores |
+| [ADR-001](../../docs/adr/ADR-001-estilo-arquitectonico.md) | `PublicarEvento` es un puerto de entrada que implementa `ServicioPublicarEvento`; los adaptadores solo conocen el puerto y `arranque.py` entrega el servicio; el núcleo no importa adaptadores |
 | [ADR-002](../../docs/adr/ADR-002-backend.md) | La ruta usa FastAPI y Pydantic solo en el adaptador de entrada; la regla de estado vive en el dominio |
 | [ADR-003](../../docs/adr/ADR-003-frontend.md) | La pantalla vive en `admin/` y no contiene reglas: muestra los errores que devuelve la API |
 | [ADR-006](../../docs/adr/ADR-006-persistencia.md) | El cambio de estado se guarda en una unidad de trabajo, con mapeo explícito. No toma bloqueos de cupo; el bloqueo del evento frente a CU-02 está pendiente (spec P-04) |
@@ -17,11 +17,12 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 
 | Componente | Archivo | Papel |
 |---|---|---|
-| Caso de uso `PublicarEvento` | `nucleo/casos_uso/publicar_evento.py` | Orquesta la publicación y la lista de borradores |
+| Puerto de entrada `PublicarEvento` y sus DTO | `nucleo/puertos/entrada/publicar_evento.py` | Interfaz que usa la API |
+| Servicio `ServicioPublicarEvento` | `nucleo/aplicacion/publicar_evento.py` | Orquesta la publicación y la lista de borradores |
 | Dominio `Evento`, `EstadoEvento` | `nucleo/dominio/evento.py` | `Evento.publicar()` ya definido en la vista lógica: pasa de `BORRADOR` a `PUBLICADO`; las localidades quedan inmutables |
 | Excepciones de dominio | `nucleo/dominio/excepciones.py` | Evento no encontrado y evento que no está en borrador (*propuesta de nombres*) |
-| Puerto `RepositorioEventos` | `nucleo/puertos/repositorios.py` | Obtener un evento por identificador, guardar su estado y listar los borradores (*propuesta de métodos*) |
-| Puerto `UnidadDeTrabajo` | `nucleo/puertos/repositorios.py` | Confirma o revierte el cambio |
+| Puerto `RepositorioEventos` | `nucleo/puertos/salida/repositorios.py` | Obtener un evento por identificador, guardar su estado y listar los borradores (*propuesta de métodos*) |
+| Puerto `UnidadDeTrabajo` | `nucleo/puertos/salida/repositorios.py` | Confirma o revierte el cambio |
 | Adaptador de persistencia | `adaptadores/salida/persistencia/repositorios_sql.py`, `mapeadores.py` | Implementa los métodos nuevos del repositorio. **No hay migración nueva**: la columna de estado la crea la de CU-01 |
 | Adaptador de entrada | `adaptadores/entrada/api/rutas_admin.py`, `esquemas.py`, `errores.py` | Endpoint de publicación, endpoint de la lista de borradores y traducción de errores a HTTP |
 | Frontend | `src/frontend/src/app/admin/` y `api/` | Lista de borradores con la acción de publicar |
@@ -123,4 +124,4 @@ Revisor: gerente de desarrollo (Sergio Velásquez) · Fecha: 27/11/2026 · Lista
 
 **Dictamen propuesto:** **aprobar**; O-01 queda registrado para cuando se construya CU-02.
 
-**Aprobación:** pendiente de la firma de Sergio Velásquez. [NECESITA ACLARACIÓN: el enunciado exige revisión humana; Sergio debe confirmar o corregir este dictamen y firmar aquí, o aprobar en el pull request]
+**Aprobación:** pendiente de la firma de Sergio Velásquez o de su aprobación en el pull request.

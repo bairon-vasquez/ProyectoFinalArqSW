@@ -18,4 +18,4 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea es un sub-issue
 
 **Total propuesto: 5,5 h**, frente a 2 h en `drivers.md`. La diferencia alimenta la reestimación de DP-03 y DP-07 de [priorizacion.md](../../docs/priorizacion.md).
 
-[NECESITA ACLARACIÓN: ¿Sergio hace T-03-01? `roles.md` le asigna el núcleo; el resto de tareas sigue las áreas de `roles.md` (persistencia y API de administración: Mariana; frontend: Bairon).]
+Sergio Velásquez hace T-03-01 (núcleo, según `roles.md`); el resto de tareas sigue las áreas de `roles.md` (persistencia y API: Mariana; frontend: Bairon).
