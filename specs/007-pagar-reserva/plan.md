@@ -1,6 +1,6 @@
 # Plan CU-07: Pagar reserva
 
-Autor: Bairon Vásquez · Aprueba frente a la arquitectura: Sergio Velásquez · Revisa: Mariana García · Estado: aprobado (PR #17, 2026-12-03) con cambios menores pendientes
+Autor: Bairon Vásquez · Aprueba frente a la arquitectura: Sergio Velásquez · Revisa: Mariana García · Estado: aprobado (PR #17, 2026-12-03)
 
 Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y archivos que ya fijan los ADR y la [vista de desarrollo](../../docs/vistas/03-desarrollo.md). Lo marcado *propuesta* lo confirma Sergio al aprobar el plan.
 
@@ -42,6 +42,9 @@ Pasos de `PagarReserva` (la hora se pide una sola vez):
 2. **Transacción 1:** bloquear la reserva; comprobar que existe, que no está pagada, que sigue vigente con `ahora`, que la venta del evento está abierta con `ahora` y que no tiene un pago activo; crear el pago en `INICIADO` con el monto de la reserva; confirmar.
 3. **Sin transacción:** `PasarelaPago.iniciar_pago(solicitud)`. No se sostiene ningún bloqueo mientras se espera a la pasarela.
 4. **Transacción 2:** bloquear el pago; guardar su resultado y su referencia. Si es `APROBADO`, confirmar la reserva en la misma transacción. Con `RECHAZADO` o `PENDIENTE` la reserva sigue vigente.
+
+   Si la reserva vence mientras se espera a la pasarela, T2 usa la `ahora` tomada en el paso 1: el plazo se evalúa al momento de la solicitud y un pago aprobado confirma la reserva.
+
 5. Devolver el estado del pago.
 
 Orden de bloqueos del ADR-006: comprador, localidad, reserva y pago. Este caso de uso toma solo reserva y luego pago, en ese orden.
@@ -99,6 +102,7 @@ Pantalla de pago en `comprador/`: resumen de la reserva (monto y vencimiento) y 
 | Depende de | Motivo |
 |---|---|
 | CU-06 | Sin reserva no hay qué pagar |
+| TEC-01 | Estructura y puertos del núcleo |
 | TEC-02 | Selección de la pasarela por `.env` |
 | TEC-03 | Puerto Reloj y reloj controlable para E06 a E08 |
 | TEC-04 | Persistencia, transacciones y el índice único parcial |
@@ -136,4 +140,4 @@ Revisor: gerente de desarrollo (Sergio Velásquez) · Fecha: 27/11/2026 · Lista
 
 **Dictamen:** **aprobar con cambios menores**; O-01 necesita una decisión del equipo antes de implementar T-07-02.
 
-**Aprobación:** aprobado por Sergio Velásquez en el PR #17 (2026-12-03). Cambios menores pendientes: O-03 y O-04, a cargo de Bairon Vásquez. O-01 quedó resuelto en la spec (P-01) y registrado como DT-06 en `arquitectura.md`.
+**Aprobación:** aprobado por Sergio Velásquez en el PR #17 (2026-12-03). O-01 quedó resuelto en la spec (P-01) y registrado como DT-06 en `arquitectura.md`.

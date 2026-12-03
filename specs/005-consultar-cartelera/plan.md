@@ -1,6 +1,6 @@
 # Plan CU-05: Consultar cartelera
 
-Autor: Bairon Vásquez · Aprueba frente a la arquitectura: Sergio Velásquez · Revisa: Mariana García · Estado: aprobado (PR #17, 2026-12-03) con cambios menores pendientes
+Autor: Bairon Vásquez · Aprueba frente a la arquitectura: Sergio Velásquez · Revisa: Mariana García · Estado: aprobado (PR #17, 2026-12-03)
 
 Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y archivos que ya fijan los ADR y la [vista de desarrollo](../../docs/vistas/03-desarrollo.md). Los nombres de métodos que no aparecen allí están marcados *propuesta* y los confirma Sergio al aprobar el plan.
 
@@ -23,7 +23,7 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 | Dominio `Evento`, `Localidad` | `nucleo/dominio/evento.py` | `Evento.venta_abierta(ahora)`, `Localidad.cupo_disponible(pagadas, en_reservas_vigentes)` ya definidos en la vista lógica |
 | Puerto `Reloj` | `nucleo/puertos/salida/reloj.py` | Hora actual |
 | Puerto `RepositorioEventos` | `nucleo/puertos/salida/repositorios.py` | Leer los eventos publicados con sus localidades |
-| Puerto `RepositorioReservas` | `nucleo/puertos/salida/repositorios.py` | Contar boletas pagadas y en reservas vigentes por localidad con la hora recibida |
+| Puerto `RepositorioReservas` | `nucleo/puertos/salida/repositorios.py` | `contar_boletas_ocupadas(localidad_ids, ahora)`: boletas pagadas y en reservas vigentes por localidad |
 | Adaptador de persistencia | `adaptadores/salida/persistencia/repositorios_sql.py` | Implementa los dos repositorios; sin bloqueos |
 | Adaptador de entrada | `adaptadores/entrada/api/rutas_comprador.py`, `esquemas.py` | Endpoint de lectura y esquemas de respuesta |
 | Frontend | `src/frontend/src/app/comprador/` y `api/` | Pantalla de cartelera y cliente del contrato OpenAPI |
@@ -35,7 +35,7 @@ No se crean puertos ni adaptadores nuevos.
 Métodos propuestos (*propuesta*):
 
 - `RepositorioEventos`: obtener los eventos publicados con sus localidades.
-- `RepositorioReservas`: contar, para un conjunto de localidades y una hora, las boletas pagadas y las boletas en reservas vigentes. Una sola consulta para todas las localidades, para no hacer una consulta por localidad.
+- `RepositorioReservas`: `contar_boletas_ocupadas(localidad_ids, ahora)`: recibe una o varias localidades y devuelve, por localidad, las boletas pagadas (cantidad de las reservas `CONFIRMADA`) y las boletas en reservas vigentes. Es el mismo método que usa CU-06, que lo llama con una sola localidad después de bloquearla. Una sola consulta para todas las localidades, para no hacer una consulta por localidad.
 
 Pasos de `ConsultarCartelera`:
 
@@ -59,7 +59,7 @@ sequenceDiagram
     API->>CU: consultar()
     CU->>R: hora actual
     CU->>RE: eventos publicados con localidades
-    CU->>RR: contar pagadas y reservas vigentes (hora)
+    CU->>RR: contar_boletas_ocupadas(localidad_ids, ahora)
     CU-->>API: eventos con cupo por localidad
     API-->>A: respuesta según el contrato OpenAPI
     A-->>C: lista de eventos
@@ -80,6 +80,8 @@ Pantalla de cartelera en `comprador/`: lista de eventos con sus localidades, pre
 | Depende de | Motivo |
 |---|---|
 | CU-03 | Sin eventos publicados no hay qué mostrar |
+| TEC-01 | Estructura y puertos del núcleo |
+| TEC-02 | Raíz de composición que conecta el Reloj elegido en el .env |
 | TEC-03 | Puerto Reloj y sus dos adaptadores |
 | TEC-04 | Persistencia y migraciones |
 | TEC-05, TEC-06 | Esqueletos de la API y de Angular |
@@ -114,4 +116,4 @@ Revisor: gerente de desarrollo (Sergio Velásquez) · Fecha: 27/11/2026 · Lista
 
 **Dictamen:** **aprobar con cambios menores** (O-01 y O-03 en el texto del plan; O-02 no cambia el diseño).
 
-**Aprobación:** aprobado por Sergio Velásquez en el PR #17 (2026-12-03). Cambios menores pendientes: O-01 y O-03, a cargo de Bairon Vásquez.
+**Aprobación:** aprobado por Sergio Velásquez en el PR #17 (2026-12-03).
