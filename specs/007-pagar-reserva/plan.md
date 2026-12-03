@@ -8,7 +8,7 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 
 | ADR | Qué aplica a este caso de uso |
 |---|---|
-| [ADR-001](../../docs/adr/ADR-001-estilo-arquitectonico.md) | `PagarReserva` es el puerto de entrada; el núcleo no importa adaptadores |
+| [ADR-001](../../docs/adr/ADR-001-estilo-arquitectonico.md) | `PagarReserva` es un puerto de entrada que implementa `ServicioPagarReserva`; los adaptadores solo conocen el puerto y `arranque.py` entrega el servicio; el núcleo no importa adaptadores |
 | [ADR-002](../../docs/adr/ADR-002-backend.md) | FastAPI y Pydantic solo en `rutas_comprador` y `esquemas`; las excepciones de dominio se traducen a HTTP en `errores.py` |
 | [ADR-003](../../docs/adr/ADR-003-frontend.md) | La pantalla en `comprador/` informa el resultado y no decide reglas |
 | [ADR-005](../../docs/adr/ADR-005-integracion-pasarelas-mensajeria.md) | Puerto `PasarelaPago` con `iniciar_pago`; dos adaptadores simulados elegidos por `PASARELA_PAGO`; resultado `APROBADO`, `RECHAZADO` o `PENDIENTE` |
@@ -19,12 +19,13 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 
 | Componente | Archivo | Papel |
 |---|---|---|
-| Caso de uso `PagarReserva` | `nucleo/casos_uso/pagar_reserva.py` | Orquesta el pago |
+| Puerto de entrada `PagarReserva` y sus DTO | `nucleo/puertos/entrada/pagar_reserva.py` | Interfaz que usa la API |
+| Servicio `ServicioPagarReserva` | `nucleo/aplicacion/pagar_reserva.py` | Orquesta el pago |
 | Dominio `Pago`, `Reserva`, `Evento` | `nucleo/dominio/pago.py`, `reserva.py`, `evento.py` | `Pago.esta_activo()`, `Reserva.esta_vigente(ahora)`, `Reserva.confirmar()`, `Evento.venta_abierta(ahora)` |
 | Excepciones de dominio | `nucleo/dominio/excepciones.py` | Errores de la sección 4 |
-| Puerto `PasarelaPago` | `nucleo/puertos/pasarela_pago.py` | `iniciar_pago(solicitud) -> ResultadoPago` |
-| Puerto `Reloj` | `nucleo/puertos/reloj.py` | Hora actual |
-| Puertos `RepositorioReservas`, `RepositorioPagos`, `UnidadDeTrabajo` | `nucleo/puertos/repositorios.py` | Leer y bloquear la reserva; guardar el intento y su resultado |
+| Puerto `PasarelaPago` | `nucleo/puertos/salida/pasarela_pago.py` | `iniciar_pago(solicitud) -> ResultadoPago` |
+| Puerto `Reloj` | `nucleo/puertos/salida/reloj.py` | Hora actual |
+| Puertos `RepositorioReservas`, `RepositorioPagos`, `UnidadDeTrabajo` | `nucleo/puertos/salida/repositorios.py` | Leer y bloquear la reserva; guardar el intento y su resultado |
 | Adaptadores de pasarela | `adaptadores/salida/pasarelas/` | `PasarelaSimuladaA` y `PasarelaSimuladaB`, con sus archivos de respuestas por documento |
 | Adaptador de persistencia | `adaptadores/salida/persistencia/` | Repositorios, `unidad_trabajo`, modelo del pago y migración del índice único parcial |
 | Raíz de composición | `src/backend/arranque.py` | Conecta `PasarelaPago` con el adaptador de `PASARELA_PAGO` |
@@ -71,7 +72,7 @@ sequenceDiagram
 
 ## 4. Errores de negocio y respuesta HTTP
 
-Las excepciones viven en el dominio y las traduce `errores.py` ([estandares.md](../../docs/equipo/estandares.md)). Nombres y códigos son *propuesta*, que Sergio fija al aprobar el plan ([NECESITA ACLARACIÓN: ¿la lista de códigos la fija Sergio en `arquitectura.md` o cada plan? Pregunta abierta de `estandares.md`]).
+Las excepciones viven en el dominio y las traduce `errores.py` ([estandares.md](../../docs/equipo/estandares.md)). Nombres y códigos son *propuesta*, que Sergio fija al aprobar el plan (Decisión: cada `plan.md` define la lista y Sergio la aprueba al revisarlo).
 
 | Situación | Excepción de dominio (*propuesta*) | HTTP (*propuesta*) | Escenario |
 |---|---|---|---|
@@ -135,4 +136,4 @@ Revisor: gerente de desarrollo (Sergio Velásquez) · Fecha: 27/11/2026 · Lista
 
 **Dictamen propuesto:** **aprobar con cambios menores**; O-01 necesita una decisión del equipo antes de implementar T-07-02.
 
-**Aprobación:** pendiente de la firma de Sergio Velásquez. [NECESITA ACLARACIÓN: el enunciado exige revisión humana; Sergio debe confirmar o corregir este dictamen y firmar aquí, o aprobar en el pull request]
+**Aprobación:** pendiente de la firma de Sergio Velásquez o de su aprobación en el pull request.

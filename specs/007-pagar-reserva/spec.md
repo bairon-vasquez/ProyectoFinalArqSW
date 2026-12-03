@@ -65,14 +65,14 @@ La pasarela simulada responde según el documento del comprador de prueba, con u
 
 - Resolver un pago pendiente, la confirmación tardía y el reembolso automático: CU-10.
 - Consultar el estado de la reserva y del pago: CU-11. En esta spec la pantalla solo informa el resultado del intento.
-- Los datos del medio de pago (por ejemplo, tarjeta): con las pasarelas simuladas no se capturan; la respuesta depende del documento del comprador de prueba [NECESITA ACLARACIÓN: ¿la pantalla de pago pide algún dato del medio de pago? El enunciado no lo define].
+- Los datos del medio de pago (por ejemplo, tarjeta): con las pasarelas simuladas no se capturan; la respuesta depende del documento del comprador de prueba (decisión: la pantalla de pago no pide datos del medio de pago).
 - Diseño visual: no se evalúa.
 
 ## 7. Supuestos y preguntas abiertas
 
 | ID | Tema | Decisión provisional |
 |---|---|---|
-| P-01 | Boletas al aprobar el pago | Emitirlas es CU-08, que la [priorización](../../docs/priorizacion.md) deja para la iteración 2. En la iteración 1 el pago aprobado confirma la reserva, y las boletas se emiten cuando exista CU-08 [NECESITA ACLARACIÓN: ¿CU-07 queda sin emitir boletas en la iteración 1, o CU-08 entra en la iteración 1? El [ADR-006](../../docs/adr/ADR-006-persistencia.md) pide confirmar la reserva y emitir las boletas en la misma transacción] |
-| P-02 | Error técnico de la pasarela | El enunciado no dice qué hacer si la pasarela no responde o falla. Con las simuladas no ocurre [NECESITA ACLARACIÓN: ¿qué debe hacer el sistema ante un error técnico de la pasarela?] |
-| P-03 | Pago `INICIADO` sin resultado | Un fallo del proceso entre registrar el intento y guardar el resultado deja el pago `INICIADO`. Es la duda del ADR-006, pendiente de decidir y candidata a deuda técnica |
-| P-04 | Estado `INICIADO` | Lo propone el [ADR-006](../../docs/adr/ADR-006-persistencia.md) y está pendiente de confirmar. Esta spec lo usa |
+| P-01 | Boletas al aprobar el pago | Emitirlas es CU-08, que la [priorización](../../docs/priorizacion.md) deja para la iteración 2. En la iteración 1 el pago aprobado confirma la reserva, y las boletas se emiten cuando exista CU-08 Decisión: CU-07 no emite boletas en la iteración 1; el pago aprobado confirma la reserva y CU-08 las emite en la iteración 2 (el ADR-006 se ajusta en ese momento) |
+| P-02 | Error técnico de la pasarela | El enunciado no dice qué hacer si la pasarela no responde o falla. Con las simuladas no ocurre. Decisión: se informa el error al comprador, el pago no queda activo y puede reintentar mientras la reserva esté vigente |
+| P-03 | Pago `INICIADO` sin resultado | Un fallo del proceso entre registrar el intento y guardar el resultado deja el pago `INICIADO`. Decisión: no se resuelve automáticamente; queda como deuda técnica DT-02 |
+| P-04 | Estado `INICIADO` | Lo propone el [ADR-006](../../docs/adr/ADR-006-persistencia.md) y fue aceptado el 2026-12-02. Esta spec lo usa |

@@ -8,7 +8,7 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 
 | ADR | Qué aplica a este caso de uso |
 |---|---|
-| [ADR-001](../../docs/adr/ADR-001-estilo-arquitectonico.md) | El caso de uso es el puerto de entrada; el núcleo no importa adaptadores |
+| [ADR-001](../../docs/adr/ADR-001-estilo-arquitectonico.md) | `ConsultarCartelera` es un puerto de entrada que implementa `ServicioConsultarCartelera`; los adaptadores solo conocen el puerto y `arranque.py` entrega el servicio; el núcleo no importa adaptadores |
 | [ADR-002](../../docs/adr/ADR-002-backend.md) | La ruta usa FastAPI y Pydantic solo en el adaptador de entrada |
 | [ADR-003](../../docs/adr/ADR-003-frontend.md) | La pantalla vive en `comprador/` y no contiene reglas: muestra el cupo que entrega la API |
 | [ADR-006](../../docs/adr/ADR-006-persistencia.md) | El cupo se calcula, no se guarda; la vigencia usa la hora que recibe la consulta, nunca la de la base. Esta consulta no toma bloqueos |
@@ -18,11 +18,12 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 
 | Componente | Archivo | Papel |
 |---|---|---|
-| Caso de uso `ConsultarCartelera` | `nucleo/casos_uso/consultar_cartelera.py` | Orquesta la consulta |
+| Puerto de entrada `ConsultarCartelera` y sus DTO | `nucleo/puertos/entrada/consultar_cartelera.py` | Interfaz que usa la API |
+| Servicio `ServicioConsultarCartelera` | `nucleo/aplicacion/consultar_cartelera.py` | Orquesta la consulta |
 | Dominio `Evento`, `Localidad` | `nucleo/dominio/evento.py` | `Evento.venta_abierta(ahora)`, `Localidad.cupo_disponible(pagadas, en_reservas_vigentes)` ya definidos en la vista lógica |
-| Puerto `Reloj` | `nucleo/puertos/reloj.py` | Hora actual |
-| Puerto `RepositorioEventos` | `nucleo/puertos/repositorios.py` | Leer los eventos publicados con sus localidades |
-| Puerto `RepositorioReservas` | `nucleo/puertos/repositorios.py` | Contar boletas pagadas y en reservas vigentes por localidad con la hora recibida |
+| Puerto `Reloj` | `nucleo/puertos/salida/reloj.py` | Hora actual |
+| Puerto `RepositorioEventos` | `nucleo/puertos/salida/repositorios.py` | Leer los eventos publicados con sus localidades |
+| Puerto `RepositorioReservas` | `nucleo/puertos/salida/repositorios.py` | Contar boletas pagadas y en reservas vigentes por localidad con la hora recibida |
 | Adaptador de persistencia | `adaptadores/salida/persistencia/repositorios_sql.py` | Implementa los dos repositorios; sin bloqueos |
 | Adaptador de entrada | `adaptadores/entrada/api/rutas_comprador.py`, `esquemas.py` | Endpoint de lectura y esquemas de respuesta |
 | Frontend | `src/frontend/src/app/comprador/` y `api/` | Pantalla de cartelera y cliente del contrato OpenAPI |
@@ -113,4 +114,4 @@ Revisor: gerente de desarrollo (Sergio Velásquez) · Fecha: 27/11/2026 · Lista
 
 **Dictamen propuesto:** **aprobar con cambios menores** (O-01 y O-03 en el texto del plan; O-02 no cambia el diseño).
 
-**Aprobación:** pendiente de la firma de Sergio Velásquez. [NECESITA ACLARACIÓN: el enunciado exige revisión humana; Sergio debe confirmar o corregir este dictamen y firmar aquí, o aprobar en el pull request]
+**Aprobación:** pendiente de la firma de Sergio Velásquez o de su aprobación en el pull request.
