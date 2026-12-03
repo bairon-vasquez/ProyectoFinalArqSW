@@ -67,7 +67,7 @@ Más detalle: [ADR-007](adr/ADR-007-reloj-como-puerto.md), [regla de dependencia
 
 ## 7. Decisiones
 
-- [ADR-001](adr/ADR-001-estilo-arquitectonico.md): arquitectura hexagonal. **Propuesto**; se acepta después de la clase de hexagonal. Drivers: OB-03, RT-01, RT-02, RT-08, EAC-01, EAC-02.
+- [ADR-001](adr/ADR-001-estilo-arquitectonico.md): arquitectura hexagonal. **Aceptado** el 03/12/2026, después de la clase de hexagonal. Drivers: OB-03, RT-01, RT-02, RT-08, EAC-01, EAC-02.
 - [ADR-002](adr/ADR-002-backend.md): Python 3.12 con FastAPI. Aceptado. Drivers: RT-02, RT-05, RT-06, RT-07, OB-01.
 - [ADR-003](adr/ADR-003-frontend.md): Angular como aplicación de una sola página. Aceptado. Drivers: RT-02, RT-06, RT-11.
 - [ADR-004](adr/ADR-004-base-de-datos.md): PostgreSQL con docker-compose. Aceptado. Drivers: RT-03, OB-01, RT-11.
@@ -109,6 +109,7 @@ Los riesgos del proyecto (R-01 a R-09) están en la [visión](vision.md#riesgos)
 - **DT-03. Un proveedor nuevo obliga a editar una línea de `arranque.py`** ([ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)). No es solo configuración, aunque el núcleo no se toca. Lo aceptamos porque el enunciado permite agregar adaptadores.
 - **DT-04. Las reservas de una misma localidad se atienden una por una** por el bloqueo, y no se ha probado con volumen real ([ADR-006](adr/ADR-006-persistencia.md), S-01, S-02). Lo aceptamos para la demostración.
 - **DT-05. Casos de uso que no se alcancen a construir** ([priorización](priorizacion.md), DP-05). Se listan aquí al cerrar la iteración 2, con su issue en el tablero.
+- **DT-06. En la iteración 1 el pago aprobado confirma la reserva sin emitir boletas** ([ADR-006](adr/ADR-006-persistencia.md), [spec de CU-07](../specs/007-pagar-reserva/spec.md) P-01). CU-08 llega en la iteración 2; entonces `EmitirBoletas` se llama dentro de la misma transacción que confirma el pago y se ajusta el ADR-006. Mientras tanto, el cupo cuenta las boletas pagadas por reservas `CONFIRMADA` ([vista lógica](vistas/01-logica.md)), así que no hay sobreventa.
 
 ## 10. Glosario
 

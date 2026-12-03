@@ -25,7 +25,7 @@ Como comprador quiero consultar la cartelera, para elegir un evento publicado y 
 | RN-10 | Un evento cancelado sale de la cartelera | Los eventos cancelados no se muestran |
 | RN-03 | Cupo disponible = aforo − boletas pagadas − boletas en reservas vigentes | Se muestra el cupo de cada localidad, calculado con esa fórmula |
 | RN-05 | Una reserva vence a los 10 minutos y libera el cupo | Una reserva vencida no cuenta en el cupo; su vigencia se decide con la hora del puerto Reloj (RT-04) |
-| RN-11 | Desde la hora de inicio no se aceptan reservas | Un evento cuya hora de inicio ya pasó no se muestra (provisional, ver sección 7) |
+| RN-11 | Desde la hora de inicio no se aceptan reservas | Un evento cuya hora de inicio ya pasó no se muestra (decidido, ver P-01) |
 
 ## 4. Qué muestra la cartelera
 
@@ -44,7 +44,7 @@ La consulta es de solo lectura: no reserva, no bloquea cupo y no cambia ningún 
 | CU05-E05 | El vencimiento libera el cupo | Una reserva vigente de 2 boletas en una localidad con aforo 10 (cupo mostrado: 8) y el reloj controlable activo | Se adelanta el reloj 10 minutos y se abre la cartelera | El cupo de esa localidad es 10 | RN-05, EAC-04 |
 | CU05-E06 | Localidad agotada | Una localidad cuyo cupo disponible es 0 | El comprador abre la cartelera | Se muestra cupo 0, nunca un valor negativo | RN-03 |
 | CU05-E07 | Cartelera vacía | No hay eventos publicados | El comprador abre la cartelera | Ve un mensaje de que no hay eventos disponibles | RN-02 |
-| CU05-E08 | Evento ya iniciado | Un evento publicado cuya hora de inicio ya pasó según el Reloj | El comprador abre la cartelera | El evento no aparece (provisional) | RN-11 |
+| CU05-E08 | Evento ya iniciado | Un evento publicado cuya hora de inicio ya pasó según el Reloj | El comprador abre la cartelera | El evento no aparece | RN-11 |
 | CU05-E09 | Consulta sin identificarse | El comprador no ha dado documento, correo ni celular | Abre la cartelera | La ve completa | RN-04 |
 
 ## 6. Fuera de alcance
@@ -58,5 +58,5 @@ La consulta es de solo lectura: no reserva, no bloquea cupo y no cambia ningún 
 
 | ID | Tema | Decisión provisional |
 |---|---|---|
-| P-01 | Evento cuya hora de inicio ya pasó | Provisional: no aparece, como dice la [vista lógica](../../docs/vistas/01-logica.md) ("estado PUBLICADO y venta abierta"). El enunciado solo dice que desde esa hora no se aceptan reservas ni pagos Decisión: desaparece de la cartelera |
+| P-01 | Evento cuya hora de inicio ya pasó | **Decisión (02/12/2026, confirmada el 03/12/2026):** desaparece de la cartelera, como dice la [vista lógica](../../docs/vistas/01-logica.md) ("estado PUBLICADO y venta abierta"). El enunciado solo dice que desde esa hora no se aceptan reservas ni pagos |
 | P-02 | Orden de la lista | Propuesta: por fecha y hora de inicio, el más próximo primero. El enunciado no define orden. Confirmado. |

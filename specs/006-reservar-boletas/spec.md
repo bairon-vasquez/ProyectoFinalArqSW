@@ -94,4 +94,4 @@ Los compradores de prueba del script de demostración (TEC-07) y el archivo del 
 | P-04 | Cómo simula el SIA la falta de respuesta | Propuesta: el archivo de `SIA_DATOS` puede marcar un documento como "sin respuesta", y el adaptador simulado responde a ese documento como si el SIA no respondiera. Así CU06-E06 se demuestra sin cambiar el `.env` |
 | P-05 | Consulta al SIA en cada reserva | Propuesta: se consulta en cada reserva y no se guarda el tipo de público entre reservas, porque puede cambiar |
 | P-06 | Límite de los 10 minutos | Una reserva creada en t0 está vencida en t0 + 10:00 (límite inclusivo, propuesta de EAC-04) |
-| P-07 | Evento ya iniciado en la cartelera | Depende de la pregunta P-01 de la [spec de CU-05](../005-consultar-cartelera/spec.md). Esta spec rechaza la reserva en cualquier caso (RN-11) |
+| P-07 | Evento ya iniciado en la cartelera | Decidido en la P-01 de la [spec de CU-05](../005-consultar-cartelera/spec.md): desaparece de la cartelera. Esta spec además rechaza la reserva (RN-11), por si llega una solicitud directa a la API |

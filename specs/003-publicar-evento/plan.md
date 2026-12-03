@@ -1,6 +1,6 @@
 # Plan CU-03: Publicar evento
 
-Autora: Mariana García · Aprueba frente a la arquitectura: Sergio Velásquez · Estado: borrador para revisión
+Autora: Mariana García · Aprueba frente a la arquitectura: Sergio Velásquez · Estado: aprobado (PR #15, 2026-12-03)
 
 Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y archivos que ya fijan los ADR y la [vista de desarrollo](../../docs/vistas/03-desarrollo.md). Los nombres que no aparecen allí están marcados *propuesta* y los confirma Sergio al aprobar el plan.
 
@@ -12,6 +12,7 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 | [ADR-002](../../docs/adr/ADR-002-backend.md) | La ruta usa FastAPI y Pydantic solo en el adaptador de entrada; la regla de estado vive en el dominio |
 | [ADR-003](../../docs/adr/ADR-003-frontend.md) | La pantalla vive en `admin/` y no contiene reglas: muestra los errores que devuelve la API |
 | [ADR-006](../../docs/adr/ADR-006-persistencia.md) | El cambio de estado se guarda en una unidad de trabajo, con mapeo explícito. No toma bloqueos de cupo; el bloqueo del evento frente a CU-02 está pendiente (spec P-04) |
+| [ADR-007](../../docs/adr/ADR-007-reloj-como-puerto.md) | La hora sale del puerto Reloj, una vez por operación, para rechazar un evento ya iniciado (spec P-03) |
 
 ## 2. Puertos y adaptadores que toca
 
@@ -19,24 +20,25 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 |---|---|---|
 | Puerto de entrada `PublicarEvento` y sus DTO | `nucleo/puertos/entrada/publicar_evento.py` | Interfaz que usa la API |
 | Servicio `ServicioPublicarEvento` | `nucleo/aplicacion/publicar_evento.py` | Orquesta la publicación y la lista de borradores |
-| Dominio `Evento`, `EstadoEvento` | `nucleo/dominio/evento.py` | `Evento.publicar()` ya definido en la vista lógica: pasa de `BORRADOR` a `PUBLICADO`; las localidades quedan inmutables |
+| Dominio `Evento`, `EstadoEvento` | `nucleo/dominio/evento.py` | `Evento.publicar(ahora)` ya definido en la vista lógica: pasa de `BORRADOR` a `PUBLICADO`; las localidades quedan inmutables |
 | Excepciones de dominio | `nucleo/dominio/excepciones.py` | Evento no encontrado y evento que no está en borrador (*propuesta de nombres*) |
 | Puerto `RepositorioEventos` | `nucleo/puertos/salida/repositorios.py` | Obtener un evento por identificador, guardar su estado y listar los borradores (*propuesta de métodos*) |
 | Puerto `UnidadDeTrabajo` | `nucleo/puertos/salida/repositorios.py` | Confirma o revierte el cambio |
+| Puerto `Reloj` | `nucleo/puertos/salida/reloj.py` | Hora actual, para comprobar que el evento no ha iniciado |
 | Adaptador de persistencia | `adaptadores/salida/persistencia/repositorios_sql.py`, `mapeadores.py` | Implementa los métodos nuevos del repositorio. **No hay migración nueva**: la columna de estado la crea la de CU-01 |
 | Adaptador de entrada | `adaptadores/entrada/api/rutas_admin.py`, `esquemas.py`, `errores.py` | Endpoint de publicación, endpoint de la lista de borradores y traducción de errores a HTTP |
 | Frontend | `src/frontend/src/app/admin/` y `api/` | Lista de borradores con la acción de publicar |
 
-No se crean puertos ni adaptadores nuevos. CU-03 **no usa** el puerto `Reloj` (spec P-03).
+No se crean puertos ni adaptadores nuevos. CU-03 usa el puerto `Reloj` solo para rechazar un evento ya iniciado (spec P-03, CU03-E10).
 
 ## 3. Diseño
 
-**Dominio.** `Evento.publicar()` comprueba su estado: solo desde `BORRADOR` pasa a `PUBLICADO`; desde cualquier otro estado lanza una excepción de dominio (spec CU03-E05 y E06). Comprueba también que tiene al menos una localidad. Una vez publicado, las operaciones que agregan, quitan o cambian localidades lanzan una excepción de dominio (spec CU03-E04): la regla ya está en la vista lógica ("localidades inmutables tras publicar").
+**Dominio.** `Evento.publicar(ahora)` comprueba su estado: solo desde `BORRADOR` pasa a `PUBLICADO`; desde cualquier otro estado lanza una excepción de dominio (spec CU03-E05 y E06). Comprueba también que tiene al menos una localidad y que su fecha y hora de inicio son posteriores a `ahora`, que recibe como parámetro (spec P-03, CU03-E10). Una vez publicado, las operaciones que agregan, quitan o cambian localidades lanzan una excepción de dominio (spec CU03-E04): la regla ya está en la vista lógica ("localidades inmutables tras publicar").
 
 **Pasos de `PublicarEvento`:**
 
-1. Obtener el evento por identificador; si no existe, excepción de dominio (CU03-E07).
-2. Llamar a `evento.publicar()`.
+1. Pedir `ahora` al Reloj y obtener el evento por identificador; si no existe, excepción de dominio (CU03-E07).
+2. Llamar a `evento.publicar(ahora)`.
 3. Guardar el evento en la unidad de trabajo y confirmar.
 4. Devolver el evento publicado.
 
@@ -62,7 +64,7 @@ sequenceDiagram
     API->>CU: publicar(evento_id)
     CU->>UT: abrir
     CU->>RE: obtener(evento_id)
-    CU->>D: publicar()
+    CU->>D: publicar(ahora)
     alt no existe o no está en borrador
         D-->>CU: excepción de dominio
         CU-->>API: excepción de dominio
@@ -90,7 +92,7 @@ Pantalla en `admin/` con la lista de eventos en borrador y una acción de public
 | Depende de | Motivo |
 |---|---|
 | CU-01 | Sin eventos en borrador no hay qué publicar; la columna de estado y las tablas vienen de su migración |
-| TEC-01, TEC-04, TEC-05, TEC-06 | Estructura, persistencia y esqueletos de la API y de Angular |
+| TEC-01, TEC-03, TEC-04, TEC-05, TEC-06 | Estructura, Reloj, persistencia y esqueletos de la API y de Angular |
 | TEC-07 | Datos de demostración para validar |
 
 CU03-E02 y CU03-E03 se validan cuando CU-05 y CU-06 existan, porque esas dos pantallas son quienes prueban el efecto de publicar.
@@ -109,7 +111,7 @@ Revisor: gerente de desarrollo (Sergio Velásquez) · Fecha: 27/11/2026 · Lista
 | Cita los ADR que aplican | Sí (001, 002, 003, 006) |
 | Solo usa puertos, adaptadores y archivos de la vista de desarrollo; lo nuevo está marcado *propuesta* | Sí |
 | Respeta la regla de dependencia (Pydantic, SQLAlchemy y FastAPI fuera del núcleo; DTO como `dataclass`) | Sí |
-| El tiempo llega por el puerto `Reloj` o el plan justifica no usarlo | No lo usa; justificado (spec P-03) |
+| El tiempo llega por el puerto `Reloj` o el plan justifica no usarlo | Sí, desde el 03/12/2026 (spec P-03) |
 | Errores: excepciones de dominio traducidas a HTTP solo en `errores.py` | Sí: no encontrado → 404, no está en borrador → 409 |
 | El frontend no contiene reglas de negocio | Sí |
 | Respeta el orden de bloqueos del ADR-006 | Sí: no toma bloqueos de cupo; ver O-01 |
@@ -122,6 +124,6 @@ Revisor: gerente de desarrollo (Sergio Velásquez) · Fecha: 27/11/2026 · Lista
 | O-02 | La lista de borradores dentro de `PublicarEvento` es una lectura sin reglas nuevas; se acepta como método aparte del caso de uso (`listar_borradores`), sin mezclarlo con `publicar`. |
 | O-03 | La misma carrera existe entre CU-04 (cancelar) y CU-06 (reservar): se resuelve en el plan de CU-04, no aquí. |
 
-**Dictamen propuesto:** **aprobar**; O-01 queda registrado para cuando se construya CU-02.
+**Dictamen:** **aprobar**; O-01 queda registrado para cuando se construya CU-02.
 
-**Aprobación:** pendiente de la firma de Sergio Velásquez o de su aprobación en el pull request.
+**Aprobación:** aprobado por Sergio Velásquez en el PR #15 (2026-12-03). El 03/12/2026 se agregó el uso del `Reloj` para rechazar un evento ya iniciado (spec P-02 / P-03), decidido por Sergio Velásquez; ese cambio se revisa en su propio PR.

@@ -1,6 +1,6 @@
 # Plan CU-05: Consultar cartelera
 
-Autor: Bairon Vásquez · Aprueba frente a la arquitectura: Sergio Velásquez · Revisa: Mariana García · Estado: borrador para revisión
+Autor: Bairon Vásquez · Aprueba frente a la arquitectura: Sergio Velásquez · Revisa: Mariana García · Estado: aprobado (PR #17, 2026-12-03) con cambios menores pendientes
 
 Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y archivos que ya fijan los ADR y la [vista de desarrollo](../../docs/vistas/03-desarrollo.md). Los nombres de métodos que no aparecen allí están marcados *propuesta* y los confirma Sergio al aprobar el plan.
 
@@ -41,7 +41,7 @@ Pasos de `ConsultarCartelera`:
 
 1. Pedir la hora al Reloj.
 2. Leer los eventos publicados.
-3. Descartar los eventos con `venta_abierta(ahora)` falso (provisional, spec P-01).
+3. Descartar los eventos con `venta_abierta(ahora)` falso (decidido, spec P-01).
 4. Contar pagadas y reservas vigentes de todas sus localidades con esa hora.
 5. Calcular `cupo_disponible` de cada localidad con la regla del dominio y devolver la lista, ordenada por fecha y hora de inicio (spec P-02).
 
@@ -112,6 +112,6 @@ Revisor: gerente de desarrollo (Sergio Velásquez) · Fecha: 27/11/2026 · Lista
 | O-02 | El cupo cuenta como **boletas pagadas** la cantidad de las reservas `CONFIRMADA`, no las filas de `Boleta`. Así el cálculo funciona en la iteración 1, cuando CU-07 confirma reservas sin emitir boletas (CU-08 es de la iteración 2), y sigue igual después. |
 | O-03 | Agregar TEC-01 y TEC-02 a las dependencias: la estructura y la raíz de composición que conecta el `Reloj` elegido en el `.env`. |
 
-**Dictamen propuesto:** **aprobar con cambios menores** (O-01 y O-03 en el texto del plan; O-02 no cambia el diseño).
+**Dictamen:** **aprobar con cambios menores** (O-01 y O-03 en el texto del plan; O-02 no cambia el diseño).
 
-**Aprobación:** pendiente de la firma de Sergio Velásquez o de su aprobación en el pull request.
+**Aprobación:** aprobado por Sergio Velásquez en el PR #17 (2026-12-03). Cambios menores pendientes: O-01 y O-03, a cargo de Bairon Vásquez.

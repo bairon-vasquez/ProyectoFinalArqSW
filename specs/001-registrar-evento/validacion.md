@@ -17,5 +17,6 @@ Spec: [spec.md](spec.md). Formato según la sección 7 de [estandares.md](../../
 | CU01-E07 Precio inválido | Pendiente | Pendiente |
 | CU01-E08 Nombres de localidad repetidos | Pendiente | Pendiente |
 | CU01-E09 El evento se guarda | Pendiente | Pendiente |
+| CU01-E10 Fecha y hora de inicio ya pasadas (hora simulada: pendiente) | Pendiente | Pendiente |
 
 **Regla de dependencia:** los comandos de la sección 4 de la [vista de desarrollo](../../docs/vistas/03-desarrollo.md) devuelven vacío: pendiente.

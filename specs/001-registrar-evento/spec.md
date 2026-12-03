@@ -41,7 +41,7 @@ Supuestos que aplica: S-08 (en borrador el evento se puede editar: lo hace CU-02
 
 **Excepciones:** no hay localidades, falta un dato del evento, el aforo o el precio no son válidos, o hay nombres de localidad repetidos. En todos se rechaza el registro con un error de validación que indica qué dato falla, y no se guarda nada.
 
-Esta operación no calcula cupo ni toma bloqueos: crea filas nuevas y no compite con otras operaciones sobre el cupo ([ADR-006](../../docs/adr/ADR-006-persistencia.md)). No usa la hora del puerto Reloj (ver P-02).
+Esta operación no calcula cupo ni toma bloqueos: crea filas nuevas y no compite con otras operaciones sobre el cupo ([ADR-006](../../docs/adr/ADR-006-persistencia.md)). Usa la hora del puerto Reloj solo para rechazar un evento cuya fecha y hora de inicio ya pasaron (ver P-02).
 
 ## 5. Escenarios
 
@@ -56,6 +56,7 @@ Esta operación no calcula cupo ni toma bloqueos: crea filas nuevas y no compite
 | CU01-E07 | Precio inválido | Un registro con una localidad de precio −1.000 COP | El organizador lo envía; luego repite con precio 12.500,5 | Ambos intentos se rechazan por precio inválido (debe ser un entero positivo en COP); no se crea nada | RN-01, S-13 |
 | CU01-E08 | Nombres de localidad repetidos | Un registro con dos localidades llamadas "General" | El organizador lo envía | Se rechaza por localidad repetida (provisional, ver P-03); no se crea nada | RN-01 |
 | CU01-E09 | El evento se guarda | El evento de CU01-E01 registrado | Se reinicia el backend | Al consultar la base, el evento sigue ahí con sus dos localidades, sus datos exactos y estado borrador | RN-01, RN-02 |
+| CU01-E10 | Fecha y hora de inicio ya pasadas | El reloj marca el 03/12/2026 a las 10:00 | El organizador registra un evento con fecha 03/12/2026 y hora de inicio 09:00, con una localidad válida; luego repite con fecha 01/12/2026 | Ambos se rechazan con un error que indica que la fecha y hora de inicio ya pasaron; no se crea nada | RN-11, P-02 |
 
 ## 6. Fuera de alcance
 
@@ -72,7 +73,7 @@ Esta operación no calcula cupo ni toma bloqueos: crea filas nuevas y no compite
 | ID | Tema | Decisión provisional |
 |---|---|---|
 | P-01 | Qué es un aforo y un precio válidos | El enunciado no los acota. Propuesta: aforo entero mayor que 0 y precio entero mayor que 0 (S-13). Un precio 0 haría pagos de 0 COP y un descuento sin efecto. Decisión: no se permiten eventos gratuitos |
-| P-02 | Evento con fecha y hora de inicio ya pasadas | Provisional: no se valida contra la hora, de modo que CU-01 no usa el puerto Reloj (así lo declara la [vista de desarrollo](../../docs/vistas/03-desarrollo.md)). Un evento así no admite reservas (RN-11). Decisión: no se rechaza; CU-01 no usa el Reloj |
+| P-02 | Evento con fecha y hora de inicio ya pasadas | **Decisión (03/12/2026, reemplaza la del 02/12):** se rechaza. CU-01 compara la fecha y hora de inicio con la hora del puerto Reloj (CU01-E10). Un evento así no podría venderse (RN-11) |
 | P-03 | Nombres de localidad repetidos dentro de un evento | Provisional: se rechazan, para que la cartelera no muestre dos localidades indistinguibles. Confirmado. |
 | P-04 | Acceso del organizador (S-03, PA-08) | CU-01 se construye antes que CU-12 y no queda protegido hasta entonces. Se registra como deuda técnica si CU-12 no se construye (DP-06 de [priorizacion.md](../../docs/priorizacion.md)) (se decide en el ADR-008) |
 | P-05 | Cómo encuentra el organizador un borrador para editarlo o publicarlo | Ningún caso de uso del catálogo lista los eventos en borrador, y CU-02 y CU-03 necesitan elegir uno. Provisional: la respuesta del registro devuelve el identificador y la pantalla lo muestra. Decisión: el listado de borradores lo cubre CU-03 (CU03-E09) |

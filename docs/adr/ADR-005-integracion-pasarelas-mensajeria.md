@@ -2,7 +2,7 @@
 
 - Estado: Aceptado | Fecha: 27/11/2026 | Autor: Sergio Velásquez
 
-Relacionados: [ADR-001](ADR-001-estilo-arquitectonico.md) (estilo hexagonal, propuesto), [ADR-002](ADR-002-backend.md) (FastAPI), [drivers.md](../drivers.md) (PA-03, PA-04), [README](../../README.md#configuración-de-adaptadores) (variables del `.env`). Este es el ADR del "modelo de integración con las pasarelas" que exige el enunciado.
+Relacionados: [ADR-001](ADR-001-estilo-arquitectonico.md) (estilo hexagonal), [ADR-002](ADR-002-backend.md) (FastAPI), [drivers.md](../drivers.md) (PA-03, PA-04), [README](../../README.md#configuración-de-adaptadores) (variables del `.env`). Este es el ADR del "modelo de integración con las pasarelas" que exige el enunciado.
 
 ## Contexto
 

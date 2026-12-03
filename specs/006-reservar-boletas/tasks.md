@@ -21,4 +21,4 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea es un sub-issue
 | T-06-09 | Archivo del SIA simulado y compradores de prueba en el script de datos | Bairon Vásquez | 1 h | 1 | TEC-07, T-06-06 | CU06-E02 a E07 |
 | T-06-10 | Validar los escenarios, incluida la concurrencia, y llenar `validacion.md` | Sergio Velásquez | 3 h | 1 | T-06-01 a T-06-09 | CU06-E01 a E20 |
 
-**Total propuesto: 24 h**, frente a 10 h en `drivers.md`. La diferencia alimenta la reestimación de DP-03 y DP-07 de [priorizacion.md](../../docs/priorizacion.md). Por persona: Sergio 12 h, Bairon 6 h, Mariana 4 h y 2 h sin responsable (T-06-07).
+**Total propuesto: 24 h**, frente a 10 h en `drivers.md`. La diferencia alimenta la reestimación de DP-03 y DP-07 de [priorizacion.md](../../docs/priorizacion.md). Por persona: Sergio 12 h, Bairon 6 h y Mariana 6 h (T-06-05 y T-06-07).
