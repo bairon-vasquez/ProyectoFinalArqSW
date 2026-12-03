@@ -19,7 +19,6 @@ Fuerzas que tensionan la decisión:
 - **El cupo es una suma sobre filas que cambian al mismo tiempo.** Un `CHECK` de la base no puede expresar "aforo − pagadas − reservas vigentes"; la integridad depende de cómo se serializan las operaciones concurrentes.
 - **La vigencia de una reserva depende del tiempo.** Si la consulta usara la hora de la base de datos, el reloj controlable no serviría para demostrar el vencimiento (EAC-04).
 - **Un agente de IA escribe buena parte del código.** Una garantía que depende de que cada caso de uso "se acuerde" de bloquear es frágil (R-02, RT-08): conviene que la base rechace lo ilegal aunque el código falle.
-- **3 personas y 2 semanas** (RT-10, R-01).
 
 ## Drivers relacionados
 
@@ -31,7 +30,6 @@ Fuerzas que tensionan la decisión:
 | RT-04, EAC-04 | La hora para decidir si una reserva está vigente viene del puerto Reloj |
 | RT-11 | Script de datos de demostración y README para instalar desde cero |
 | RT-08, R-02 | Garantías que no dependan de la disciplina de quien escribe el caso de uso |
-| RT-10, R-01 | Plazo y capacidad del equipo |
 
 ## Alternativas consideradas
 
@@ -57,14 +55,13 @@ Escala: **+** favorece el driver; **0** lo permite con trabajo adicional; **−*
 | EAC-03, PA-02: bloqueo de fila con `SELECT ... FOR UPDATE` | **+** `with_for_update()` sobre la sesión | **+** El `FOR UPDATE` se escribe tal cual en el SQL | **+** Es SQLAlchemy por debajo: igual que A1 |
 | Transacciones para pago, boletas y reembolso | **+** Una sesión por unidad de trabajo | **0** Se gestionan la conexión y la transacción a mano | **+** Igual que A1 |
 | Migraciones con Alembic | **+** Genera los cambios desde los modelos; se revisan a mano | **0** Sin modelos no hay generación automática: cada migración se escribe a mano | **+** Compatible con Alembic |
-| RT-10, R-01: 3 personas, 2 semanas | **0** Hay que escribir el mapeo, pero las consultas de lectura y escritura comunes son cortas | **−** Todas las consultas, los parámetros y el armado de entidades se escriben y revisan a mano | **0** Menos mapeo, pero a costa de RT-02 |
 | RT-08, R-02: revisión del código del agente | **0** Código abundante en documentación; el revisor debe vigilar que el ORM no se filtre al núcleo | **0** Más SQL en texto que revisar; las consultas deben ir siempre parametrizadas | **−** El agente tiende a usar la misma clase en todas las capas |
 | Coherencia con ADR-002 y ADR-004 | **+** Es el acceso que esos ADR ya asumen | **−** Deja sin uso lo decidido en ellos | **0** Añade una dependencia más al backend |
 
 ### Argumentos por alternativa
 
 - **A1** cumple todos los drivers con costo moderado: el mapeo explícito. Es la opción coherente con lo ya decidido.
-- **A2** da control total del `FOR UPDATE` y de cada consulta, pero el costo en migraciones y en código a mano pesa con el plazo (R-01) y no ofrece nada que A1 no pueda hacer.
+- **A2** da control total del `FOR UPDATE` y de cada consulta, pero obliga a escribir a mano las migraciones y el armado de entidades, y no ofrece nada que A1 no pueda hacer.
 - **A3** pierde en el driver que más pesa en la evaluación: la regla de dependencia (RT-02). Es cómodo en una API pequeña, pero aquí el dominio no puede ser una clase del framework.
 
 ## Decisión
@@ -73,14 +70,14 @@ Se adopta **A1: SQLAlchemy 2 + Alembic, solo en `src/backend/adaptadores/salida/
 
 ### Puertos y mapeo
 
-- Las interfaces de repositorio viven en `src/backend/nucleo/puertos/repositorios.py`, como clases abstractas [NECESITA ACLARACIÓN: ¿clases abstractas o `Protocol`? Es el punto 1 pendiente del ADR-005; se recomienda `abc.ABC`]. Los nombres de los repositorios (`RepositorioEventos`, `RepositorioCompradores`, `RepositorioReservas`, `RepositorioPagos`) los fija la [vista de desarrollo](../vistas/03-desarrollo.md); los de los métodos de abajo son ilustrativos.
+- Las interfaces de repositorio viven en `src/backend/nucleo/puertos/salida/repositorios.py`, como clases abstractas (`abc.ABC`, decisión del ADR-005). Los nombres de los repositorios (`RepositorioEventos`, `RepositorioCompradores`, `RepositorioReservas`, `RepositorioPagos`) los fija la [vista de desarrollo](../vistas/03-desarrollo.md); los de los métodos de abajo son ilustrativos.
 - Los casos de uso piden **intenciones**, no SQL: por ejemplo "obtener la localidad para reservar", que el adaptador implementa con el bloqueo. El núcleo nunca ve `FOR UPDATE`.
 - La frontera de la transacción es un puerto `UnidadDeTrabajo` en el mismo archivo, como fija la vista de desarrollo: se abre con `with`, entrega los repositorios, confirma con `confirmar()` y revierte si hay una excepción.
 - Las entidades del dominio son clases comunes: **no heredan de nada del ORM**. Los modelos de SQLAlchemy viven solo en el adaptador, y funciones de mapeo explícitas traducen en ambos sentidos. Una entidad del dominio nunca sale del adaptador como un modelo ni al revés.
 
 ```text
 src/backend/
-├── nucleo/puertos/repositorios.py     # interfaces: puertos de salida
+├── nucleo/puertos/salida/repositorios.py  # interfaces: puertos de salida
 └── adaptadores/salida/persistencia/
     ├── modelos.py                     # modelos de SQLAlchemy
     ├── mapeadores.py                  # dominio <-> modelos, explícito
@@ -128,7 +125,7 @@ La reserva pasa por dos transacciones cortas alrededor de la llamada a la pasare
 2. **Sin transacción:** se llama a `PasarelaPago.iniciar_pago` ([ADR-005](ADR-005-integracion-pasarelas-mensajeria.md)).
 3. **Transacción 2.** Se bloquea el pago, se guarda su resultado (`APROBADO`, `RECHAZADO` o `PENDIENTE`) y su referencia. Si es `APROBADO`, **en esta misma transacción** se confirma la reserva y se emiten las boletas, para que no exista una boleta sin pago confirmado ni un pago confirmado sin boletas (ACID, ADR-004).
 
-El estado `INICIADO` es nuevo respecto a los tres estados del ADR-005 [NECESITA ACLARACIÓN: ¿se acepta `INICIADO`? Sin un estado previo a la llamada, dos solicitudes simultáneas llamarían las dos a la pasarela antes de que ninguna guarde su resultado].
+El estado `INICIADO` es nuevo respecto a los tres estados del ADR-005 (aceptado el 2026-12-02).
 
 Un pago está **activo** si su estado es `INICIADO`, `PENDIENTE` o `APROBADO`. Un `RECHAZADO` no lo está: la reserva sigue vigente y el comprador puede reintentar (RN-06). Dos defensas, de distinto nivel:
 
@@ -153,7 +150,7 @@ El script (`src/backend/scripts/`) usa **los mismos repositorios y la misma `Uni
 - El script no conoce las tablas: un cambio de esquema solo se refleja en los modelos y las migraciones.
 - Se ejecuta sobre una base ya migrada (`alembic upgrade head`) y obtiene las fechas del puerto Reloj.
 - El estudiante y el egresado del SIA simulado no van a la base: están en el archivo de `SIA_DATOS` ([ADR-005](ADR-005-integracion-pasarelas-mensajeria.md)); el script debe usar los mismos documentos para los compradores de prueba. Lo mismo para las respuestas de la pasarela simulada por documento.
-- [NECESITA ACLARACIÓN: ¿qué hace el script si se ejecuta dos veces sobre la misma base (falla, borra y recarga, o ignora lo ya cargado)? El enunciado no lo dice.]
+- Si se ejecuta dos veces sobre la misma base, borra los datos de demostración y los vuelve a cargar, para dejarla en un estado conocido.
 
 ## Consecuencias
 
@@ -168,7 +165,7 @@ El script (`src/backend/scripts/`) usa **los mismos repositorios y la misma `Uni
 - El mapeo entre dominio y modelos duplica estructuras y hay que mantenerlas alineadas. Es el costo de RT-02 y se acepta.
 - Una operación que cambie el cupo y olvide el bloqueo rompe la garantía. Mitigación: el orden de bloqueos y el paso 2-3 están en este ADR; el revisor lo comprueba en cada pull request ([checklist](../equipo/checklist-revision.md)); el escenario de concurrencia está en `validacion.md`.
 - Con el bloqueo por localidad, un evento con una sola localidad muy pedida procesa sus reservas una tras otra. Para el volumen de demostración (S-01) se acepta.
-- Si el proceso se cae entre la transacción 1 y la 2, el pago queda `INICIADO` sin resultado. No se cobra dos veces, porque el índice bloquea un segundo intento, pero el estado no se resuelve solo [NECESITA ACLARACIÓN: ¿qué debe pasar con un pago `INICIADO` sin resultado cuando la reserva vence? El enunciado no lo dice; se propone registrarlo como deuda técnica en `arquitectura.md`].
+- Si el proceso se cae entre la transacción 1 y la 2, el pago queda `INICIADO` sin resultado. No se cobra dos veces, porque el índice bloquea un segundo intento, pero el estado no se resuelve solo (decisión: no se resuelve automáticamente; queda como deuda técnica DT-02 en `arquitectura.md`).
 - Los nombres de los métodos de los repositorios son ilustrativos hasta que se escriban los `plan.md`; los de los repositorios y los archivos de `persistencia/` están en la vista de desarrollo.
 
 **Riesgos aceptados**

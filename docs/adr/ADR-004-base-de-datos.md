@@ -5,7 +5,7 @@
 | Estado | Aceptado |
 | Autora | Mariana García |
 | Fecha | 27/11/2026 |
-| Aprobación de arquitectura | Sergio Velásquez (gerente de desarrollo) [NECESITA ACLARACIÓN: según `normas.md` en arquitectura decide Sergio; ¿ya aprobó esta decisión para dejarla en estado Aceptado?] |
+| Aprobación de arquitectura | Sergio Velásquez (gerente de desarrollo) (la revisión de Sergio se registra en el pull request que incorpora este ADR) |
 | Relacionados | [ADR-001](ADR-001-estilo-arquitectonico.md) (estilo hexagonal), [ADR-002](ADR-002-backend.md) (backend con SQLAlchemy), [ADR-006](ADR-006-persistencia.md) (persistencia y estrategia de integridad), `vision.md` (RT-02, RT-03, RT-07, OB-01, R-03) |
 
 ## 1. Contexto
@@ -30,9 +30,9 @@ Este ADR elige el motor. Cómo se protege el cupo con ese motor (bloqueos, restr
 | C2 | Transacciones ACID para pago, emisión de boletas y reembolso | OB-01, OB-02, OB-04, R-04 |
 | C3 | Instalación desde cero con Docker, documentada en el README | RT-11 |
 | C4 | Soporte de SQLAlchemy y Alembic | [ADR-002](ADR-002-backend.md), RT-03 |
-| C5 | Costo cero | Restricción del proyecto universitario [NECESITA ACLARACIÓN: el enunciado no habla de costo; ¿el costo cero es una restricción del docente o solo del equipo?] |
+| C5 | Costo cero | el proyecto no tiene presupuesto y el enunciado no exige servicios de pago |
 
-*Los ID C1 a C5 son locales a este ADR: [drivers.md](../drivers.md) ya existe y no incluye estos criterios [NECESITA ACLARACIÓN: ¿se incorporan a `drivers.md` o se mantienen locales a cada ADR?].*
+*Los ID C1 a C5 son locales a este ADR: [drivers.md](../drivers.md) ya existe y no incluye estos criterios; se mantienen locales a cada ADR (decisión del 2026-12-02).*
 
 ## 3. Alternativas consideradas
 
@@ -68,7 +68,7 @@ Escala: **Alto** = favorece el driver; **Medio** = lo permite con límites o tra
 
 ## 5. Decisión
 
-La base de datos será **PostgreSQL** [NECESITA ACLARACIÓN: ¿qué versión mayor se fija? El enunciado no la define y no la fijé por el equipo], ejecutada con **docker-compose**.
+La base de datos será **PostgreSQL 17**, ejecutada con **docker-compose**.
 
 Razones, ligadas a los drivers:
 
@@ -77,7 +77,7 @@ Razones, ligadas a los drivers:
 3. **C3:** una definición en `docker-compose.yml` levanta la base con un comando, lo que cumple el README de instalación desde cero (RT-11).
 4. **C4:** SQLAlchemy y Alembic soportan PostgreSQL de forma nativa y se usan solo en adaptadores, según el ADR-002.
 5. **C5:** es de código abierto y no tiene costo.
-6. **Factor adicional, no único:** el equipo conoce PostgreSQL [NECESITA ACLARACIÓN: ¿cuántos integrantes ya han usado PostgreSQL? Este dato no está en el enunciado ni en `vision.md`]. La decisión se sostiene sin él por las razones 1 a 5.
+6. **Factor adicional, no único:** la experiencia previa de cada integrante con PostgreSQL es un dato personal y no condiciona la decisión. La decisión se sostiene sin él por las razones 1 a 5.
 
 ## 6. Consecuencias
 
