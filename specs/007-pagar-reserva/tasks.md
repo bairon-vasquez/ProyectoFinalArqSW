@@ -70,22 +70,22 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores de salida: pasarelas
 
-- [ ] T-07-12 Adaptador `PasarelaSimuladaA`: respuestas por documento, referencia `A-` y línea de registro
+- [x] T-07-12 Adaptador `PasarelaSimuladaA`: respuestas por documento, referencia `A-` y línea de registro
       Archivos: src/backend/adaptadores/salida/pasarelas/pasarela_simulada_a.py (*propuesta*)
       Escenarios: CU07-E01, E02, E04, E12
       Depende de: T-07-04, TEC-02
       Responsable: Bairon Vásquez · Estimación: 1,5 h
-- [ ] T-07-13 Archivo de respuestas de la pasarela A
+- [x] T-07-13 Archivo de respuestas de la pasarela A
       Archivos: src/backend/adaptadores/salida/pasarelas/ (archivo de respuestas de A)
       Escenarios: CU07-E01, E02, E04
       Depende de: T-07-12
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-07-14 Adaptador `PasarelaSimuladaB`: igual que A, con referencia `B-`
+- [x] T-07-14 Adaptador `PasarelaSimuladaB`: igual que A, con referencia `B-`
       Archivos: src/backend/adaptadores/salida/pasarelas/pasarela_simulada_b.py (*propuesta*)
       Escenarios: CU07-E12
       Depende de: T-07-12
       Responsable: Bairon Vásquez · Estimación: 1 h
-- [ ] T-07-15 Archivo de respuestas de la pasarela B, con los mismos documentos que A
+- [x] T-07-15 Archivo de respuestas de la pasarela B, con los mismos documentos que A
       Archivos: src/backend/adaptadores/salida/pasarelas/ (archivo de respuestas de B)
       Escenarios: CU07-E12
       Depende de: T-07-13, T-07-14
