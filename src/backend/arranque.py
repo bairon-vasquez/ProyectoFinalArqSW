@@ -11,6 +11,7 @@ from pathlib import Path
 from fastapi import FastAPI
 
 from adaptadores.entrada.api.aplicacion import crear_aplicacion
+from adaptadores.salida.persistencia.repositorios_sql import RepositorioEventosSQL
 from adaptadores.salida.persistencia.unidad_trabajo import (
     UnidadDeTrabajoSQLAlchemy,
     crear_fabrica_sesiones,
@@ -21,7 +22,7 @@ from adaptadores.salida.reloj.reloj_sistema import RelojSistema
 from nucleo.puertos.salida.consulta_sia import ConsultaSIA
 from nucleo.puertos.salida.pasarela_pago import PasarelaPago
 from nucleo.puertos.salida.reloj import Reloj
-from nucleo.puertos.salida.repositorios import UnidadDeTrabajo
+from nucleo.puertos.salida.repositorios import RepositorioEventos, UnidadDeTrabajo
 from nucleo.puertos.salida.servicio_mensajeria import ServicioMensajeria
 
 RUTA_ENV = Path(__file__).resolve().parents[2] / ".env"
@@ -135,6 +136,15 @@ def crear_unidad_de_trabajo(configuracion: Configuracion) -> UnidadDeTrabajo:
     """No abre ninguna conexión: la sesión se crea al entrar en el bloque `with`."""
     motor = crear_motor(configuracion.url_base_datos)
     return UnidadDeTrabajoSQLAlchemy(crear_fabrica_sesiones(motor))
+
+
+def crear_persistencia_eventos(
+    configuracion: Configuracion,
+) -> tuple[UnidadDeTrabajo, RepositorioEventos]:
+    """El repositorio de eventos trabaja dentro de la unidad de trabajo que se entrega con él."""
+    motor = crear_motor(configuracion.url_base_datos)
+    unidad_de_trabajo = UnidadDeTrabajoSQLAlchemy(crear_fabrica_sesiones(motor))
+    return unidad_de_trabajo, RepositorioEventosSQL(unidad_de_trabajo)
 
 
 def crear_app() -> FastAPI:
