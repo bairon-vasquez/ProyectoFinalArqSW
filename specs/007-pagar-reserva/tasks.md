@@ -111,7 +111,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Composición
 
-- [ ] T-07-19 Conectar `PasarelaPago` según `PASARELA_PAGO` y entregar `ServicioPagarReserva` a la API
+- [x] T-07-19 Conectar `PasarelaPago` según `PASARELA_PAGO` y entregar `ServicioPagarReserva` a la API
       Archivos: src/backend/arranque.py
       Escenarios: CU07-E01, E12
       Depende de: T-07-07, T-07-11, T-07-12, T-07-14, TEC-02
