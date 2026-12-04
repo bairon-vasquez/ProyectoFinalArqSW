@@ -13,6 +13,8 @@ from adaptadores.salida.persistencia.unidad_trabajo import (
     crear_fabrica_sesiones,
     crear_motor,
 )
+from adaptadores.salida.reloj.reloj_controlable import RelojControlable
+from adaptadores.salida.reloj.reloj_sistema import RelojSistema
 from nucleo.puertos.salida.consulta_sia import ConsultaSIA
 from nucleo.puertos.salida.pasarela_pago import PasarelaPago
 from nucleo.puertos.salida.reloj import Reloj
@@ -30,6 +32,9 @@ VALORES_VALIDOS: dict[str, tuple[str, ...]] = {
     "SIA": ("simulado",),
     "RELOJ": ("sistema", "controlable"),
 }
+
+
+RELOJES: dict[str, type[Reloj]] = {"sistema": RelojSistema, "controlable": RelojControlable}
 
 
 class ErrorDeConfiguracion(Exception):
@@ -116,8 +121,11 @@ def crear_consulta_sia(configuracion: Configuracion) -> ConsultaSIA:
     raise NotImplementedError(f"SIA={configuracion.sia}: el adaptador lo crea la tarea T-06-13")
 
 
-def crear_reloj(configuracion: Configuracion) -> Reloj:
-    raise NotImplementedError(f"RELOJ={configuracion.reloj}: el adaptador lo crea la tarea T-00-04")
+def crear_reloj(valor: str) -> Reloj:
+    """Crea el reloj que indica RELOJ. Se llama una sola vez: todos comparten esa instancia."""
+    if problema := _revisar_variable("RELOJ", valor):
+        raise ErrorDeConfiguracion(f"El backend no arranca:\n- {problema}")
+    return RELOJES[valor]()
 
 
 def crear_unidad_de_trabajo(configuracion: Configuracion) -> UnidadDeTrabajo:
