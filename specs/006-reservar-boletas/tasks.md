@@ -44,7 +44,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU06-E01, E06
       Depende de: T-06-03
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-06-08 Servicio `ServicioReservarBoletas`: SIA fuera de la transacción, bloqueos en orden, máximo de 4, cupo y aviso de tarifa general
+- [x] T-06-08 Servicio `ServicioReservarBoletas`: SIA fuera de la transacción, bloqueos en orden, máximo de 4, cupo y aviso de tarifa general
       Archivos: src/backend/nucleo/aplicacion/reservar_boletas.py
       Escenarios: CU06-E01 a E17
       Depende de: T-06-04, T-06-05, T-06-06, T-06-07, TEC-03
