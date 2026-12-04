@@ -29,7 +29,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: puertos y aplicación
 
-- [ ] T-06-05 Puerto de salida `ConsultaSIA`
+- [x] T-06-05 Puerto de salida `ConsultaSIA`
       Archivos: src/backend/nucleo/puertos/salida/consulta_sia.py
       Escenarios: CU06-E02 a E07
       Depende de: T-06-01, T-06-04
