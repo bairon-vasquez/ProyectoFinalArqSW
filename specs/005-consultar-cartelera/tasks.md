@@ -1,19 +1,87 @@
 # Tareas CU-05: Consultar cartelera
 
-Autor: Bairon Vásquez · Revisa: Sergio Velásquez · Estado: borrador para revisión
+Autor: Bairon Vásquez · Revisa: Sergio Velásquez · Estado: borrador para revisión · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md) desde el 04/12/2026
 
-Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea es un sub-issue de máximo 4 horas y termina en un commit con su ID.
+Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola clase o archivo, es un sub-issue de máximo 4 h y termina en un commit con su ID (`T-05-NN`; `CC` es el número del caso de uso). Orden: de adentro hacia afuera. Estimaciones: propuesta del autor, que Mariana ajusta en la capacidad.
 
-**ID de tarea:** se usa `T-05-NN`, donde `05` es el número del caso de uso (`CC` de `T-CC-NN` es el número del caso de uso; decisión del 2026-12-02).
+## Núcleo: puertos y aplicación
 
-**Estimaciones:** propuesta del autor, que Mariana ajusta en M8. Horas de la fila CU-05 en `drivers.md` 5.3: 3 h con spec, plan, tareas, implementación y validación incluidas.
+- [ ] T-05-01 Puerto de entrada `ConsultarCartelera` con sus DTO
+      Archivos: src/backend/nucleo/puertos/entrada/consultar_cartelera.py
+      Escenarios: CU05-E01, E07, E09
+      Depende de: TEC-01
+      Responsable: Sergio Velásquez · Estimación: 0,5 h
+- [ ] T-05-02 Métodos de repositorio: leer los eventos publicados y `contar_boletas_ocupadas(localidad_ids, ahora)` (compartido con T-06-06: lo crea la tarea que se haga primero)
+      Archivos: src/backend/nucleo/puertos/salida/repositorios.py
+      Escenarios: CU05-E01 a E06
+      Depende de: TEC-01, TEC-04
+      Responsable: Sergio Velásquez · Estimación: 0,5 h
+- [ ] T-05-03 Servicio `ServicioConsultarCartelera`: hora del Reloj, eventos con venta abierta, cupo y orden
+      Archivos: src/backend/nucleo/aplicacion/consultar_cartelera.py
+      Escenarios: CU05-E01 a E09
+      Depende de: T-05-01, T-05-02, T-06-02 (`venta_abierta` y `cupo_disponible`), TEC-03, CU-03
+      Responsable: Sergio Velásquez · Estimación: 1 h
 
-| ID | Tarea | Responsable propuesto | Estimación | Iteración | Depende de | Escenarios |
-|---|---|---|---|---|---|---|
-| T-05-01 | Caso de uso `ConsultarCartelera` con las reglas del dominio (cupo, evento publicado y venta abierta) | Sergio Velásquez | 1,5 h | 1 | TEC-01, TEC-03, CU-03 | CU05-E01 a E04, E06, E08 |
-| T-05-02 | Repositorios: leer eventos publicados y contar boletas pagadas y en reservas vigentes por localidad, con la hora recibida | Mariana García | 2 h | 1 | TEC-04, T-05-01 | CU05-E04, E05 |
-| T-05-03 | Endpoint de cartelera y esquemas de respuesta en `rutas_comprador` | Mariana García | 1 h | 1 | TEC-05, T-05-01 | CU05-E01, E07, E09 |
-| T-05-04 | Pantalla de cartelera en `comprador/` con el cliente de la API | Bairon Vásquez | 2 h | 1 | TEC-06, T-05-03 | CU05-E01, E06, E07 |
-| T-05-05 | Validar los escenarios y llenar `validacion.md` | Bairon Vásquez | 1 h | 1 | T-05-01 a T-05-04, TEC-07 | CU05-E01 a E09 |
+## Adaptador de salida
 
-**Total propuesto: 7,5 h**, frente a 3 h en `drivers.md`. La diferencia alimenta la reestimación de DP-03 y DP-07 de [priorizacion.md](../../docs/priorizacion.md).
+- [ ] T-05-04 Repositorios: eventos publicados y conteos de cupo con la hora recibida, sin bloqueos
+      Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py
+      Escenarios: CU05-E01 a E06
+      Depende de: T-05-02, TEC-04
+      Responsable: Mariana García · Estimación: 1,5 h
+
+## Adaptador de entrada
+
+- [ ] T-05-05 Esquemas de respuesta de la cartelera
+      Archivos: src/backend/adaptadores/entrada/api/esquemas.py
+      Escenarios: CU05-E01, E06, E07
+      Depende de: T-05-01, TEC-05
+      Responsable: Mariana García · Estimación: 0,5 h
+- [ ] T-05-06 Endpoint de cartelera
+      Archivos: src/backend/adaptadores/entrada/api/rutas_comprador.py
+      Escenarios: CU05-E01, E07, E09
+      Depende de: T-05-01, T-05-05, TEC-05
+      Responsable: Mariana García · Estimación: 0,5 h
+
+## Composición
+
+- [ ] T-05-07 Entregar `ServicioConsultarCartelera` a la API
+      Archivos: src/backend/arranque.py
+      Escenarios: CU05-E01, E05, E08
+      Depende de: T-05-03, T-05-04, T-05-06, TEC-02
+      Responsable: Bairon Vásquez · Estimación: 0,5 h
+
+## Frontend
+
+- [ ] T-05-08 Cliente de la API para la cartelera
+      Archivos: src/frontend/src/app/api/
+      Escenarios: CU05-E01, E07
+      Depende de: T-05-06, TEC-06
+      Responsable: Bairon Vásquez · Estimación: 0,5 h
+- [ ] T-05-09 Componente de cartelera, con el mensaje de lista vacía
+      Archivos: src/frontend/src/app/comprador/ (componente de consultar cartelera)
+      Escenarios: CU05-E01, E06, E07, E09
+      Depende de: T-05-08
+      Responsable: Bairon Vásquez · Estimación: 1 h
+
+## Validación
+
+- [ ] T-05-10 Validar los escenarios y llenar `validacion.md`
+      Archivos: specs/005-consultar-cartelera/validacion.md
+      Escenarios: CU05-E01 a E09
+      Depende de: T-05-01 a T-05-09, TEC-07
+      Responsable: Bairon Vásquez · Estimación: 1 h
+
+**Total: 7,5 h**, igual que antes de la conversión, frente a 3 h en `drivers.md` 5.3. Por persona: Sergio 2 h, Mariana 2,5 h, Bairon 3 h. Antes: Sergio 1,5 h, Mariana 3 h, Bairon 3 h; las 0,5 h que pasan a Sergio son el puerto de salida, que es del núcleo.
+
+## Equivalencias con las tareas anteriores (para actualizar el tablero)
+
+| Tarea anterior | Horas | Tareas nuevas |
+|---|---|---|
+| T-05-01 Caso de uso `ConsultarCartelera` | 1,5 h | T-05-01 (0,5 h), T-05-03 (1 h) |
+| T-05-02 Repositorios de la cartelera | 2 h | T-05-02 (0,5 h), T-05-04 (1,5 h) |
+| T-05-03 Endpoint y esquemas | 1 h | T-05-05 (0,5 h), T-05-06 (0,5 h) |
+| T-05-04 Pantalla de cartelera | 2 h | T-05-07 (0,5 h), T-05-08 (0,5 h), T-05-09 (1 h) |
+| T-05-05 Validación | 1 h | T-05-10 (1 h) |
+
+Los ID `T-05-NN` anteriores cambian de significado. Los sub-issues del tablero se renombran o se crean con esta tabla (tarea de Mariana).

@@ -1,10 +1,10 @@
-# Plan CU-07: Pagar reserva
+# Plan: 007 Pagar reserva
 
-Autor: Bairon Vásquez · Aprueba frente a la arquitectura: Sergio Velásquez · Revisa: Mariana García · Estado: aprobado (PR #17, 2026-12-03)
+Autor: Bairon Vásquez · Aprueba frente a la arquitectura: Sergio Velásquez · Revisa: Mariana García · Estado: aprobado (PR #17, 2026-12-03); formato de la plantilla el 04/12/2026, sin cambios de diseño
 
-Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y archivos que ya fijan los ADR y la [vista de desarrollo](../../docs/vistas/03-desarrollo.md). Lo marcado *propuesta* lo confirma Sergio al aprobar el plan.
+Spec: [spec.md](spec.md). Formato de [prompts/2-planear.md](../../prompts/2-planear.md). Este plan solo usa los ADR, puertos, adaptadores y archivos que ya fijan los ADR y la [vista de desarrollo](../../docs/vistas/03-desarrollo.md). Lo marcado *propuesta* lo confirma Sergio al aprobar el plan.
 
-## 1. ADR que aplica
+## Decisiones que aplican
 
 | ADR | Qué aplica a este caso de uso |
 |---|---|
@@ -15,26 +15,60 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 | [ADR-006](../../docs/adr/ADR-006-persistencia.md) | Dos transacciones cortas alrededor de la llamada a la pasarela; estado `INICIADO`; índice único parcial de pago activo por reserva; bloqueo de la reserva |
 | [ADR-007](../../docs/adr/ADR-007-reloj-como-puerto.md) | La hora sale del puerto Reloj, una vez por operación |
 
-## 2. Puertos y adaptadores que toca
+## Componentes
 
 | Componente | Archivo | Papel |
 |---|---|---|
-| Puerto de entrada `PagarReserva` y sus DTO | `nucleo/puertos/entrada/pagar_reserva.py` | Interfaz que usa la API |
-| Servicio `ServicioPagarReserva` | `nucleo/aplicacion/pagar_reserva.py` | Orquesta el pago |
-| Dominio `Pago`, `Reserva`, `Evento` | `nucleo/dominio/pago.py`, `reserva.py`, `evento.py` | `Pago.esta_activo()`, `Reserva.esta_vigente(ahora)`, `Reserva.confirmar()`, `Evento.venta_abierta(ahora)` |
-| Excepciones de dominio | `nucleo/dominio/excepciones.py` | Errores de la sección 4 |
-| Puerto `PasarelaPago` | `nucleo/puertos/salida/pasarela_pago.py` | `iniciar_pago(solicitud) -> ResultadoPago` |
-| Puerto `Reloj` | `nucleo/puertos/salida/reloj.py` | Hora actual |
-| Puertos `RepositorioReservas`, `RepositorioPagos`, `UnidadDeTrabajo` | `nucleo/puertos/salida/repositorios.py` | Leer y bloquear la reserva; guardar el intento y su resultado |
-| Adaptadores de pasarela | `adaptadores/salida/pasarelas/` | `PasarelaSimuladaA` y `PasarelaSimuladaB`, con sus archivos de respuestas por documento |
-| Adaptador de persistencia | `adaptadores/salida/persistencia/` | Repositorios, `unidad_trabajo`, modelo del pago y migración del índice único parcial |
+| Dominio `Pago` | `src/backend/nucleo/dominio/pago.py` | `Pago` y sus estados, `Pago.esta_activo()`, `SolicitudPago`, `ResultadoPago` |
+| Dominio `Reserva` | `src/backend/nucleo/dominio/reserva.py` | `Reserva.esta_vigente(ahora)`, `Reserva.confirmar()` |
+| Dominio `Evento` | `src/backend/nucleo/dominio/evento.py` | `Evento.venta_abierta(ahora)` |
+| Excepciones de dominio | `src/backend/nucleo/dominio/excepciones.py` | Errores de la tabla de abajo |
+| Puerto `PasarelaPago` | `src/backend/nucleo/puertos/salida/pasarela_pago.py` | `iniciar_pago(solicitud) -> ResultadoPago` |
+| Puertos `RepositorioReservas`, `RepositorioPagos`, `UnidadDeTrabajo` | `src/backend/nucleo/puertos/salida/repositorios.py` | Leer y bloquear la reserva; guardar el intento y su resultado |
+| Puerto `Reloj` | `src/backend/nucleo/puertos/salida/reloj.py` | Hora actual |
+| Puerto de entrada `PagarReserva` y sus DTO | `src/backend/nucleo/puertos/entrada/pagar_reserva.py` | Interfaz que usa la API |
+| Servicio `ServicioPagarReserva` | `src/backend/nucleo/aplicacion/pagar_reserva.py` | Orquesta el pago |
+| Persistencia: modelos | `src/backend/adaptadores/salida/persistencia/modelos.py` | Modelo del pago |
+| Persistencia: migración | `src/backend/adaptadores/salida/persistencia/migraciones/` | Tabla del pago e índice único parcial |
+| Persistencia: mapeo | `src/backend/adaptadores/salida/persistencia/mapeadores.py` | Dominio ↔ modelo del pago |
+| Persistencia: repositorios | `src/backend/adaptadores/salida/persistencia/repositorios_sql.py` | Repositorio de pagos y bloqueos |
+| Persistencia: unidad de trabajo | `src/backend/adaptadores/salida/persistencia/unidad_trabajo.py` | Transacciones (la crea TEC-04) |
+| Adaptador `PasarelaSimuladaA` | `src/backend/adaptadores/salida/pasarelas/pasarela_simulada_a.py` (*propuesta*) | Cobro simulado y su archivo de respuestas por documento |
+| Adaptador `PasarelaSimuladaB` | `src/backend/adaptadores/salida/pasarelas/pasarela_simulada_b.py` (*propuesta*) | Igual que A, con su propio archivo de respuestas |
 | Raíz de composición | `src/backend/arranque.py` | Conecta `PasarelaPago` con el adaptador de `PASARELA_PAGO` |
-| Adaptador de entrada | `adaptadores/entrada/api/rutas_comprador.py`, `esquemas.py`, `errores.py` | Endpoint de pago |
-| Frontend | `src/frontend/src/app/comprador/` y `api/` | Pantalla de pago |
+| API: esquemas | `src/backend/adaptadores/entrada/api/esquemas.py` | Esquemas de la solicitud y la respuesta del pago |
+| API: errores | `src/backend/adaptadores/entrada/api/errores.py` | Excepciones de dominio a HTTP |
+| API: ruta | `src/backend/adaptadores/entrada/api/rutas_comprador.py` | Endpoint de pago |
+| Frontend | `src/frontend/src/app/comprador/` y `src/frontend/src/app/api/` | Pantalla de pago y cliente de la API |
+| Script de datos | `src/backend/scripts/` | Compradores de prueba |
 
 No se crean puertos ni adaptadores nuevos. Los puertos de mensajería y de QR no se usan en esta spec (CU-08 y CU-10).
 
-## 3. Diseño
+**Errores de negocio y respuesta HTTP:**
+
+Las excepciones viven en el dominio y las traduce `errores.py` ([estandares.md](../../docs/equipo/estandares.md)). Nombres y códigos son *propuesta*, que Sergio fija al aprobar el plan (Decisión: cada `plan.md` define la lista y Sergio la aprueba al revisarlo).
+
+| Situación | Excepción de dominio (*propuesta*) | HTTP (*propuesta*) | Escenario |
+|---|---|---|---|
+| La reserva no existe | `ReservaNoEncontrada` | 404 | CU07-E11 |
+| La reserva venció | `ReservaVencida` | 409 | CU07-E06, E07 |
+| La venta del evento está cerrada | `VentaCerrada` | 409 | CU07-E08 |
+| Hay un pago pendiente o en curso | `PagoPendiente` | 409 | CU07-E05, E09 |
+| La reserva ya está pagada | `ReservaYaPagada` | 409 | CU07-E10 |
+
+Un pago **rechazado** no es un error: es una respuesta válida con el estado `RECHAZADO` y su motivo.
+
+**Adaptadores de pasarela:**
+
+Las dos pasarelas implementan `iniciar_pago` con el mismo contrato y responden según el documento del comprador, con un archivo de respuestas propio. `PasarelaSimuladaA` genera referencias que empiezan por `A-` y `PasarelaSimuladaB` por `B-`. Al arrancar, cada una escribe en el registro `Pasarela activa: simulada_a` o `simulada_b`. Cambiar de una a otra es editar `PASARELA_PAGO` y reiniciar, sin tocar código (EAC-01, CU07-E12).
+
+El script de datos (TEC-07) debe incluir compradores de prueba para los tres resultados y los mismos documentos en los archivos de respuestas de A y B.
+
+**Frontend:** Pantalla de pago en `comprador/`: resumen de la reserva (monto y vencimiento) y botón para pagar. Muestra el resultado (aprobado, rechazado con su motivo, o pendiente con el aviso de esperar) y los errores de la tabla de errores con el mensaje que devuelve la API. No calcula montos ni valida plazos (checklist 3.4).
+
+## Flujo
+
+Diagrama de secuencia, también en [docs/vistas/secuencias/CU-07-pagar-reserva.md](../../docs/vistas/secuencias/CU-07-pagar-reserva.md).
 
 Pasos de `PagarReserva` (la hora se pide una sola vez):
 
@@ -73,31 +107,20 @@ sequenceDiagram
     A-->>C: resultado
 ```
 
-## 4. Errores de negocio y respuesta HTTP
+## Fuera de alcance
 
-Las excepciones viven en el dominio y las traduce `errores.py` ([estandares.md](../../docs/equipo/estandares.md)). Nombres y códigos son *propuesta*, que Sergio fija al aprobar el plan (Decisión: cada `plan.md` define la lista y Sergio la aprueba al revisarlo).
+- Resolver un pago pendiente, la confirmación tardía y el reembolso automático: CU-10.
+- Consultar el estado de la reserva y del pago: CU-11. En esta spec la pantalla solo informa el resultado del intento.
+- Emitir las boletas al aprobar el pago: CU-08, iteración 2 (spec P-01, DT-06).
+- Los puertos de mensajería y de QR (CU-08 y CU-10).
+- Los datos del medio de pago (por ejemplo, tarjeta): la respuesta de la pasarela simulada depende del documento del comprador de prueba.
+- Diseño visual: no se evalúa.
 
-| Situación | Excepción de dominio (*propuesta*) | HTTP (*propuesta*) | Escenario |
-|---|---|---|---|
-| La reserva no existe | `ReservaNoEncontrada` | 404 | CU07-E11 |
-| La reserva venció | `ReservaVencida` | 409 | CU07-E06, E07 |
-| La venta del evento está cerrada | `VentaCerrada` | 409 | CU07-E08 |
-| Hay un pago pendiente o en curso | `PagoPendiente` | 409 | CU07-E05, E09 |
-| La reserva ya está pagada | `ReservaYaPagada` | 409 | CU07-E10 |
+---
 
-Un pago **rechazado** no es un error: es una respuesta válida con el estado `RECHAZADO` y su motivo.
+## Anexo: dependencias y verificación
 
-## 5. Adaptadores de pasarela
-
-Las dos pasarelas implementan `iniciar_pago` con el mismo contrato y responden según el documento del comprador, con un archivo de respuestas propio. `PasarelaSimuladaA` genera referencias que empiezan por `A-` y `PasarelaSimuladaB` por `B-`. Al arrancar, cada una escribe en el registro `Pasarela activa: simulada_a` o `simulada_b`. Cambiar de una a otra es editar `PASARELA_PAGO` y reiniciar, sin tocar código (EAC-01, CU07-E12).
-
-El script de datos (TEC-07) debe incluir compradores de prueba para los tres resultados y los mismos documentos en los archivos de respuestas de A y B.
-
-## 6. Frontend
-
-Pantalla de pago en `comprador/`: resumen de la reserva (monto y vencimiento) y botón para pagar. Muestra el resultado (aprobado, rechazado con su motivo, o pendiente con el aviso de esperar) y los errores de la sección 4 con el mensaje que devuelve la API. No calcula montos ni valida plazos (checklist 3.4).
-
-## 7. Dependencias
+**Dependencias:**
 
 | Depende de | Motivo |
 |---|---|
@@ -109,13 +132,15 @@ Pantalla de pago en `comprador/`: resumen de la reserva (monto y vencimiento) y 
 | TEC-05, TEC-06 | Esqueletos de la API y de Angular |
 | TEC-07 | Compradores de prueba y archivos de respuestas |
 
-## 8. Verificación
+**Verificación:**
 
 - Regla de dependencia: los comandos de la sección 4 de la [vista de desarrollo](../../docs/vistas/03-desarrollo.md) devuelven vacío.
 - EAC-01 (D6): `git diff --name-only HEAD` vacío tras cambiar la pasarela.
 - Los escenarios de [spec.md](spec.md) se validan en [validacion.md](validacion.md). CU07-E06 a E08 usan el reloj controlable y CU07-E09 la concurrencia de EAC-05.
 
-## Revisión frente a la arquitectura
+## Anexo: revisión frente a la arquitectura
+
+Los ID de tarea que cita esta revisión son los anteriores a la conversión; la equivalencia está en [tasks.md](tasks.md).
 
 Revisor: gerente de desarrollo (Sergio Velásquez) · Fecha: 27/11/2026 · Lista de criterios: [vista de desarrollo](../../docs/vistas/03-desarrollo.md), ADR y [checklist](../../docs/equipo/checklist-revision.md), grupo 3.
 

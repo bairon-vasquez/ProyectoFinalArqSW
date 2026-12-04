@@ -1,10 +1,10 @@
-# Plan CU-05: Consultar cartelera
+# Plan: 005 Consultar cartelera
 
-Autor: Bairon Vásquez · Aprueba frente a la arquitectura: Sergio Velásquez · Revisa: Mariana García · Estado: aprobado (PR #17, 2026-12-03)
+Autor: Bairon Vásquez · Aprueba frente a la arquitectura: Sergio Velásquez · Revisa: Mariana García · Estado: aprobado (PR #17, 2026-12-03); formato de la plantilla el 04/12/2026, sin cambios de diseño
 
-Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y archivos que ya fijan los ADR y la [vista de desarrollo](../../docs/vistas/03-desarrollo.md). Los nombres de métodos que no aparecen allí están marcados *propuesta* y los confirma Sergio al aprobar el plan.
+Spec: [spec.md](spec.md). Formato de [prompts/2-planear.md](../../prompts/2-planear.md). Este plan solo usa los ADR, puertos, adaptadores y archivos que ya fijan los ADR y la [vista de desarrollo](../../docs/vistas/03-desarrollo.md). Los nombres de métodos que no aparecen allí están marcados *propuesta* y los confirma Sergio al aprobar el plan.
 
-## 1. ADR que aplica
+## Decisiones que aplican
 
 | ADR | Qué aplica a este caso de uso |
 |---|---|
@@ -14,28 +14,38 @@ Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y arc
 | [ADR-006](../../docs/adr/ADR-006-persistencia.md) | El cupo se calcula, no se guarda; la vigencia usa la hora que recibe la consulta, nunca la de la base. Esta consulta no toma bloqueos |
 | [ADR-007](../../docs/adr/ADR-007-reloj-como-puerto.md) | La hora sale del puerto Reloj, una sola vez por consulta |
 
-## 2. Puertos y adaptadores que toca
+## Componentes
 
 | Componente | Archivo | Papel |
 |---|---|---|
-| Puerto de entrada `ConsultarCartelera` y sus DTO | `nucleo/puertos/entrada/consultar_cartelera.py` | Interfaz que usa la API |
-| Servicio `ServicioConsultarCartelera` | `nucleo/aplicacion/consultar_cartelera.py` | Orquesta la consulta |
-| Dominio `Evento`, `Localidad` | `nucleo/dominio/evento.py` | `Evento.venta_abierta(ahora)`, `Localidad.cupo_disponible(pagadas, en_reservas_vigentes)` ya definidos en la vista lógica |
-| Puerto `Reloj` | `nucleo/puertos/salida/reloj.py` | Hora actual |
-| Puerto `RepositorioEventos` | `nucleo/puertos/salida/repositorios.py` | Leer los eventos publicados con sus localidades |
-| Puerto `RepositorioReservas` | `nucleo/puertos/salida/repositorios.py` | `contar_boletas_ocupadas(localidad_ids, ahora)`: boletas pagadas y en reservas vigentes por localidad |
-| Adaptador de persistencia | `adaptadores/salida/persistencia/repositorios_sql.py` | Implementa los dos repositorios; sin bloqueos |
-| Adaptador de entrada | `adaptadores/entrada/api/rutas_comprador.py`, `esquemas.py` | Endpoint de lectura y esquemas de respuesta |
-| Frontend | `src/frontend/src/app/comprador/` y `api/` | Pantalla de cartelera y cliente del contrato OpenAPI |
+| Dominio `Evento`, `Localidad` | `src/backend/nucleo/dominio/evento.py` | `Evento.venta_abierta(ahora)`, `Localidad.cupo_disponible(pagadas, en_reservas_vigentes)` ya definidos en la vista lógica |
+| Puerto de entrada `ConsultarCartelera` y sus DTO | `src/backend/nucleo/puertos/entrada/consultar_cartelera.py` | Interfaz que usa la API |
+| Servicio `ServicioConsultarCartelera` | `src/backend/nucleo/aplicacion/consultar_cartelera.py` | Orquesta la consulta |
+| Puerto `Reloj` | `src/backend/nucleo/puertos/salida/reloj.py` | Hora actual |
+| Puerto `RepositorioEventos` | `src/backend/nucleo/puertos/salida/repositorios.py` | Leer los eventos publicados con sus localidades |
+| Puerto `RepositorioReservas` | `src/backend/nucleo/puertos/salida/repositorios.py` | `contar_boletas_ocupadas(localidad_ids, ahora)`: boletas pagadas y en reservas vigentes por localidad |
+| Adaptador de persistencia | `src/backend/adaptadores/salida/persistencia/repositorios_sql.py` | Implementa los dos repositorios; sin bloqueos |
+| API: esquemas | `src/backend/adaptadores/entrada/api/esquemas.py` | Esquemas de respuesta |
+| API: ruta | `src/backend/adaptadores/entrada/api/rutas_comprador.py` | Endpoint de lectura |
+| Raíz de composición | `src/backend/arranque.py` | Entrega `ServicioConsultarCartelera` a la API y conecta el `Reloj` elegido en el `.env` |
+| Frontend | `src/frontend/src/app/comprador/` y `src/frontend/src/app/api/` | Pantalla de cartelera y cliente del contrato OpenAPI |
 
 No se crean puertos ni adaptadores nuevos.
 
-## 3. Diseño
-
-Métodos propuestos (*propuesta*):
+**Métodos de repositorio** (*propuesta*):
 
 - `RepositorioEventos`: obtener los eventos publicados con sus localidades.
 - `RepositorioReservas`: `contar_boletas_ocupadas(localidad_ids, ahora)`: recibe una o varias localidades y devuelve, por localidad, las boletas pagadas (cantidad de las reservas `CONFIRMADA`) y las boletas en reservas vigentes. Es el mismo método que usa CU-06, que lo llama con una sola localidad después de bloquearla. Una sola consulta para todas las localidades, para no hacer una consulta por localidad.
+
+**API:**
+
+- Endpoint de lectura de la cartelera. La ruta exacta se fija en el contrato OpenAPI (propuesta: `/cartelera`).
+- La respuesta declara su esquema en `esquemas.py`: por evento, nombre, fecha, hora de inicio y lugar; por localidad, nombre, precio entero en COP y cupo disponible.
+- No hay errores de negocio: una cartelera vacía es una respuesta válida con lista vacía.
+
+**Frontend:** Pantalla de cartelera en `comprador/`: lista de eventos con sus localidades, precio y cupo, y un mensaje cuando la lista está vacía. Muestra el cupo que entrega la API y no calcula nada (checklist 3.4). La acción de reservar pertenece a CU-06.
+
+## Flujo
 
 Pasos de `ConsultarCartelera`:
 
@@ -65,17 +75,18 @@ sequenceDiagram
     A-->>C: lista de eventos
 ```
 
-## 4. API
+## Fuera de alcance
 
-- Endpoint de lectura de la cartelera. La ruta exacta se fija en el contrato OpenAPI (propuesta: `/cartelera`).
-- La respuesta declara su esquema en `esquemas.py`: por evento, nombre, fecha, hora de inicio y lugar; por localidad, nombre, precio entero en COP y cupo disponible.
-- No hay errores de negocio: una cartelera vacía es una respuesta válida con lista vacía.
+- Reservar o pagar: CU-06 y CU-07.
+- Filtros, búsqueda y paginación: el enunciado no los pide.
+- Detalle de un evento en pantalla aparte: la lista ya muestra todo lo que el enunciado define para el evento y sus localidades.
+- Diseño visual: no se evalúa.
 
-## 5. Frontend
+---
 
-Pantalla de cartelera en `comprador/`: lista de eventos con sus localidades, precio y cupo, y un mensaje cuando la lista está vacía. Muestra el cupo que entrega la API y no calcula nada (checklist 3.4). La acción de reservar pertenece a CU-06.
+## Anexo: dependencias y verificación
 
-## 6. Dependencias
+**Dependencias:**
 
 | Depende de | Motivo |
 |---|---|
@@ -87,12 +98,12 @@ Pantalla de cartelera en `comprador/`: lista de eventos con sus localidades, pre
 | TEC-05, TEC-06 | Esqueletos de la API y de Angular |
 | TEC-07 | Datos de demostración para validar |
 
-## 7. Verificación
+**Verificación:**
 
 - Regla de dependencia: los comandos de la sección 4 de la [vista de desarrollo](../../docs/vistas/03-desarrollo.md) devuelven vacío.
 - Los escenarios de [spec.md](spec.md) se validan uno por uno en [validacion.md](validacion.md). CU05-E05 usa el reloj controlable.
 
-## Revisión frente a la arquitectura
+## Anexo: revisión frente a la arquitectura
 
 Revisor: gerente de desarrollo (Sergio Velásquez) · Fecha: 27/11/2026 · Lista de criterios: [vista de desarrollo](../../docs/vistas/03-desarrollo.md), ADR y [checklist](../../docs/equipo/checklist-revision.md), grupo 3.
 
