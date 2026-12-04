@@ -52,7 +52,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU07-E01
       Depende de: T-07-01, TEC-04
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-07-09 Migración del pago con el índice único parcial
+- [x] T-07-09 Migración del pago con el índice único parcial
       Archivos: src/backend/adaptadores/salida/persistencia/migraciones/
       Escenarios: CU07-E05, E09
       Depende de: T-07-08
