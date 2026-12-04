@@ -72,7 +72,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU06-E09 a E14, E17
       Depende de: T-06-06, T-06-11
       Responsable: Mariana García · Estimación: 2 h
-- [ ] T-06-13 Adaptador `SIASimulado`: lee `SIA_DATOS`, documento no encontrado, documento "sin respuesta" y línea de registro
+- [x] T-06-13 Adaptador `SIASimulado`: lee `SIA_DATOS`, documento no encontrado, documento "sin respuesta" y línea de registro
       Archivos: src/backend/adaptadores/salida/sia/sia_simulado.py
       Escenarios: CU06-E02 a E07
       Depende de: T-06-05, TEC-02
