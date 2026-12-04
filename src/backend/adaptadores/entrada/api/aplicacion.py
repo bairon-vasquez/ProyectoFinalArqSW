@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from adaptadores.entrada.api.errores import registrar_errores
 from adaptadores.entrada.api.rutas_admin import crear_rutas_admin
-from adaptadores.entrada.api.rutas_comprador import crear_rutas_comprador
+from adaptadores.entrada.api.rutas_comprador import crear_rutas_comprador, crear_rutas_reserva
 from adaptadores.entrada.api.rutas_demo import crear_rutas_demo
 from adaptadores.salida.reloj.reloj_controlable import RelojControlable
 from nucleo.puertos.entrada.pagar_reserva import PagarReserva
@@ -26,8 +26,8 @@ def crear_aplicacion(
     """Crea la API y permite las llamadas del navegador solo desde cors_origen.
 
     Las rutas de demostración solo se registran si se entrega reloj_demo (ADR-007), y las del
-    pago y el registro de eventos si se entrega el servicio que implementa su puerto. El
-    servicio de ReservarBoletas ya se recibe; su ruta la registra T-06-18.
+    pago, la reserva y el registro de eventos si se entrega el servicio que implementa su
+    puerto.
     """
     aplicacion = FastAPI(title="Boletería de eventos culturales")
     registrar_errores(aplicacion)
@@ -36,6 +36,8 @@ def crear_aplicacion(
     )
     if registrar_evento is not None:
         aplicacion.include_router(crear_rutas_admin(registrar_evento))
+    if reservar_boletas is not None:
+        aplicacion.include_router(crear_rutas_reserva(reservar_boletas))
     if pagar_reserva is not None:
         aplicacion.include_router(crear_rutas_comprador(pagar_reserva))
     if reloj_demo is not None:

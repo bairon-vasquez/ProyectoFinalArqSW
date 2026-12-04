@@ -103,7 +103,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU06-E08, E09, E10, E12, E15, E16, E20
       Depende de: T-06-04, TEC-05
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-06-18 Endpoint de reserva
+- [x] T-06-18 Endpoint de reserva
       Archivos: src/backend/adaptadores/entrada/api/rutas_comprador.py
       Escenarios: CU06-E01 a E20
       Depende de: T-06-15, T-06-16, T-06-17
