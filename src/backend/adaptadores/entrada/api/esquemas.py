@@ -1,11 +1,17 @@
 """Esquemas Pydantic de la API (ADR-002): el contrato HTTP, traducido a los DTO del núcleo."""
 
-from typing import Self
+from dataclasses import asdict
+from datetime import datetime
+from typing import Annotated, Self
 
-from pydantic import BaseModel
+from pydantic import BaseModel, StringConstraints
 
 from nucleo.dominio.pago import EstadoPago
 from nucleo.puertos.entrada.pagar_reserva import ResultadoPagarReserva, SolicitudPagarReserva
+from nucleo.puertos.entrada.reservar_boletas import ReservaCreada, SolicitudReserva
+
+# Un dato en blanco cuenta como no escrito (CU06-E19).
+TextoObligatorio = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
 
 class EsquemaError(BaseModel):
@@ -41,3 +47,34 @@ class EsquemaResultadoPagarReserva(BaseModel):
             referencia=resultado.referencia,
             motivo=resultado.motivo,
         )
+
+
+# --- CU-06 Reservar boletas ---
+
+
+class EsquemaSolicitudReserva(BaseModel):
+    """Solo valida el formato: la cantidad de 1 a 4 la exige el dominio (CU06-E08)."""
+
+    localidad_id: int
+    cantidad: int
+    documento: TextoObligatorio
+    correo: TextoObligatorio
+    celular: TextoObligatorio
+
+    def a_dto(self) -> SolicitudReserva:
+        return SolicitudReserva(**self.model_dump())
+
+
+class EsquemaReservaCreada(BaseModel):
+    reserva_id: int
+    localidad_id: int
+    cantidad: int
+    precio_unitario: int
+    con_descuento: bool
+    monto: int
+    vence_en: datetime
+    aviso_tarifa_general: bool
+
+    @classmethod
+    def desde_dto(cls, reserva: ReservaCreada) -> Self:
+        return cls.model_validate(asdict(reserva))

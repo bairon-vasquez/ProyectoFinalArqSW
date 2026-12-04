@@ -93,7 +93,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptador de entrada
 
-- [ ] T-06-16 Esquemas de la solicitud y la respuesta de reserva
+- [x] T-06-16 Esquemas de la solicitud y la respuesta de reserva
       Archivos: src/backend/adaptadores/entrada/api/esquemas.py
       Escenarios: CU06-E01, E19
       Depende de: T-06-07, TEC-05
