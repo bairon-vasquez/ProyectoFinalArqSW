@@ -48,7 +48,11 @@ from nucleo.puertos.entrada.reservar_boletas import (
 from nucleo.puertos.salida.consulta_sia import ConsultaSIA
 from nucleo.puertos.salida.pasarela_pago import PasarelaPago
 from nucleo.puertos.salida.reloj import Reloj
-from nucleo.puertos.salida.repositorios import RepositorioEventos, UnidadDeTrabajo
+from nucleo.puertos.salida.repositorios import (
+    RepositorioCompradores,
+    RepositorioEventos,
+    UnidadDeTrabajo,
+)
 from nucleo.puertos.salida.servicio_mensajeria import ServicioMensajeria
 
 RUTA_ENV = Path(__file__).resolve().parents[2] / ".env"
@@ -166,13 +170,13 @@ def crear_unidad_de_trabajo(configuracion: Configuracion) -> UnidadDeTrabajo:
     return UnidadDeTrabajoSQLAlchemy(crear_fabrica_sesiones(motor))
 
 
-def crear_persistencia_eventos(
+def crear_persistencia_datos_demo(
     configuracion: Configuracion,
-) -> tuple[UnidadDeTrabajo, RepositorioEventos]:
-    """El repositorio de eventos trabaja dentro de la unidad de trabajo que se entrega con él."""
+) -> tuple[UnidadDeTrabajo, RepositorioEventos, RepositorioCompradores]:
+    """Los repositorios trabajan dentro de la unidad de trabajo que se entrega con ellos."""
     motor = crear_motor(configuracion.url_base_datos)
-    unidad_de_trabajo = UnidadDeTrabajoSQLAlchemy(crear_fabrica_sesiones(motor))
-    return unidad_de_trabajo, RepositorioEventosSQL(unidad_de_trabajo)
+    unidad = UnidadDeTrabajoSQLAlchemy(crear_fabrica_sesiones(motor))
+    return unidad, RepositorioEventosSQL(unidad), RepositorioCompradoresSQL(unidad)
 
 
 class ReservarBoletasPorSolicitud(ReservarBoletas):

@@ -1,8 +1,9 @@
-"""Carga los eventos de demostración, ya publicados (T-00-10, TEC-07).
+"""Carga los datos de demostración: eventos ya publicados (T-00-10) y compradores de prueba para
+los resultados del pago (T-07-22). Parte de TEC-07.
 
-Supone una base vacía: no comprueba duplicados, porque RepositorioEventos todavía no tiene
-consultas, así que correrlo dos veces repite los eventos. Para repetir la carga hay que reiniciar
-la base:
+Supone una base vacía: no comprueba eventos duplicados, porque RepositorioEventos todavía no tiene
+consultas para eso, así que correrlo dos veces repite los eventos (los compradores no se repiten:
+se identifican por documento). Para repetir la carga hay que reiniciar la base:
 
     docker compose down -v
     docker compose up -d
@@ -20,8 +21,13 @@ from dataclasses import dataclass, replace
 from datetime import datetime, time, timedelta
 
 import arranque
+from nucleo.dominio.comprador import Comprador
 from nucleo.dominio.evento import EstadoEvento, Evento, Localidad
-from nucleo.puertos.salida.repositorios import RepositorioEventos, UnidadDeTrabajo
+from nucleo.puertos.salida.repositorios import (
+    RepositorioCompradores,
+    RepositorioEventos,
+    UnidadDeTrabajo,
+)
 
 
 @dataclass(frozen=True)
@@ -58,6 +64,15 @@ EVENTOS_DEMO = (
 )
 
 
+# Los documentos son los de respuestas_a.json y respuestas_b.json: de ellos depende el resultado
+# del pago con cualquiera de las dos pasarelas.
+COMPRADORES_DEMO = (
+    Comprador("1000000001", "pago.aprobado@example.com", "3000000001"),  # aprobado
+    Comprador("1000000002", "pago.rechazado@example.com", "3000000002"),  # rechazado
+    Comprador("1000000003", "pago.pendiente@example.com", "3000000003"),  # pendiente
+)
+
+
 def crear_evento_publicado(demo: EventoDemo, ahora: datetime) -> Evento:
     """Valida los datos con Evento.registrar y lo deja PUBLICADO (las fechas son futuras)."""
     evento = Evento.registrar(
@@ -71,27 +86,44 @@ def crear_evento_publicado(demo: EventoDemo, ahora: datetime) -> Evento:
     return replace(evento, estado=EstadoEvento.PUBLICADO)
 
 
-def cargar_eventos(
-    unidad_de_trabajo: UnidadDeTrabajo, eventos: RepositorioEventos, ahora: datetime
-) -> list[Evento]:
-    """Guarda todos los eventos en una sola transacción: o entran todos o ninguno."""
+def cargar_eventos(eventos: RepositorioEventos, ahora: datetime) -> list[Evento]:
+    return [eventos.agregar(crear_evento_publicado(demo, ahora)) for demo in EVENTOS_DEMO]
+
+
+def cargar_compradores(compradores: RepositorioCompradores) -> list[Comprador]:
+    return [
+        compradores.obtener_o_crear_bloqueado(demo.documento, demo.correo, demo.celular)
+        for demo in COMPRADORES_DEMO
+    ]
+
+
+def cargar_datos(
+    unidad_de_trabajo: UnidadDeTrabajo,
+    eventos: RepositorioEventos,
+    compradores: RepositorioCompradores,
+    ahora: datetime,
+) -> tuple[list[Evento], list[Comprador]]:
+    """Guarda todo en una sola transacción: o entran todos los datos o ninguno."""
     with unidad_de_trabajo:
-        guardados = [eventos.agregar(crear_evento_publicado(demo, ahora)) for demo in EVENTOS_DEMO]
+        cargados = cargar_eventos(eventos, ahora), cargar_compradores(compradores)
         unidad_de_trabajo.confirmar()
-    return guardados
+    return cargados
 
 
 def main() -> None:
     configuracion = arranque.cargar_configuracion()
     reloj = arranque.crear_reloj(configuracion.reloj)
-    unidad_de_trabajo, eventos = arranque.crear_persistencia_eventos(configuracion)
-    for evento in cargar_eventos(unidad_de_trabajo, eventos, reloj.ahora()):
+    persistencia = arranque.crear_persistencia_datos_demo(configuracion)
+    eventos, compradores = cargar_datos(*persistencia, reloj.ahora())
+    for evento in eventos:
         localidades = ", ".join(
             f"{loc.nombre} ({loc.aforo}, ${loc.precio})" for loc in evento.localidades
         )
         print(
             f"[{evento.id}] {evento.nombre} | {evento.estado.name} | {evento.fecha} | {localidades}"
         )
+    for comprador in compradores:
+        print(f"Comprador {comprador.documento} | {comprador.correo} | {comprador.celular}")
 
 
 if __name__ == "__main__":

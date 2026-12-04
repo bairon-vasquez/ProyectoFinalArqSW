@@ -129,7 +129,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU07-E01, E02, E04, E05
       Depende de: T-07-20
       Responsable: Bairon Vásquez · Estimación: 2,5 h
-- [ ] T-07-22 Compradores de prueba con los documentos de los archivos de respuestas
+- [x] T-07-22 Compradores de prueba con los documentos de los archivos de respuestas
       Archivos: src/backend/scripts/ (script de datos de demostración)
       Escenarios: CU07-E01, E02, E04
       Depende de: T-07-13, T-07-15, TEC-07
