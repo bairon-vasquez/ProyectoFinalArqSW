@@ -11,7 +11,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU05-E01, E07, E09
       Depende de: TEC-01
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-05-02 Métodos de repositorio: leer los eventos publicados y `contar_boletas_ocupadas(localidad_ids, ahora)` (compartido con T-06-06: lo crea la tarea que se haga primero)
+- [x] T-05-02 Métodos de repositorio: leer los eventos publicados y `contar_boletas_ocupadas(localidad_ids, ahora)` (compartido con T-06-06: lo crea la tarea que se haga primero)
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU05-E01 a E06
       Depende de: TEC-01, TEC-04
