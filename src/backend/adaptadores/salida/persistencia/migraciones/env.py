@@ -6,6 +6,8 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import create_engine, pool
 
+from adaptadores.salida.persistencia.modelos import Base
+
 
 def leer_url_base_datos() -> str:
     url = os.environ.get("DATABASE_URL")
@@ -17,8 +19,7 @@ def leer_url_base_datos() -> str:
 def aplicar_migraciones() -> None:
     motor = create_engine(leer_url_base_datos(), poolclass=pool.NullPool)
     with motor.connect() as conexion:
-        # Sin modelos todavia: no hay metadatos para la generacion automatica.
-        context.configure(connection=conexion, target_metadata=None)
+        context.configure(connection=conexion, target_metadata=Base.metadata)
         with context.begin_transaction():
             context.run_migrations()
 
