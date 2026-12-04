@@ -6,7 +6,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: dominio
 
-- [ ] T-06-01 Dominio `Comprador` y `TipoPublico`
+- [x] T-06-01 Dominio `Comprador` y `TipoPublico`
       Archivos: src/backend/nucleo/dominio/comprador.py
       Escenarios: CU06-E02, E03, E04, E06, E07
       Depende de: TEC-01
