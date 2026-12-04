@@ -15,6 +15,69 @@ select = ["E", "F", "W", "I", "N", "UP", "B", "SIM"]
 # N818 exige el sufijo inglés "Error" en las excepciones; los nombres del dominio van en español
 # (estandares.md, sección 3), por ejemplo ErrorDeDominio o CupoAgotado.
 ignore = ["N818"]
+# TID251 (banned-api) aplica la regla de dependencia: D1 y D2 de docs/vistas/03-desarrollo.md.
+extend-select = ["TID251"]
+
+[tool.ruff.lint.per-file-ignores]
+# La lista de prohibidos vale solo en el núcleo.
+"!src/backend/nucleo/**" = ["TID251"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+# D1. Si se integra un proveedor con su propia librería, se agrega aquí y en el contrato D1.
+"adaptadores".msg = "D1: nucleo/ no importa adaptadores/."
+"fastapi".msg = "D1: nucleo/ no importa fastapi."
+"pydantic".msg = "D1: nucleo/ no importa pydantic."
+"sqlalchemy".msg = "D1: nucleo/ no importa sqlalchemy."
+"alembic".msg = "D1: nucleo/ no importa alembic."
+"psycopg".msg = "D1: nucleo/ no importa psycopg."
+"qrcode".msg = "D1: nucleo/ no importa librerías de QR."
+# D2
+"datetime.datetime.now".msg = "D2: nucleo/ no lee la hora del sistema; usa el puerto Reloj."
+"datetime.datetime.utcnow".msg = "D2: nucleo/ no lee la hora del sistema; usa el puerto Reloj."
+"datetime.date.today".msg = "D2: nucleo/ no lee la hora del sistema; usa el puerto Reloj."
+"time.time".msg = "D2: nucleo/ no lee la hora del sistema; usa el puerto Reloj."
+
+# import-linter: dependencias entre capas, incluidas las indirectas. D2 es una llamada, no un
+# import, y solo la revisa Ruff. Se ejecuta con PYTHONPATH=src/backend.
+[tool.importlinter]
+root_packages = ["nucleo", "adaptadores"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "D1"
+name = "D1: nucleo/ no depende de adaptadores ni librerías externas"
+type = "forbidden"
+source_modules = ["nucleo"]
+forbidden_modules = [
+    "adaptadores",
+    "fastapi",
+    "pydantic",
+    "sqlalchemy",
+    "alembic",
+    "psycopg",
+    "qrcode",
+]
+
+[[tool.importlinter.contracts]]
+id = "D3"
+name = "D3: nucleo/dominio/ no depende de aplicacion/ ni de puertos/"
+type = "forbidden"
+source_modules = ["nucleo.dominio"]
+forbidden_modules = ["nucleo.aplicacion", "nucleo.puertos"]
+
+[[tool.importlinter.contracts]]
+id = "D4"
+name = "D4: nucleo/puertos/ no depende de aplicacion/"
+type = "forbidden"
+source_modules = ["nucleo.puertos"]
+forbidden_modules = ["nucleo.aplicacion"]
+
+[[tool.importlinter.contracts]]
+id = "D5"
+name = "D5: adaptadores/salida/ no depende de adaptadores/entrada/"
+type = "forbidden"
+source_modules = ["adaptadores.salida"]
+forbidden_modules = ["adaptadores.entrada"]
 
 [tool.mypy]
 python_version = "3.12"

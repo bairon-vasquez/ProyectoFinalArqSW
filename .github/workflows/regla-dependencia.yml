@@ -1,0 +1,71 @@
+# Verificación de la regla de dependencia en cada pull request (ADR-001, punto 4; T-08-01).
+# Las reglas D1 a D5 están en docs/vistas/03-desarrollo.md, sección 4, y su configuración
+# en pyproject.toml.
+name: Regla de dependencia
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write # para comentar en el PR qué regla falló
+
+defaults:
+  run:
+    shell: bash # con pipefail: "tee" no oculta el fallo de la verificación
+
+jobs:
+  regla-dependencia:
+    name: Regla de dependencia
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Ruff e import-linter
+        id: instalar
+        run: pip install ruff==0.17.6 import-linter==2.17
+
+      - name: "D1 y D2: imports prohibidos y lectura de la hora en nucleo/ (Ruff)"
+        id: ruff
+        run: ruff check --select TID251 --output-format=concise src/backend/nucleo 2>&1 | tee "$RUNNER_TEMP/ruff.txt"
+
+      - name: "D1, D3, D4 y D5: dependencias entre capas (import-linter)"
+        id: capas
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        env:
+          PYTHONPATH: src/backend
+        run: lint-imports --no-cache --no-logo 2>&1 | tee "$RUNNER_TEMP/capas.txt"
+
+      - name: Informar qué regla falló
+        if: ${{ !cancelled() && (steps.ruff.outcome == 'failure' || steps.capas.outcome == 'failure') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          ES_FORK: ${{ github.event.pull_request.head.repo.fork }}
+        run: |
+          cd "$RUNNER_TEMP"
+          touch ruff.txt capas.txt
+          reglas=$( { grep -oE 'D[12]:' ruff.txt; grep -E '^D[1-5]: .*BROKEN' capas.txt; } \
+            | grep -oE '^D[1-5]' | sort -u | paste -sd ' ' - || true)
+          {
+            echo "## Regla de dependencia: falló"
+            echo
+            echo "Reglas rotas: **${reglas:-no identificadas; revisa el log}** ([sección 4 de la vista de desarrollo](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/main/docs/vistas/03-desarrollo.md#4-regla-de-dependencia-verificable))."
+            for archivo in ruff.txt capas.txt; do
+              echo
+              echo '```text'
+              cat "$archivo"
+              echo '```'
+            done
+          } > informe.md
+          cat informe.md >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=Regla de dependencia::Reglas rotas: ${reglas:-no identificadas}"
+          # El token de un PR que viene de un fork es de solo lectura.
+          if [ "$ES_FORK" != "true" ]; then
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file informe.md
+          fi
