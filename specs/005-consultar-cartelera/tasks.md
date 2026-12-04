@@ -6,7 +6,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: puertos y aplicación
 
-- [ ] T-05-01 Puerto de entrada `ConsultarCartelera` con sus DTO
+- [x] T-05-01 Puerto de entrada `ConsultarCartelera` con sus DTO
       Archivos: src/backend/nucleo/puertos/entrada/consultar_cartelera.py
       Escenarios: CU05-E01, E07, E09
       Depende de: TEC-01
