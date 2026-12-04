@@ -150,4 +150,6 @@ def crear_persistencia_eventos(
 def crear_app() -> FastAPI:
     """Punto de arranque de la API: uvicorn arranque:crear_app --factory --app-dir src/backend."""
     configuracion = cargar_configuracion()
-    return crear_aplicacion(configuracion.cors_origen)
+    reloj = crear_reloj(configuracion.reloj)
+    reloj_demo = reloj if isinstance(reloj, RelojControlable) else None
+    return crear_aplicacion(configuracion.cors_origen, reloj_demo)
