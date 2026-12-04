@@ -29,7 +29,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU07-E01, E02, E04, E12
       Depende de: T-07-01, TEC-01
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-07-05 Métodos de repositorio del pago y bloqueo de la reserva
+- [x] T-07-05 Métodos de repositorio del pago y bloqueo de la reserva
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU07-E05, E09, E10, E11
       Depende de: T-07-01, TEC-04

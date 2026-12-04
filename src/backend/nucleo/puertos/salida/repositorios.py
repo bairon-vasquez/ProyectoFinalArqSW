@@ -13,6 +13,7 @@ from typing import Self
 
 from nucleo.dominio.comprador import Comprador
 from nucleo.dominio.evento import Evento, Localidad
+from nucleo.dominio.pago import Pago
 from nucleo.dominio.reserva import Reserva
 
 
@@ -68,6 +69,41 @@ class RepositorioReservas(ABC):
     @abstractmethod
     def agregar(self, reserva: Reserva) -> Reserva:
         """Guarda la reserva y la devuelve con su identificador."""
+
+    @abstractmethod
+    def obtener_bloqueada(self, reserva_id: int) -> tuple[Reserva, Evento] | None:
+        """Devuelve la reserva con su evento y bloquea la fila de la reserva (CU-07, ADR-006).
+
+        None si la reserva no existe.
+        """
+
+    @abstractmethod
+    def actualizar(self, reserva: Reserva) -> None:
+        """Guarda el nuevo estado de la reserva (por ejemplo, CONFIRMADA)."""
+
+
+class RepositorioPagos(ABC):
+    """Intentos de pago de las reservas (CU-07)."""
+
+    @abstractmethod
+    def tiene_pago_activo(self, reserva_id: int) -> bool:
+        """Si la reserva tiene un pago INICIADO, PENDIENTE o APROBADO (RN-06)."""
+
+    @abstractmethod
+    def agregar(self, pago: Pago) -> Pago:
+        """Guarda el intento de pago y lo devuelve con su identificador.
+
+        Si la base rechaza un segundo pago activo de la misma reserva (índice único parcial),
+        el adaptador lanza PagoPendiente (ADR-006).
+        """
+
+    @abstractmethod
+    def obtener_bloqueado(self, pago_id: int) -> Pago | None:
+        """Devuelve el pago y bloquea su fila. None si no existe."""
+
+    @abstractmethod
+    def actualizar(self, pago: Pago) -> None:
+        """Guarda el resultado del pago: estado, referencia y motivo."""
 
 
 class UnidadDeTrabajo(ABC):
