@@ -52,7 +52,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores de salida
 
-- [ ] T-06-09 Modelos de comprador y reserva
+- [x] T-06-09 Modelos de comprador y reserva
       Archivos: src/backend/adaptadores/salida/persistencia/modelos.py
       Escenarios: CU06-E01
       Depende de: TEC-04, T-06-03
