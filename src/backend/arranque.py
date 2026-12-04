@@ -24,7 +24,13 @@ from adaptadores.salida.persistencia.unidad_trabajo import (
 from adaptadores.salida.reloj.reloj_controlable import RelojControlable
 from adaptadores.salida.reloj.reloj_sistema import RelojSistema
 from adaptadores.salida.sia.sia_simulado import SIASimulado
+from nucleo.aplicacion.registrar_evento import ServicioRegistrarEvento
 from nucleo.aplicacion.reservar_boletas import ServicioReservarBoletas
+from nucleo.puertos.entrada.registrar_evento import (
+    EventoRegistrado,
+    RegistrarEvento,
+    SolicitudRegistrarEvento,
+)
 from nucleo.puertos.entrada.reservar_boletas import (
     ReservaCreada,
     ReservarBoletas,
@@ -193,6 +199,28 @@ def crear_reservar_boletas(configuracion: Configuracion, reloj: Reloj) -> Reserv
     return ReservarBoletasPorSolicitud(crear_servicio)
 
 
+class RegistrarEventoPorPeticion(RegistrarEvento):
+    """Crea un servicio por llamada: dos peticiones simultáneas no comparten la sesión."""
+
+    def __init__(self, crear_servicio: Callable[[], RegistrarEvento]) -> None:
+        self._crear_servicio = crear_servicio
+
+    def registrar(self, solicitud: SolicitudRegistrarEvento) -> EventoRegistrado:
+        return self._crear_servicio().registrar(solicitud)
+
+
+def crear_registrar_evento(configuracion: Configuracion, reloj: Reloj) -> RegistrarEvento:
+    """El motor de conexiones se crea una vez; la unidad de trabajo, en cada petición."""
+    fabrica = crear_fabrica_sesiones(crear_motor(configuracion.url_base_datos))
+
+    def crear_servicio() -> RegistrarEvento:
+        unidad_de_trabajo = UnidadDeTrabajoSQLAlchemy(fabrica)
+        eventos = RepositorioEventosSQL(unidad_de_trabajo)
+        return ServicioRegistrarEvento(unidad_de_trabajo, eventos, reloj)
+
+    return RegistrarEventoPorPeticion(crear_servicio)
+
+
 def crear_app() -> FastAPI:
     """Punto de arranque de la API: uvicorn arranque:crear_app --factory --app-dir src/backend."""
     configuracion = cargar_configuracion()
@@ -202,4 +230,5 @@ def crear_app() -> FastAPI:
         configuracion.cors_origen,
         reloj_demo,
         reservar_boletas=crear_reservar_boletas(configuracion, reloj),
+        registrar_evento=crear_registrar_evento(configuracion, reloj),
     )
