@@ -98,7 +98,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU06-E01, E19
       Depende de: T-06-07, TEC-05
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-06-17 Traducción de las excepciones de CU-06 a HTTP
+- [x] T-06-17 Traducción de las excepciones de CU-06 a HTTP
       Archivos: src/backend/adaptadores/entrada/api/errores.py
       Escenarios: CU06-E08, E09, E10, E12, E15, E16, E20
       Depende de: T-06-04, TEC-05

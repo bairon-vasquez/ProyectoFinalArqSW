@@ -13,7 +13,12 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from nucleo.dominio.excepciones import (
+    CantidadInvalida,
+    CupoAgotado,
     ErrorDeDominio,
+    EventoNoDisponible,
+    LimiteBoletasExcedido,
+    LocalidadNoEncontrada,
     PagoPendiente,
     ReservaNoEncontrada,
     ReservaVencida,
@@ -24,6 +29,12 @@ from nucleo.dominio.excepciones import (
 # Código HTTP de cada excepción de dominio; las que no estén aquí responden 400.
 # Cada caso de uso agrega las suyas según la tabla de su plan.md (T-06-17, T-07-17).
 CODIGOS_HTTP: dict[type[ErrorDeDominio], int] = {
+    # CU-06 Reservar boletas (VentaCerrada está abajo, compartida con CU-07).
+    LocalidadNoEncontrada: 404,
+    EventoNoDisponible: 409,
+    CantidadInvalida: 422,
+    LimiteBoletasExcedido: 409,
+    CupoAgotado: 409,
     # CU-07 Pagar reserva (VentaCerrada es también la de CU-06).
     ReservaNoEncontrada: 404,
     ReservaVencida: 409,
