@@ -63,3 +63,13 @@ Cada caso de uso tiene su `validacion.md`, revisado según los [roles](roles.md)
 - Un escenario sin evidencia cuenta como no validado.
 - No se piden pruebas automatizadas: se valida escenario por escenario.
 - Los escenarios con reloj controlable indican la hora simulada que se usó.
+
+## 8. Formato de los artefactos de SDD
+
+Decisión del 04/12/2026 (Sergio Velásquez, issue #72): **todos los artefactos siguen el formato de [prompts/](../../prompts/), también los de la iteración 1** (CU-01, CU-03, CU-05, CU-06 y CU-07), que se escribieron antes de que existiera la plantilla.
+
+- `spec.md`: Gherkin de [1-especificar.md](../../prompts/1-especificar.md) (`# language: es`, `# Traza:`, `Característica:` y un `Escenario:` por flujo y por EAC). Se conservan los mismos escenarios y sus IDs (por ejemplo, `Escenario: CU06-E13 Último cupo con compras simultáneas`), para no romper la trazabilidad con `validacion.md`, los issues y los commits.
+- `plan.md`: las cuatro secciones de [2-planear.md](../../prompts/2-planear.md). El contenido que hoy está en otras secciones (errores, frontend, dependencias, revisión frente a la arquitectura) pasa a "Componentes", "Flujo" o "Fuera de alcance", o se conserva al final como anexo, sin perderse.
+- `tasks.md`: lista con casillas de [3-descomponer.md](../../prompts/3-descomponer.md). **Cada tarea toca una sola clase o archivo**, en orden de adentro hacia afuera, con una tarea final de validación. El ID sigue siendo `T-CC-NN` (sección 1), con máximo 4 h por tarea.
+- Cada autor convierte sus propios artefactos (Mariana: CU-01 y CU-03; Bairon: CU-05 y CU-07; Sergio: CU-06) y la conversión pasa por pull request con la revisión de [roles.md](roles.md). Al cambiar las tareas, la gerente de planeación actualiza los sub-issues del tablero y la capacidad.
+- Los diagramas de secuencia del "Flujo" de los casos de uso primarios viven en `docs/vistas/secuencias/`, como pide el enunciado (vistas y secuencias en `docs/vistas/`); el plan los enlaza o los incluye.
