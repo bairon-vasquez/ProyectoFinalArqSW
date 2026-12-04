@@ -24,7 +24,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptador de salida
 
-- [ ] T-05-04 Repositorios: eventos publicados y conteos de cupo con la hora recibida, sin bloqueos
+- [x] T-05-04 Repositorios: eventos publicados y conteos de cupo con la hora recibida, sin bloqueos
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py
       Escenarios: CU05-E01 a E06
       Depende de: T-05-02, TEC-04

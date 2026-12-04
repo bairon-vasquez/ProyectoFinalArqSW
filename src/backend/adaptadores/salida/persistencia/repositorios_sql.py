@@ -7,6 +7,7 @@ from datetime import datetime
 from sqlalchemy import ColumnElement, and_, exists, func, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import selectinload
 
 from adaptadores.salida.persistencia.mapeadores import (
     comprador_a_dominio,
@@ -26,7 +27,7 @@ from adaptadores.salida.persistencia.modelos import (
 )
 from adaptadores.salida.persistencia.unidad_trabajo import UnidadDeTrabajoSQLAlchemy
 from nucleo.dominio.comprador import Comprador
-from nucleo.dominio.evento import Evento, Localidad
+from nucleo.dominio.evento import EstadoEvento, Evento, Localidad
 from nucleo.dominio.excepciones import PagoPendiente
 from nucleo.dominio.pago import ESTADOS_ACTIVOS, Pago
 from nucleo.dominio.reserva import EstadoReserva, Reserva
@@ -75,7 +76,14 @@ class RepositorioEventosSQL(RepositorioEventos):
         raise NotImplementedError("T-03-02")
 
     def listar_publicados(self) -> list[Evento]:
-        raise NotImplementedError("T-05-04")
+        """Sin bloqueos. Las localidades de todos los eventos se leen en una sola consulta."""
+        consulta = (
+            select(EventoModelo)
+            .where(EventoModelo.estado == EstadoEvento.PUBLICADO)
+            .options(selectinload(EventoModelo.localidades))
+        )
+        modelos = self._unidad_de_trabajo.sesion.scalars(consulta)
+        return [evento_a_dominio(modelo) for modelo in modelos]
 
 
 class RepositorioCompradoresSQL(RepositorioCompradores):
