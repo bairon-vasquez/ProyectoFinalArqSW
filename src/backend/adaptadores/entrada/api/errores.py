@@ -12,11 +12,25 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
-from nucleo.dominio.excepciones import ErrorDeDominio
+from nucleo.dominio.excepciones import (
+    ErrorDeDominio,
+    PagoPendiente,
+    ReservaNoEncontrada,
+    ReservaVencida,
+    ReservaYaPagada,
+    VentaCerrada,
+)
 
 # Código HTTP de cada excepción de dominio; las que no estén aquí responden 400.
 # Cada caso de uso agrega las suyas según la tabla de su plan.md (T-06-17, T-07-17).
-CODIGOS_HTTP: dict[type[ErrorDeDominio], int] = {}
+CODIGOS_HTTP: dict[type[ErrorDeDominio], int] = {
+    # CU-07 Pagar reserva (VentaCerrada es también la de CU-06).
+    ReservaNoEncontrada: 404,
+    ReservaVencida: 409,
+    VentaCerrada: 409,
+    PagoPendiente: 409,
+    ReservaYaPagada: 409,
+}
 CODIGO_HTTP_POR_DEFECTO = 400
 
 MENSAJE_DE_DOMINIO = "La operación no se pudo realizar."

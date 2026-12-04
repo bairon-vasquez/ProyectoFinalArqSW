@@ -98,7 +98,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU07-E01, E02, E04
       Depende de: T-07-06, TEC-05
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-07-17 Traducción de las excepciones del pago a HTTP
+- [x] T-07-17 Traducción de las excepciones del pago a HTTP
       Archivos: src/backend/adaptadores/entrada/api/errores.py
       Escenarios: CU07-E05 a E11
       Depende de: T-07-03, TEC-05
