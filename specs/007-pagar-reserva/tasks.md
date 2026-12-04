@@ -80,7 +80,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU07-E01, E02, E04
       Depende de: T-07-12
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-07-14 Adaptador `PasarelaSimuladaB`: igual que A, con referencia `B-`
+- [x] T-07-14 Adaptador `PasarelaSimuladaB`: igual que A, con referencia `B-`
       Archivos: src/backend/adaptadores/salida/pasarelas/pasarela_simulada_b.py (*propuesta*)
       Escenarios: CU07-E12
       Depende de: T-07-12
