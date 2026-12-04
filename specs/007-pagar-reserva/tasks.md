@@ -6,7 +6,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: dominio
 
-- [ ] T-07-01 Dominio `Pago` con sus estados, `esta_activo()`, `SolicitudPago` y `ResultadoPago`
+- [x] T-07-01 Dominio `Pago` con sus estados, `esta_activo()`, `SolicitudPago` y `ResultadoPago`
       Archivos: src/backend/nucleo/dominio/pago.py
       Escenarios: CU07-E01 a E05, E09
       Depende de: TEC-01
