@@ -39,7 +39,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU07-E01
       Depende de: T-07-01
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-07-07 Servicio `ServicioPagarReserva`: validaciones, dos transacciones y resultado
+- [x] T-07-07 Servicio `ServicioPagarReserva`: validaciones, dos transacciones y resultado
       Archivos: src/backend/nucleo/aplicacion/pagar_reserva.py
       Escenarios: CU07-E01 a E11
       Depende de: T-07-02 a T-07-06, TEC-03, CU-06
