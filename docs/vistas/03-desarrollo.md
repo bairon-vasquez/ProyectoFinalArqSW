@@ -44,6 +44,7 @@ src/
 │   ├── adaptadores/
 │   │   ├── entrada/
 │   │   │   └── api/                    # FastAPI + Pydantic (ADR-002)
+│   │   │       ├── aplicacion.py       # crea la aplicación FastAPI y configura CORS (CORS_ORIGEN)
 │   │   │       ├── rutas_admin.py      # CU-01 a CU-04, CU-12
 │   │   │       ├── rutas_comprador.py  # CU-05, CU-06, CU-07, CU-11
 │   │   │       ├── rutas_notificaciones_pago.py  # CU-10 (ADR-005)

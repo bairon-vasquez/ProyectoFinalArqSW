@@ -8,6 +8,9 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
+from fastapi import FastAPI
+
+from adaptadores.entrada.api.aplicacion import crear_aplicacion
 from adaptadores.salida.persistencia.unidad_trabajo import (
     UnidadDeTrabajoSQLAlchemy,
     crear_fabrica_sesiones,
@@ -132,3 +135,9 @@ def crear_unidad_de_trabajo(configuracion: Configuracion) -> UnidadDeTrabajo:
     """No abre ninguna conexión: la sesión se crea al entrar en el bloque `with`."""
     motor = crear_motor(configuracion.url_base_datos)
     return UnidadDeTrabajoSQLAlchemy(crear_fabrica_sesiones(motor))
+
+
+def crear_app() -> FastAPI:
+    """Punto de arranque de la API: uvicorn arranque:crear_app --factory --app-dir src/backend."""
+    configuracion = cargar_configuracion()
+    return crear_aplicacion(configuracion.cors_origen)
