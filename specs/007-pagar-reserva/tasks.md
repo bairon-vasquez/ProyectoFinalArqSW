@@ -24,7 +24,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: puertos y aplicación
 
-- [ ] T-07-04 Puerto de salida `PasarelaPago` con `iniciar_pago`
+- [x] T-07-04 Puerto de salida `PasarelaPago` con `iniciar_pago`
       Archivos: src/backend/nucleo/puertos/salida/pasarela_pago.py
       Escenarios: CU07-E01, E02, E04, E12
       Depende de: T-07-01, TEC-01
