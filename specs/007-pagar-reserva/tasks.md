@@ -75,7 +75,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU07-E01, E02, E04, E12
       Depende de: T-07-04, TEC-02
       Responsable: Bairon Vásquez · Estimación: 1,5 h
-- [ ] T-07-13 Archivo de respuestas de la pasarela A
+- [x] T-07-13 Archivo de respuestas de la pasarela A
       Archivos: src/backend/adaptadores/salida/pasarelas/ (archivo de respuestas de A)
       Escenarios: CU07-E01, E02, E04
       Depende de: T-07-12
