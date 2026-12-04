@@ -93,7 +93,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptador de entrada
 
-- [ ] T-07-16 Esquemas de la solicitud y la respuesta del pago
+- [x] T-07-16 Esquemas de la solicitud y la respuesta del pago
       Archivos: src/backend/adaptadores/entrada/api/esquemas.py
       Escenarios: CU07-E01, E02, E04
       Depende de: T-07-06, TEC-05
