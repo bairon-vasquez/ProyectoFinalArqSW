@@ -52,22 +52,22 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores de salida
 
-- [ ] T-06-09 Modelos de comprador y reserva
+- [x] T-06-09 Modelos de comprador y reserva
       Archivos: src/backend/adaptadores/salida/persistencia/modelos.py
       Escenarios: CU06-E01
       Depende de: TEC-04, T-06-03
       Responsable: Mariana García · Estimación: 1 h
-- [ ] T-06-10 Migración de comprador y reserva con el `CHECK` de 1 a 4 boletas
+- [x] T-06-10 Migración de comprador y reserva con el `CHECK` de 1 a 4 boletas
       Archivos: src/backend/adaptadores/salida/persistencia/migraciones/
       Escenarios: CU06-E08
       Depende de: T-06-09
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-06-11 Mapeo dominio ↔ modelos de comprador y reserva
+- [x] T-06-11 Mapeo dominio ↔ modelos de comprador y reserva
       Archivos: src/backend/adaptadores/salida/persistencia/mapeadores.py
       Escenarios: CU06-E01
       Depende de: T-06-09
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-06-12 Repositorios con bloqueo (`with_for_update`) y conteos con `ahora`
+- [x] T-06-12 Repositorios con bloqueo (`with_for_update`) y conteos con `ahora`
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py
       Escenarios: CU06-E09 a E14, E17
       Depende de: T-06-06, T-06-11

@@ -4,13 +4,23 @@ Los modelos los agregan las tareas de cada caso de uso. Las entidades del domini
 de esta base: se traducen con mapeadores explícitos.
 """
 
-from datetime import date, time
+from datetime import date, datetime, time
 
-from sqlalchemy import CheckConstraint, Enum, ForeignKey, Index, UniqueConstraint, text
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    Enum,
+    ForeignKey,
+    Index,
+    UniqueConstraint,
+    text,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
+from nucleo.dominio.comprador import TipoPublico
 from nucleo.dominio.evento import EstadoEvento
 from nucleo.dominio.pago import EstadoPago
+from nucleo.dominio.reserva import MAXIMO_BOLETAS, MINIMO_BOLETAS, EstadoReserva
 
 
 class Base(DeclarativeBase):
@@ -53,6 +63,43 @@ class LocalidadModelo(Base):
     precio: Mapped[int]  # COP enteros (S-13)
 
 
+class CompradorModelo(Base):
+    """Fila de un comprador; el documento lo identifica (S-10) y es la fila que se bloquea."""
+
+    __tablename__ = "comprador"
+
+    documento: Mapped[str] = mapped_column(primary_key=True)
+    correo: Mapped[str]
+    celular: Mapped[str]
+
+
+class ReservaModelo(Base):
+    """Fila de una reserva de boletas (CU-06)."""
+
+    __tablename__ = "reserva"
+    __table_args__ = (
+        CheckConstraint(
+            f"cantidad BETWEEN {MINIMO_BOLETAS} AND {MAXIMO_BOLETAS}", name="ck_reserva_cantidad"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    localidad_id: Mapped[int] = mapped_column(ForeignKey("localidad.id"))
+    documento: Mapped[str] = mapped_column(ForeignKey("comprador.documento"))
+    cantidad: Mapped[int]
+    creada_en: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    vence_en: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    # De los enumerados se guarda el nombre.
+    tipo_publico: Mapped[TipoPublico] = mapped_column(
+        Enum(TipoPublico, name="ck_reserva_tipo_publico", native_enum=False, create_constraint=True)
+    )
+    con_descuento: Mapped[bool]
+    monto: Mapped[int]  # COP enteros (S-13)
+    estado: Mapped[EstadoReserva] = mapped_column(
+        Enum(EstadoReserva, name="ck_reserva_estado", native_enum=False, create_constraint=True)
+    )
+
+
 class PagoModelo(Base):
     """Fila de un intento de pago (CU-07)."""
 
@@ -68,8 +115,7 @@ class PagoModelo(Base):
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    # La llave foránea se declara cuando exista el modelo de la reserva (CU-06).
-    reserva_id: Mapped[int]
+    reserva_id: Mapped[int] = mapped_column(ForeignKey("reserva.id"))
     monto: Mapped[int]  # COP enteros (S-13)
     # Se guarda el nombre del estado: INICIADO, PENDIENTE, APROBADO, RECHAZADO o REEMBOLSADO.
     estado: Mapped[EstadoPago] = mapped_column(

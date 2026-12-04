@@ -1,8 +1,16 @@
 """Traducción explícita entre las entidades del dominio y los modelos de SQLAlchemy (ADR-006)."""
 
-from adaptadores.salida.persistencia.modelos import EventoModelo, LocalidadModelo, PagoModelo
+from adaptadores.salida.persistencia.modelos import (
+    CompradorModelo,
+    EventoModelo,
+    LocalidadModelo,
+    PagoModelo,
+    ReservaModelo,
+)
+from nucleo.dominio.comprador import Comprador
 from nucleo.dominio.evento import Evento, Localidad
 from nucleo.dominio.pago import Pago
+from nucleo.dominio.reserva import Reserva
 
 
 def evento_a_modelo(evento: Evento) -> EventoModelo:
@@ -64,4 +72,45 @@ def pago_a_dominio(modelo: PagoModelo) -> Pago:
         estado=modelo.estado,
         referencia=modelo.referencia,
         motivo=modelo.motivo,
+    )
+
+
+def comprador_a_modelo(comprador: Comprador) -> CompradorModelo:
+    return CompradorModelo(
+        documento=comprador.documento, correo=comprador.correo, celular=comprador.celular
+    )
+
+
+def comprador_a_dominio(modelo: CompradorModelo) -> Comprador:
+    return Comprador(documento=modelo.documento, correo=modelo.correo, celular=modelo.celular)
+
+
+def reserva_a_modelo(reserva: Reserva) -> ReservaModelo:
+    """Una reserva sin id produce un modelo nuevo: la base le asigna el id al guardarla."""
+    return ReservaModelo(
+        id=reserva.id,
+        localidad_id=reserva.localidad_id,
+        documento=reserva.documento,
+        cantidad=reserva.cantidad,
+        creada_en=reserva.creada_en,
+        vence_en=reserva.vence_en,
+        tipo_publico=reserva.tipo_publico,
+        con_descuento=reserva.con_descuento,
+        monto=reserva.monto,
+        estado=reserva.estado,
+    )
+
+
+def reserva_a_dominio(modelo: ReservaModelo) -> Reserva:
+    return Reserva(
+        id=modelo.id,
+        localidad_id=modelo.localidad_id,
+        documento=modelo.documento,
+        cantidad=modelo.cantidad,
+        creada_en=modelo.creada_en,
+        vence_en=modelo.vence_en,
+        tipo_publico=modelo.tipo_publico,
+        con_descuento=modelo.con_descuento,
+        monto=modelo.monto,
+        estado=modelo.estado,
     )
