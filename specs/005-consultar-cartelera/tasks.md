@@ -37,7 +37,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU05-E01, E06, E07
       Depende de: T-05-01, TEC-05
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-05-06 Endpoint de cartelera
+- [x] T-05-06 Endpoint de cartelera
       Archivos: src/backend/adaptadores/entrada/api/rutas_comprador.py
       Escenarios: CU05-E01, E07, E09
       Depende de: T-05-01, T-05-05, TEC-05

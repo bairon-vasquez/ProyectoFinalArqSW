@@ -8,11 +8,13 @@ from fastapi import APIRouter, status
 
 from adaptadores.entrada.api.esquemas import (
     EsquemaError,
+    EsquemaEventoEnCartelera,
     EsquemaReservaCreada,
     EsquemaResultadoPagarReserva,
     EsquemaSolicitudPagarReserva,
     EsquemaSolicitudReserva,
 )
+from nucleo.puertos.entrada.consultar_cartelera import ConsultarCartelera
 from nucleo.puertos.entrada.pagar_reserva import PagarReserva
 from nucleo.puertos.entrada.reservar_boletas import ReservarBoletas
 
@@ -64,5 +66,19 @@ def crear_rutas_reserva(reservar_boletas: ReservarBoletas) -> APIRouter:
         """
         reserva = reservar_boletas.reservar(solicitud.a_dto())
         return EsquemaReservaCreada.desde_dto(reserva)
+
+    return rutas
+
+
+def crear_rutas_cartelera(consultar_cartelera: ConsultarCartelera) -> APIRouter:
+    rutas = APIRouter(tags=["comprador"])
+
+    @rutas.get("/cartelera")
+    def consultar() -> list[EsquemaEventoEnCartelera]:
+        """Eventos publicados con la venta abierta y el cupo de cada localidad (CU-05).
+
+        No pide identificarse; sin eventos responde una lista vacía.
+        """
+        return [EsquemaEventoEnCartelera.desde_dto(e) for e in consultar_cartelera.consultar()]
 
     return rutas
