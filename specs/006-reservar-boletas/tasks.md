@@ -57,7 +57,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU06-E01
       Depende de: TEC-04, T-06-03
       Responsable: Mariana García · Estimación: 1 h
-- [ ] T-06-10 Migración de comprador y reserva con el `CHECK` de 1 a 4 boletas
+- [x] T-06-10 Migración de comprador y reserva con el `CHECK` de 1 a 4 boletas
       Archivos: src/backend/adaptadores/salida/persistencia/migraciones/
       Escenarios: CU06-E08
       Depende de: T-06-09
