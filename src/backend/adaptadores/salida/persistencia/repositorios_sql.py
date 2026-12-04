@@ -6,11 +6,14 @@ from datetime import datetime
 
 from sqlalchemy import ColumnElement, and_, exists, func, or_, select
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.exc import IntegrityError
 
 from adaptadores.salida.persistencia.mapeadores import (
     comprador_a_dominio,
     evento_a_dominio,
     evento_a_modelo,
+    pago_a_dominio,
+    pago_a_modelo,
     reserva_a_dominio,
     reserva_a_modelo,
 )
@@ -18,18 +21,24 @@ from adaptadores.salida.persistencia.modelos import (
     CompradorModelo,
     EventoModelo,
     LocalidadModelo,
+    PagoModelo,
     ReservaModelo,
 )
 from adaptadores.salida.persistencia.unidad_trabajo import UnidadDeTrabajoSQLAlchemy
 from nucleo.dominio.comprador import Comprador
 from nucleo.dominio.evento import Evento, Localidad
+from nucleo.dominio.excepciones import PagoPendiente
+from nucleo.dominio.pago import ESTADOS_ACTIVOS, Pago
 from nucleo.dominio.reserva import EstadoReserva, Reserva
 from nucleo.puertos.salida.repositorios import (
     BoletasOcupadas,
     RepositorioCompradores,
     RepositorioEventos,
+    RepositorioPagos,
     RepositorioReservas,
 )
+
+INDICE_PAGO_ACTIVO = "uq_pago_activo_por_reserva"  # el de modelos.py y la migración 0003
 
 
 class RepositorioEventosSQL(RepositorioEventos):
@@ -141,10 +150,25 @@ class RepositorioReservasSQL(RepositorioReservas):
         return reserva_a_dominio(modelo)
 
     def obtener_bloqueada(self, reserva_id: int) -> tuple[Reserva, Evento] | None:
-        raise NotImplementedError("El bloqueo de la reserva lo implementa la tarea T-07-11")
+        sesion = self._unidad_de_trabajo.sesion
+        consulta = select(ReservaModelo).where(ReservaModelo.id == reserva_id)
+        bloqueada = sesion.scalars(
+            consulta.with_for_update().execution_options(populate_existing=True)
+        ).one_or_none()
+        if bloqueada is None:
+            return None
+        evento = sesion.scalars(
+            select(EventoModelo)
+            .join(LocalidadModelo)
+            .where(LocalidadModelo.id == bloqueada.localidad_id)
+        ).one()
+        return reserva_a_dominio(bloqueada), evento_a_dominio(evento)
 
     def actualizar(self, reserva: Reserva) -> None:
-        raise NotImplementedError("La actualización de la reserva la implementa la tarea T-07-11")
+        """Solo cambia el estado: lo demás de una reserva no se modifica."""
+        sesion = self._unidad_de_trabajo.sesion
+        sesion.get_one(ReservaModelo, reserva.id).estado = reserva.estado
+        sesion.flush()
 
     @staticmethod
     def _del_comprador_en_el_evento(
@@ -157,3 +181,53 @@ class RepositorioReservasSQL(RepositorioReservas):
             ReservaModelo.localidad_id.in_(localidades),
             or_(_esta_pagada(), _esta_vigente(ahora)),
         )
+
+
+class RepositorioPagosSQL(RepositorioPagos):
+    """Intentos de pago de las reservas (CU-07)."""
+
+    def __init__(self, unidad_de_trabajo: UnidadDeTrabajoSQLAlchemy) -> None:
+        self._unidad_de_trabajo = unidad_de_trabajo
+
+    def tiene_pago_activo(self, reserva_id: int) -> bool:
+        consulta = select(
+            exists().where(
+                PagoModelo.reserva_id == reserva_id, PagoModelo.estado.in_(ESTADOS_ACTIVOS)
+            )
+        )
+        return self._unidad_de_trabajo.sesion.scalars(consulta).one()
+
+    def agregar(self, pago: Pago) -> Pago:
+        modelo = pago_a_modelo(pago)
+        sesion = self._unidad_de_trabajo.sesion
+        sesion.add(modelo)
+        try:
+            sesion.flush()  # aquí la base aplica el índice y asigna el identificador
+        except IntegrityError as error:
+            if _restriccion_violada(error) != INDICE_PAGO_ACTIVO:
+                raise
+            raise PagoPendiente(
+                "La reserva tiene un pago en curso: espera su respuesta."
+            ) from error
+        return pago_a_dominio(modelo)
+
+    def obtener_bloqueado(self, pago_id: int) -> Pago | None:
+        consulta = select(PagoModelo).where(PagoModelo.id == pago_id)
+        bloqueado = self._unidad_de_trabajo.sesion.scalars(
+            consulta.with_for_update().execution_options(populate_existing=True)
+        ).one_or_none()
+        return None if bloqueado is None else pago_a_dominio(bloqueado)
+
+    def actualizar(self, pago: Pago) -> None:
+        sesion = self._unidad_de_trabajo.sesion
+        modelo = sesion.get_one(PagoModelo, pago.id)
+        modelo.estado = pago.estado
+        modelo.referencia = pago.referencia
+        modelo.motivo = pago.motivo
+        sesion.flush()
+
+
+def _restriccion_violada(error: IntegrityError) -> str | None:
+    """Nombre de la restricción que rechazó la fila, según PostgreSQL."""
+    diagnostico = getattr(error.orig, "diag", None)
+    return getattr(diagnostico, "constraint_name", None)
