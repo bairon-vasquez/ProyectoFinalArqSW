@@ -33,7 +33,7 @@ Las tres tareas de la API del comprador (T-05-03, T-06-07 y T-07-06) no tenían 
 
 ### CU-03
 
-- **T-03-01** (1 h, Sergio Velásquez): `Evento.publicar()`, excepciones y caso de uso `PublicarEvento`.
+- **T-03-01** (1 h, Sergio Velásquez): `Evento.publicar(ahora)`, excepciones y caso de uso `PublicarEvento`.
 - **T-03-02** (1 h, Mariana García): Repositorio: obtener, guardar estado y listar borradores.
 - **T-03-03** (1 h, Mariana García): Endpoints de publicación y de borradores, y errores a HTTP.
 - **T-03-04** (1,5 h, Bairon Vásquez): Pantalla de borradores con la acción de publicar en `admin/`.
@@ -72,16 +72,20 @@ Las tres tareas de la API del comprador (T-05-03, T-06-07 y T-07-06) no tenían 
 - **T-07-08** (1 h, Bairon Vásquez): Compradores de prueba y respuestas de A y B en el script de datos.
 - **T-07-09** (2 h, Bairon Vásquez): Validar los escenarios de CU-07.
 
-**34 sub-issues, 64 h.** Por caso de uso: CU-01 8 h, CU-03 5,5 h, CU-05 7,5 h, CU-06 24 h y CU-07 19 h.
+### TEC-08 (#75)
 
-Los siete issues técnicos TEC-01 a TEC-07 no tienen `tasks.md` y **no están incluidos**: [drivers](../drivers.md) los agrupa en una base de 4 h que DP-07 considera corta. Con esas 4 h, la carga sube a 68 h.
+- **T-08-01** (#79, 2 h, Bairon Vásquez): Verificación automática de la regla de dependencia con GitHub Actions.
+
+**35 sub-issues, 66 h.** Por caso de uso: CU-01 8 h, CU-03 5,5 h, CU-05 7,5 h, CU-06 24 h y CU-07 19 h. A eso se suman las 2 h de TEC-08.
+
+Los siete issues técnicos TEC-01 a TEC-07 no tienen `tasks.md` y **no están incluidos**: [drivers](../drivers.md) los agrupa en una base de 4 h que DP-07 considera corta. Con esas 4 h, la carga sube a 70 h.
 
 ## 3. Carga frente a la capacidad
 
 - **Sergio Velásquez:** carga de 20,5 h frente a 3,2 h de capacidad (−17,3 h, 6,4 veces la capacidad).
-- **Bairon Vásquez:** carga de 22 h frente a 3,2 h de capacidad (−18,8 h, 6,9 veces la capacidad).
+- **Bairon Vásquez:** carga de 24 h (incluye 2 h de T-08-01) frente a 3,2 h de capacidad (−20,8 h, 7,5 veces la capacidad).
 - **Mariana García (incluye 5 h de API del comprador):** carga de 21,5 h frente a 3,2 h de capacidad (−18,3 h, 6,7 veces la capacidad).
-- **Equipo:** carga de 64 h frente a 9,6 h de capacidad (−54,4 h, 6,7 veces la capacidad).
+- **Equipo:** carga de 66 h frente a 9,6 h de capacidad (−56,4 h, 6,9 veces la capacidad).
 
 **La carga supera la capacidad en las tres personas y en el total.**
 
