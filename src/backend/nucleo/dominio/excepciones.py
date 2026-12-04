@@ -8,6 +8,13 @@ class ErrorDeDominio(Exception):
     """Raíz de todas las excepciones del dominio. La API la traduce a HTTP en errores.py."""
 
 
+# --- CU-01 Registrar evento (plan de CU-01: error de validación, 422) ---
+
+
+class EventoInvalido(ErrorDeDominio):
+    """El registro no cumple una invariante del evento; el mensaje nombra el dato que falla."""
+
+
 # --- CU-06 Reservar boletas (plan de CU-06, tabla de errores) ---
 
 

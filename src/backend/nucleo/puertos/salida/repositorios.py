@@ -1,12 +1,23 @@
 """Puertos de salida de persistencia (ADR-006).
 
-Por ahora solo UnidadDeTrabajo. Los repositorios (RepositorioEventos, RepositorioCompradores,
-RepositorioReservas y RepositorioPagos) y sus métodos los agregan las tareas de cada caso de uso.
+Los repositorios (RepositorioEventos, RepositorioCompradores, RepositorioReservas y
+RepositorioPagos) crecen con los métodos que agrega cada caso de uso. Sus implementaciones trabajan
+dentro de la UnidadDeTrabajo abierta.
 """
 
 from abc import ABC, abstractmethod
 from types import TracebackType
 from typing import Self
+
+from nucleo.dominio.evento import Evento
+
+
+class RepositorioEventos(ABC):
+    """Eventos con sus localidades."""
+
+    @abstractmethod
+    def agregar(self, evento: Evento) -> Evento:
+        """Guarda un evento nuevo con sus localidades y lo devuelve con sus identificadores."""
 
 
 class UnidadDeTrabajo(ABC):
