@@ -11,7 +11,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU07-E01 a E05, E09
       Depende de: TEC-01
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-07-02 `Reserva.confirmar()`
+- [x] T-07-02 `Reserva.confirmar()`
       Archivos: src/backend/nucleo/dominio/reserva.py
       Escenarios: CU07-E01, E10
       Depende de: T-06-03 (crea `Reserva`)

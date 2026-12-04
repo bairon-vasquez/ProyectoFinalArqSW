@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 from enum import Enum
 
 from nucleo.dominio.comprador import TipoPublico
-from nucleo.dominio.excepciones import CantidadInvalida
+from nucleo.dominio.excepciones import CantidadInvalida, ReservaYaPagada
 
 DURACION_RESERVA = timedelta(minutes=10)
 """Plazo de una reserva (RN-05). Vencida en t0 + 10:00, límite inclusivo (P-06 de CU-06)."""
@@ -79,6 +79,15 @@ class Reserva:
     def esta_vigente(self, ahora: datetime) -> bool:
         """Vigente si no se ha confirmado ni anulado y no ha llegado `vence_en` (RN-05)."""
         return self.estado is EstadoReserva.VIGENTE and ahora < self.vence_en
+
+    def confirmar(self) -> None:
+        """Pasa a CONFIRMADA al aprobarse su pago (CU-07), también desde VENCIDA en la
+        confirmación tardía con cupo (CU-10, RN-07). Lanza ReservaYaPagada si ya lo estaba."""
+        if self.estado is EstadoReserva.CONFIRMADA:
+            raise ReservaYaPagada("La reserva ya está pagada.")
+        if self.estado is EstadoReserva.ANULADA:
+            raise ValueError("Una reserva anulada no se confirma.")
+        self.estado = EstadoReserva.CONFIRMADA
 
 
 def calcular_monto(precio: int, cantidad: int, porcentaje_descuento: int) -> int:
