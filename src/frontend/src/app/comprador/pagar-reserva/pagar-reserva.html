@@ -1,0 +1,42 @@
+<main>
+  <h1>Pagar reserva {{ reservaId || '' }}</h1>
+
+  @if (resumen) {
+    <dl>
+      <dt>Monto</dt>
+      <dd>{{ resumen.monto | currency: 'COP' : 'symbol-narrow' : '1.0-0' : 'es-CO' }}</dd>
+      <dt>La reserva vence</dt>
+      <dd>{{ resumen.venceEn | date: 'dd/MM/yyyy, h:mm a' : undefined : 'es-CO' }}</dd>
+    </dl>
+  } @else {
+    <p>El resumen de la reserva no está disponible en esta pantalla.</p>
+  }
+
+  <button type="button" [disabled]="enviando()" (click)="pagar()">
+    {{ enviando() ? 'Procesando el pago…' : 'Pagar' }}
+  </button>
+
+  <div role="status">
+    @if (resultado(); as pago) {
+      @switch (pago.estado) {
+        @case ('aprobado') {
+          <p>Pago aprobado. Referencia: {{ pago.referencia }}</p>
+        }
+        @case ('rechazado') {
+          <p>Pago rechazado: {{ pago.motivo }}</p>
+          <p>Puede intentar de nuevo dentro del plazo de la reserva.</p>
+        }
+        @case ('pendiente') {
+          <p>Pago pendiente: espere la respuesta de la pasarela antes de pagar de nuevo.</p>
+        }
+        @default {
+          <p>Estado del pago: {{ pago.estado }}</p>
+        }
+      }
+    }
+  </div>
+
+  @if (error(); as mensaje) {
+    <p role="alert">{{ mensaje }}</p>
+  }
+</main>

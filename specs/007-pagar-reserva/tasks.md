@@ -124,7 +124,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU07-E01
       Depende de: T-07-18, TEC-06
       Responsable: Bairon Vásquez · Estimación: 0,5 h
-- [ ] T-07-21 Componente de pago: resumen, resultado y errores
+- [x] T-07-21 Componente de pago: resumen, resultado y errores
       Archivos: src/frontend/src/app/comprador/ (componente de pagar reserva)
       Escenarios: CU07-E01, E02, E04, E05
       Depende de: T-07-20
