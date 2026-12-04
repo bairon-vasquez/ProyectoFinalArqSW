@@ -12,6 +12,9 @@ src = ["src/backend"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "UP", "B", "SIM"]
+# N818 exige el sufijo inglés "Error" en las excepciones; los nombres del dominio van en español
+# (estandares.md, sección 3), por ejemplo ErrorDeDominio o CupoAgotado.
+ignore = ["N818"]
 
 [tool.mypy]
 python_version = "3.12"
