@@ -11,12 +11,12 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU06-E02, E03, E04, E06, E07
       Depende de: TEC-01
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-06-02 `Localidad.cupo_disponible`, `Evento.venta_abierta(ahora)` y estado `PUBLICADO`
+- [x] T-06-02 `Localidad.cupo_disponible`, `Evento.venta_abierta(ahora)` y estado `PUBLICADO`
       Archivos: src/backend/nucleo/dominio/evento.py
       Escenarios: CU06-E12, E15, E16
       Depende de: TEC-01, T-01-01 (crea `Evento` y `Localidad`)
       Responsable: Sergio Velásquez · Estimación: 1,5 h
-- [ ] T-06-03 Dominio `Reserva`: cantidad de 1 a 4, `vence_en`, `esta_vigente(ahora)`, `con_descuento` y monto con redondeo al peso
+- [x] T-06-03 Dominio `Reserva`: cantidad de 1 a 4, `vence_en`, `esta_vigente(ahora)`, `con_descuento` y monto con redondeo al peso
       Archivos: src/backend/nucleo/dominio/reserva.py
       Escenarios: CU06-E01, E02, E03, E04, E05, E08, E17, E18
       Depende de: T-06-01, T-06-02
@@ -34,12 +34,12 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU06-E02 a E07
       Depende de: T-06-01, T-06-04
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-06-06 Métodos de repositorio de la reserva (`obtener_o_crear_bloqueado`, `obtener_localidad_bloqueada`, `contar_boletas_ocupadas`, `contar_boletas_del_comprador`, `tiene_descuento_en_evento`, `agregar`)
+- [x] T-06-06 Métodos de repositorio de la reserva (`obtener_o_crear_bloqueado`, `obtener_localidad_bloqueada`, `contar_boletas_ocupadas`, `contar_boletas_del_comprador`, `tiene_descuento_en_evento`, `agregar`)
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU06-E09 a E14, E17
       Depende de: T-06-03, TEC-04
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-06-07 Puerto de entrada `ReservarBoletas` con sus DTO (`SolicitudReserva`, `ReservaCreada`)
+- [x] T-06-07 Puerto de entrada `ReservarBoletas` con sus DTO (`SolicitudReserva`, `ReservaCreada`)
       Archivos: src/backend/nucleo/puertos/entrada/reservar_boletas.py
       Escenarios: CU06-E01, E06
       Depende de: T-06-03

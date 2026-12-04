@@ -22,6 +22,10 @@ class Localidad:
     precio: int
     id: int | None = None
 
+    def cupo_disponible(self, pagadas: int, en_reservas_vigentes: int) -> int:
+        """Aforo menos boletas pagadas y boletas en reservas vigentes; nunca negativo (RN-03)."""
+        return max(0, self.aforo - pagadas - en_reservas_vigentes)
+
 
 @dataclass
 class Evento:
@@ -42,6 +46,11 @@ class Evento:
     def inicio(self, ahora: datetime) -> datetime:
         """Fecha y hora de inicio en la misma zona horaria que `ahora` (S-14)."""
         return datetime.combine(self.fecha, self.hora_inicio, tzinfo=ahora.tzinfo)
+
+    def venta_abierta(self, ahora: datetime) -> bool:
+        """Solo un evento PUBLICADO admite reservas y pagos, y hasta su hora de inicio (RN-02,
+        RN-11). `ahora` llega del puerto Reloj."""
+        return self.estado is EstadoEvento.PUBLICADO and ahora < self.inicio(ahora)
 
     @classmethod
     def registrar(
