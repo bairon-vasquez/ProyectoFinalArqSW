@@ -70,7 +70,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores de salida: pasarelas
 
-- [ ] T-07-12 Adaptador `PasarelaSimuladaA`: respuestas por documento, referencia `A-` y línea de registro
+- [x] T-07-12 Adaptador `PasarelaSimuladaA`: respuestas por documento, referencia `A-` y línea de registro
       Archivos: src/backend/adaptadores/salida/pasarelas/pasarela_simulada_a.py (*propuesta*)
       Escenarios: CU07-E01, E02, E04, E12
       Depende de: T-07-04, TEC-02
