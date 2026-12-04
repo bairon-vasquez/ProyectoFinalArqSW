@@ -40,6 +40,18 @@ class RepositorioEventos(ABC):
         None si la localidad no existe.
         """
 
+    @abstractmethod
+    def obtener(self, evento_id: int) -> Evento | None:
+        """Devuelve el evento con sus localidades. None si no existe (CU-03)."""
+
+    @abstractmethod
+    def actualizar(self, evento: Evento) -> None:
+        """Guarda el nuevo estado del evento, por ejemplo PUBLICADO (CU-03)."""
+
+    @abstractmethod
+    def listar_borradores(self) -> list[Evento]:
+        """Eventos en estado BORRADOR, con sus localidades (CU-03, P-01)."""
+
 
 class RepositorioCompradores(ABC):
     """Compradores, identificados por documento (S-10)."""

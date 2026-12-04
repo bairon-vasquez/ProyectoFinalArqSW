@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, time
 from enum import Enum
 
-from nucleo.dominio.excepciones import EventoInvalido
+from nucleo.dominio.excepciones import EventoInvalido, EventoNoEnBorrador
 
 
 class EstadoEvento(Enum):
@@ -46,6 +46,20 @@ class Evento:
     def inicio(self, ahora: datetime) -> datetime:
         """Fecha y hora de inicio en la misma zona horaria que `ahora` (S-14)."""
         return datetime.combine(self.fecha, self.hora_inicio, tzinfo=ahora.tzinfo)
+
+    def publicar(self, ahora: datetime) -> None:
+        """Pasa de BORRADOR a PUBLICADO; desde entonces sus localidades no cambian (RN-02).
+
+        `ahora` llega del puerto Reloj. Lanza EventoNoEnBorrador (CU03-E05, E06) o EventoInvalido
+        si no tiene localidades o si su fecha y hora de inicio ya pasaron (CU03-E10, P-03).
+        """
+        if self.estado is not EstadoEvento.BORRADOR:
+            raise EventoNoEnBorrador(f"El evento no está en borrador: está {self.estado.value}.")
+        if not self.localidades:
+            raise EventoInvalido("El evento necesita al menos una localidad.")
+        if self.inicio(ahora) <= ahora:
+            raise EventoInvalido("La fecha y hora de inicio ya pasaron.")
+        self.estado = EstadoEvento.PUBLICADO
 
     def venta_abierta(self, ahora: datetime) -> bool:
         """Solo un evento PUBLICADO admite reservas y pagos, y hasta su hora de inicio (RN-02,

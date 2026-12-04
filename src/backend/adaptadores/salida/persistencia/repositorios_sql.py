@@ -23,3 +23,12 @@ class RepositorioEventosSQL(RepositorioEventos):
 
     def obtener_localidad_bloqueada(self, localidad_id: int) -> tuple[Evento, Localidad] | None:
         raise NotImplementedError("El bloqueo de la localidad lo implementa la tarea T-06-12")
+
+    def obtener(self, evento_id: int) -> Evento | None:
+        raise NotImplementedError("T-03-02")
+
+    def actualizar(self, evento: Evento) -> None:
+        raise NotImplementedError("T-03-02")
+
+    def listar_borradores(self) -> list[Evento]:
+        raise NotImplementedError("T-03-02")
