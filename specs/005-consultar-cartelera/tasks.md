@@ -32,7 +32,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptador de entrada
 
-- [ ] T-05-05 Esquemas de respuesta de la cartelera
+- [x] T-05-05 Esquemas de respuesta de la cartelera
       Archivos: src/backend/adaptadores/entrada/api/esquemas.py
       Escenarios: CU05-E01, E06, E07
       Depende de: T-05-01, TEC-05
