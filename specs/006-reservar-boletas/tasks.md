@@ -6,7 +6,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: dominio
 
-- [ ] T-06-01 Dominio `Comprador` y `TipoPublico`
+- [x] T-06-01 Dominio `Comprador` y `TipoPublico`
       Archivos: src/backend/nucleo/dominio/comprador.py
       Escenarios: CU06-E02, E03, E04, E06, E07
       Depende de: TEC-01
@@ -21,7 +21,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU06-E01, E02, E03, E04, E05, E08, E17, E18
       Depende de: T-06-01, T-06-02
       Responsable: Sergio Velásquez · Estimación: 2 h
-- [ ] T-06-04 Excepciones de dominio de CU-06 (`LocalidadNoEncontrada`, `EventoNoDisponible`, `VentaCerrada`, `CantidadInvalida`, `LimiteBoletasExcedido`, `CupoAgotado`, SIA no disponible y documento no encontrado)
+- [x] T-06-04 Excepciones de dominio de CU-06 (`LocalidadNoEncontrada`, `EventoNoDisponible`, `VentaCerrada`, `CantidadInvalida`, `LimiteBoletasExcedido`, `CupoAgotado`, SIA no disponible y documento no encontrado)
       Archivos: src/backend/nucleo/dominio/excepciones.py
       Escenarios: CU06-E06, E07, E08, E09, E10, E12, E13, E14, E15, E16, E20
       Depende de: TEC-01
@@ -29,7 +29,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: puertos y aplicación
 
-- [ ] T-06-05 Puerto de salida `ConsultaSIA`
+- [x] T-06-05 Puerto de salida `ConsultaSIA`
       Archivos: src/backend/nucleo/puertos/salida/consulta_sia.py
       Escenarios: CU06-E02 a E07
       Depende de: T-06-01, T-06-04

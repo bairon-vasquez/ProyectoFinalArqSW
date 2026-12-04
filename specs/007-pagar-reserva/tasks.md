@@ -6,7 +6,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: dominio
 
-- [ ] T-07-01 Dominio `Pago` con sus estados, `esta_activo()`, `SolicitudPago` y `ResultadoPago`
+- [x] T-07-01 Dominio `Pago` con sus estados, `esta_activo()`, `SolicitudPago` y `ResultadoPago`
       Archivos: src/backend/nucleo/dominio/pago.py
       Escenarios: CU07-E01 a E05, E09
       Depende de: TEC-01
@@ -16,7 +16,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU07-E01, E10
       Depende de: T-06-03 (crea `Reserva`)
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-07-03 Excepciones de dominio del pago (`ReservaNoEncontrada`, `ReservaVencida`, `PagoPendiente`, `ReservaYaPagada`; `VentaCerrada` viene de T-06-04)
+- [x] T-07-03 Excepciones de dominio del pago (`ReservaNoEncontrada`, `ReservaVencida`, `PagoPendiente`, `ReservaYaPagada`; `VentaCerrada` viene de T-06-04)
       Archivos: src/backend/nucleo/dominio/excepciones.py
       Escenarios: CU07-E05 a E11
       Depende de: TEC-01, T-06-04
@@ -24,7 +24,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: puertos y aplicación
 
-- [ ] T-07-04 Puerto de salida `PasarelaPago` con `iniciar_pago`
+- [x] T-07-04 Puerto de salida `PasarelaPago` con `iniciar_pago`
       Archivos: src/backend/nucleo/puertos/salida/pasarela_pago.py
       Escenarios: CU07-E01, E02, E04, E12
       Depende de: T-07-01, TEC-01
@@ -34,7 +34,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU07-E05, E09, E10, E11
       Depende de: T-07-01, TEC-04
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-07-06 Puerto de entrada `PagarReserva` con sus DTO
+- [x] T-07-06 Puerto de entrada `PagarReserva` con sus DTO
       Archivos: src/backend/nucleo/puertos/entrada/pagar_reserva.py
       Escenarios: CU07-E01
       Depende de: T-07-01
