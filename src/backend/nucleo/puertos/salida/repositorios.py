@@ -6,10 +6,23 @@ dentro de la UnidadDeTrabajo abierta.
 """
 
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
+from datetime import datetime
 from types import TracebackType
 from typing import Self
 
-from nucleo.dominio.evento import Evento
+from nucleo.dominio.comprador import Comprador
+from nucleo.dominio.evento import Evento, Localidad
+from nucleo.dominio.reserva import Reserva
+
+
+@dataclass(frozen=True)
+class BoletasOcupadas:
+    """Lo que ocupa el cupo de una localidad (RN-03). Las pagadas son la cantidad de las reservas
+    CONFIRMADA, no filas de Boleta (vista lógica)."""
+
+    pagadas: int
+    en_reservas_vigentes: int
 
 
 class RepositorioEventos(ABC):
@@ -18,6 +31,43 @@ class RepositorioEventos(ABC):
     @abstractmethod
     def agregar(self, evento: Evento) -> Evento:
         """Guarda un evento nuevo con sus localidades y lo devuelve con sus identificadores."""
+
+    @abstractmethod
+    def obtener_localidad_bloqueada(self, localidad_id: int) -> tuple[Evento, Localidad] | None:
+        """Devuelve la localidad con su evento y bloquea la fila de la localidad (ADR-006).
+
+        None si la localidad no existe.
+        """
+
+
+class RepositorioCompradores(ABC):
+    """Compradores, identificados por documento (S-10)."""
+
+    @abstractmethod
+    def obtener_o_crear_bloqueado(self, documento: str, correo: str, celular: str) -> Comprador:
+        """Crea el comprador o actualiza su correo y celular (P-01 de CU-06) y bloquea su fila."""
+
+
+class RepositorioReservas(ABC):
+    """Reservas de boletas. Toda vigencia se decide con la hora `ahora` recibida (ADR-007)."""
+
+    @abstractmethod
+    def contar_boletas_ocupadas(
+        self, localidad_ids: list[int], ahora: datetime
+    ) -> dict[int, BoletasOcupadas]:
+        """Por localidad: boletas pagadas y en reservas vigentes. Lo usan CU-05 y CU-06."""
+
+    @abstractmethod
+    def contar_boletas_del_comprador(self, documento: str, evento_id: int, ahora: datetime) -> int:
+        """Boletas del comprador en el evento, en reservas vigentes y pagadas (RN-04)."""
+
+    @abstractmethod
+    def tiene_descuento_en_evento(self, documento: str, evento_id: int, ahora: datetime) -> bool:
+        """Si el comprador ya tiene una reserva vigente o pagada con descuento en el evento."""
+
+    @abstractmethod
+    def agregar(self, reserva: Reserva) -> Reserva:
+        """Guarda la reserva y la devuelve con su identificador."""
 
 
 class UnidadDeTrabajo(ABC):

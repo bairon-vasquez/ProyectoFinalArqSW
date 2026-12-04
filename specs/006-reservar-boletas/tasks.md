@@ -34,7 +34,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU06-E02 a E07
       Depende de: T-06-01, T-06-04
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-06-06 Métodos de repositorio de la reserva (`obtener_o_crear_bloqueado`, `obtener_localidad_bloqueada`, `contar_boletas_ocupadas`, `contar_boletas_del_comprador`, `tiene_descuento_en_evento`, `agregar`)
+- [x] T-06-06 Métodos de repositorio de la reserva (`obtener_o_crear_bloqueado`, `obtener_localidad_bloqueada`, `contar_boletas_ocupadas`, `contar_boletas_del_comprador`, `tiene_descuento_en_evento`, `agregar`)
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU06-E09 a E14, E17
       Depende de: T-06-03, TEC-04
