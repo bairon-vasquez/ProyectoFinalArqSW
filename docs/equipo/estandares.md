@@ -63,3 +63,11 @@ Cada caso de uso tiene su `validacion.md`, revisado según los [roles](roles.md)
 - Un escenario sin evidencia cuenta como no validado.
 - No se piden pruebas automatizadas: se valida escenario por escenario.
 - Los escenarios con reloj controlable indican la hora simulada que se usó.
+
+## 8. Formato de los artefactos de SDD
+
+Decisión del 04/12/2026 (Sergio Velásquez, issue #72):
+
+- **Iteración 1 (CU-01, CU-03, CU-05, CU-06 y CU-07):** `spec.md`, `plan.md` y `tasks.md` se mantienen con el formato con que se aprobaron. Sus escenarios en tablas *Dado / Cuando / Entonces* equivalen a los escenarios Gherkin de [prompts/1-especificar.md](../../prompts/1-especificar.md): mismo ID por escenario, misma traza a RN, EAC y ADR, y cada uno se comprueba con un sí o un no. No se reescriben, para no repetir su revisión y aprobación.
+- **Desde CU-08 (iteración 2):** los artefactos nuevos usan el formato de [prompts/](../../prompts/): `spec.md` en Gherkin, `plan.md` con las secciones de [2-planear.md](../../prompts/2-planear.md) y `tasks.md` como lista con casillas de [3-descomponer.md](../../prompts/3-descomponer.md).
+- En los dos formatos se cumplen igual: IDs de tarea `T-CC-NN`, máximo 4 h por tarea, un escenario por fila en `validacion.md` (sección 7) y la revisión humana de cada fase.

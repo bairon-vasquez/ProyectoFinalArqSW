@@ -1,6 +1,6 @@
 # Plan CU-06: Reservar boletas
 
-Autor: Sergio Velásquez · Revisa y aprueba frente a la arquitectura: Mariana García (nadie aprueba su propio `plan.md`, [roles.md](../../docs/equipo/roles.md)) · Estado: borrador para revisión
+Autor: Sergio Velásquez · Revisa y aprueba frente a la arquitectura: Mariana García (nadie aprueba su propio `plan.md`, [roles.md](../../docs/equipo/roles.md)) · Estado: aprobado por Mariana García en el PR #16 (2026-12-03)
 
 Spec: [spec.md](spec.md). Este plan solo usa los ADR, puertos, adaptadores y archivos que ya fijan los ADR y la [vista de desarrollo](../../docs/vistas/03-desarrollo.md). Lo marcado *propuesta* se confirma al aprobar el plan.
 
