@@ -15,6 +15,17 @@ class EventoInvalido(ErrorDeDominio):
     """El registro no cumple una invariante del evento; el mensaje nombra el dato que falla."""
 
 
+# --- CU-03 Publicar evento (plan de CU-03: 404 y 409) ---
+
+
+class EventoNoEncontrado(ErrorDeDominio):
+    """El evento que se quiere publicar no existe (CU03-E07)."""
+
+
+class EventoNoEnBorrador(ErrorDeDominio):
+    """Solo un evento en BORRADOR se publica (RN-02, CU03-E05, E06)."""
+
+
 # --- CU-06 Reservar boletas (plan de CU-06, tabla de errores) ---
 
 
