@@ -67,7 +67,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU06-E01
       Depende de: T-06-09
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-06-12 Repositorios con bloqueo (`with_for_update`) y conteos con `ahora`
+- [x] T-06-12 Repositorios con bloqueo (`with_for_update`) y conteos con `ahora`
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py
       Escenarios: CU06-E09 a E14, E17
       Depende de: T-06-06, T-06-11
