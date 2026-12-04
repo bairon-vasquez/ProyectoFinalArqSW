@@ -93,17 +93,17 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptador de entrada
 
-- [ ] T-07-16 Esquemas de la solicitud y la respuesta del pago
+- [x] T-07-16 Esquemas de la solicitud y la respuesta del pago
       Archivos: src/backend/adaptadores/entrada/api/esquemas.py
       Escenarios: CU07-E01, E02, E04
       Depende de: T-07-06, TEC-05
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-07-17 Traducción de las excepciones del pago a HTTP
+- [x] T-07-17 Traducción de las excepciones del pago a HTTP
       Archivos: src/backend/adaptadores/entrada/api/errores.py
       Escenarios: CU07-E05 a E11
       Depende de: T-07-03, TEC-05
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-07-18 Endpoint de pago
+- [x] T-07-18 Endpoint de pago
       Archivos: src/backend/adaptadores/entrada/api/rutas_comprador.py
       Escenarios: CU07-E01 a E11
       Depende de: T-07-06, T-07-16, T-07-17
