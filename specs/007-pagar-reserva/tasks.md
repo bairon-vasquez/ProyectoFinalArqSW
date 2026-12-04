@@ -47,7 +47,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores de salida: persistencia
 
-- [ ] T-07-08 Modelo del pago
+- [x] T-07-08 Modelo del pago
       Archivos: src/backend/adaptadores/salida/persistencia/modelos.py
       Escenarios: CU07-E01
       Depende de: T-07-01, TEC-04
