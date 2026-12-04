@@ -78,3 +78,8 @@ class PagoPendiente(ErrorDeDominio):
 
 class ReservaYaPagada(ErrorDeDominio):
     """La reserva ya tiene un pago aprobado (RN-06, CU07-E10)."""
+
+
+class PasarelaNoDisponible(ErrorDeDominio):
+    """La pasarela no respondió o falló al cobrar (P-02 de CU-07). La lanza el adaptador; el
+    pago queda RECHAZADO y el comprador puede reintentar mientras la reserva esté vigente."""
