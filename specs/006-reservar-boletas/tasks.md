@@ -39,7 +39,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU06-E09 a E14, E17
       Depende de: T-06-03, TEC-04
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-06-07 Puerto de entrada `ReservarBoletas` con sus DTO (`SolicitudReserva`, `ReservaCreada`)
+- [x] T-06-07 Puerto de entrada `ReservarBoletas` con sus DTO (`SolicitudReserva`, `ReservaCreada`)
       Archivos: src/backend/nucleo/puertos/entrada/reservar_boletas.py
       Escenarios: CU06-E01, E06
       Depende de: T-06-03
