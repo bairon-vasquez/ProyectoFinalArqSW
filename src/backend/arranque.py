@@ -11,9 +11,12 @@ from pathlib import Path
 from fastapi import FastAPI
 
 from adaptadores.entrada.api.aplicacion import crear_aplicacion
+from adaptadores.salida.pasarelas.pasarela_simulada_a import PasarelaSimuladaA
+from adaptadores.salida.pasarelas.pasarela_simulada_b import PasarelaSimuladaB
 from adaptadores.salida.persistencia.repositorios_sql import (
     RepositorioCompradoresSQL,
     RepositorioEventosSQL,
+    RepositorioPagosSQL,
     RepositorioReservasSQL,
 )
 from adaptadores.salida.persistencia.unidad_trabajo import (
@@ -24,8 +27,14 @@ from adaptadores.salida.persistencia.unidad_trabajo import (
 from adaptadores.salida.reloj.reloj_controlable import RelojControlable
 from adaptadores.salida.reloj.reloj_sistema import RelojSistema
 from adaptadores.salida.sia.sia_simulado import SIASimulado
+from nucleo.aplicacion.pagar_reserva import ServicioPagarReserva
 from nucleo.aplicacion.registrar_evento import ServicioRegistrarEvento
 from nucleo.aplicacion.reservar_boletas import ServicioReservarBoletas
+from nucleo.puertos.entrada.pagar_reserva import (
+    PagarReserva,
+    ResultadoPagarReserva,
+    SolicitudPagarReserva,
+)
 from nucleo.puertos.entrada.registrar_evento import (
     EventoRegistrado,
     RegistrarEvento,
@@ -39,7 +48,11 @@ from nucleo.puertos.entrada.reservar_boletas import (
 from nucleo.puertos.salida.consulta_sia import ConsultaSIA
 from nucleo.puertos.salida.pasarela_pago import PasarelaPago
 from nucleo.puertos.salida.reloj import Reloj
-from nucleo.puertos.salida.repositorios import RepositorioEventos, UnidadDeTrabajo
+from nucleo.puertos.salida.repositorios import (
+    RepositorioCompradores,
+    RepositorioEventos,
+    UnidadDeTrabajo,
+)
 from nucleo.puertos.salida.servicio_mensajeria import ServicioMensajeria
 
 RUTA_ENV = Path(__file__).resolve().parents[2] / ".env"
@@ -128,11 +141,8 @@ def cargar_configuracion(
 
 
 def crear_pasarela_pago(configuracion: Configuracion) -> PasarelaPago:
-    tareas = {"simulada_a": "T-07-12", "simulada_b": "T-07-14"}
-    valor = configuracion.pasarela_pago
-    raise NotImplementedError(
-        f"PASARELA_PAGO={valor}: el adaptador lo crea la tarea {tareas[valor]}"
-    )
+    pasarelas = {"simulada_a": PasarelaSimuladaA, "simulada_b": PasarelaSimuladaB}
+    return pasarelas[configuracion.pasarela_pago]()
 
 
 def crear_servicio_mensajeria(configuracion: Configuracion) -> ServicioMensajeria:
@@ -160,13 +170,13 @@ def crear_unidad_de_trabajo(configuracion: Configuracion) -> UnidadDeTrabajo:
     return UnidadDeTrabajoSQLAlchemy(crear_fabrica_sesiones(motor))
 
 
-def crear_persistencia_eventos(
+def crear_persistencia_datos_demo(
     configuracion: Configuracion,
-) -> tuple[UnidadDeTrabajo, RepositorioEventos]:
-    """El repositorio de eventos trabaja dentro de la unidad de trabajo que se entrega con él."""
+) -> tuple[UnidadDeTrabajo, RepositorioEventos, RepositorioCompradores]:
+    """Los repositorios trabajan dentro de la unidad de trabajo que se entrega con ellos."""
     motor = crear_motor(configuracion.url_base_datos)
-    unidad_de_trabajo = UnidadDeTrabajoSQLAlchemy(crear_fabrica_sesiones(motor))
-    return unidad_de_trabajo, RepositorioEventosSQL(unidad_de_trabajo)
+    unidad = UnidadDeTrabajoSQLAlchemy(crear_fabrica_sesiones(motor))
+    return unidad, RepositorioEventosSQL(unidad), RepositorioCompradoresSQL(unidad)
 
 
 class ReservarBoletasPorSolicitud(ReservarBoletas):
@@ -221,6 +231,31 @@ def crear_registrar_evento(configuracion: Configuracion, reloj: Reloj) -> Regist
     return RegistrarEventoPorPeticion(crear_servicio)
 
 
+class PagarReservaPorSolicitud(PagarReserva):
+    """Usa un servicio nuevo en cada llamada, por la misma razón que ReservarBoletasPorSolicitud."""
+
+    def __init__(self, crear_servicio: Callable[[], PagarReserva]) -> None:
+        self._crear_servicio = crear_servicio
+
+    def pagar(self, solicitud: SolicitudPagarReserva) -> ResultadoPagarReserva:
+        return self._crear_servicio().pagar(solicitud)
+
+
+def crear_pagar_reserva(configuracion: Configuracion, reloj: Reloj) -> PagarReserva:
+    """El motor, la pasarela y el reloj se comparten; la unidad de trabajo y sus repositorios
+    no."""
+    sesiones = crear_fabrica_sesiones(crear_motor(configuracion.url_base_datos))
+    pasarela = crear_pasarela_pago(configuracion)
+
+    def crear_servicio() -> PagarReserva:
+        unidad = UnidadDeTrabajoSQLAlchemy(sesiones)
+        return ServicioPagarReserva(
+            unidad, RepositorioReservasSQL(unidad), RepositorioPagosSQL(unidad), pasarela, reloj
+        )
+
+    return PagarReservaPorSolicitud(crear_servicio)
+
+
 def crear_app() -> FastAPI:
     """Punto de arranque de la API: uvicorn arranque:crear_app --factory --app-dir src/backend."""
     configuracion = cargar_configuracion()
@@ -229,6 +264,7 @@ def crear_app() -> FastAPI:
     return crear_aplicacion(
         configuracion.cors_origen,
         reloj_demo,
+        pagar_reserva=crear_pagar_reserva(configuracion, reloj),
         reservar_boletas=crear_reservar_boletas(configuracion, reloj),
         registrar_evento=crear_registrar_evento(configuracion, reloj),
     )
