@@ -251,8 +251,10 @@ Si se integra un proveedor con su propia librería, su nombre se agrega al coman
 
 ## 6. Comportamiento
 
-Faltan las secuencias de esta vista, previstas para la iteración 1:
-- Reservar boletas, pasando por la API, `ReservarBoletas`, `ConsultaSIA`, `Reloj` y los repositorios (CU-06).
-- Pagar con las dos pasarelas (CU-07).
+Secuencias de los casos de uso primarios que recorren esta vista (adaptador de entrada, puerto de entrada, servicio, puertos de salida y sus adaptadores):
+- [CU-06 Reservar boletas](secuencias/CU-06-reservar-boletas.md): `rutas_comprador`, `ReservarBoletas` y `ServicioReservarBoletas`, `ConsultaSIA` (`SIASimulado`), `Reloj` y la persistencia (`UnidadDeTrabajoSQLAlchemy`, `RepositorioCompradoresSQL`, `RepositorioEventosSQL`, `RepositorioReservasSQL`).
+- [CU-07 Pagar reserva](secuencias/CU-07-pagar-reserva.md): `rutas_comprador`, `PagarReserva` y `ServicioPagarReserva`, `PasarelaPago` (`PasarelaSimuladaA` o `PasarelaSimuladaB`), `Reloj` y la persistencia (`UnidadDeTrabajoSQLAlchemy`, `RepositorioReservasSQL`, `RepositorioPagosSQL`).
+
+Previstas para la iteración 2:
 - Recibir la confirmación por `rutas_notificaciones_pago` (CU-10).
 - Vencer reservas con `RelojControlable` (CU-09).
