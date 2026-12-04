@@ -119,7 +119,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Frontend y datos de demostración
 
-- [ ] T-07-20 Cliente de la API para pagar
+- [x] T-07-20 Cliente de la API para pagar
       Archivos: src/frontend/src/app/api/
       Escenarios: CU07-E01
       Depende de: T-07-18, TEC-06
