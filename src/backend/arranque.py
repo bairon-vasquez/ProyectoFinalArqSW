@@ -4,14 +4,18 @@ Es el único módulo que lee las variables de entorno y que conoce las implement
 """
 
 import os
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
 from fastapi import FastAPI
 
 from adaptadores.entrada.api.aplicacion import crear_aplicacion
-from adaptadores.salida.persistencia.repositorios_sql import RepositorioEventosSQL
+from adaptadores.salida.persistencia.repositorios_sql import (
+    RepositorioCompradoresSQL,
+    RepositorioEventosSQL,
+    RepositorioReservasSQL,
+)
 from adaptadores.salida.persistencia.unidad_trabajo import (
     UnidadDeTrabajoSQLAlchemy,
     crear_fabrica_sesiones,
@@ -19,6 +23,13 @@ from adaptadores.salida.persistencia.unidad_trabajo import (
 )
 from adaptadores.salida.reloj.reloj_controlable import RelojControlable
 from adaptadores.salida.reloj.reloj_sistema import RelojSistema
+from adaptadores.salida.sia.sia_simulado import SIASimulado
+from nucleo.aplicacion.reservar_boletas import ServicioReservarBoletas
+from nucleo.puertos.entrada.reservar_boletas import (
+    ReservaCreada,
+    ReservarBoletas,
+    SolicitudReserva,
+)
 from nucleo.puertos.salida.consulta_sia import ConsultaSIA
 from nucleo.puertos.salida.pasarela_pago import PasarelaPago
 from nucleo.puertos.salida.reloj import Reloj
@@ -53,6 +64,8 @@ class Configuracion:
     reloj: str
     url_base_datos: str
     cors_origen: str
+    sia_datos: str | None = None
+    """SIA_DATOS es opcional: sin ella, SIASimulado usa su archivo por defecto."""
 
 
 def leer_archivo_env(ruta: Path) -> dict[str, str]:
@@ -97,6 +110,7 @@ def validar_configuracion(variables: Mapping[str, str]) -> Configuracion:
         reloj=valores["RELOJ"],
         url_base_datos=valores["DATABASE_URL"],
         cors_origen=valores["CORS_ORIGEN"],
+        sia_datos=variables.get("SIA_DATOS", "").strip() or None,
     )
 
 
@@ -122,7 +136,9 @@ def crear_servicio_mensajeria(configuracion: Configuracion) -> ServicioMensajeri
 
 
 def crear_consulta_sia(configuracion: Configuracion) -> ConsultaSIA:
-    raise NotImplementedError(f"SIA={configuracion.sia}: el adaptador lo crea la tarea T-06-13")
+    if configuracion.sia_datos is None:
+        return SIASimulado()
+    return SIASimulado(configuracion.sia_datos)
 
 
 def crear_reloj(valor: str) -> Reloj:
@@ -147,9 +163,43 @@ def crear_persistencia_eventos(
     return unidad_de_trabajo, RepositorioEventosSQL(unidad_de_trabajo)
 
 
+class ReservarBoletasPorSolicitud(ReservarBoletas):
+    """Usa un servicio nuevo en cada llamada. La unidad de trabajo guarda una sola sesión por
+    instancia, así que dos solicitudes simultáneas no la pueden compartir."""
+
+    def __init__(self, crear_servicio: Callable[[], ReservarBoletas]) -> None:
+        self._crear_servicio = crear_servicio
+
+    def reservar(self, solicitud: SolicitudReserva) -> ReservaCreada:
+        return self._crear_servicio().reservar(solicitud)
+
+
+def crear_reservar_boletas(configuracion: Configuracion, reloj: Reloj) -> ReservarBoletas:
+    """El motor, el SIA y el reloj se comparten; la unidad de trabajo y sus repositorios no."""
+    sesiones = crear_fabrica_sesiones(crear_motor(configuracion.url_base_datos))
+    sia = crear_consulta_sia(configuracion)
+
+    def crear_servicio() -> ReservarBoletas:
+        unidad = UnidadDeTrabajoSQLAlchemy(sesiones)
+        return ServicioReservarBoletas(
+            unidad,
+            RepositorioEventosSQL(unidad),
+            RepositorioCompradoresSQL(unidad),
+            RepositorioReservasSQL(unidad),
+            sia,
+            reloj,
+        )
+
+    return ReservarBoletasPorSolicitud(crear_servicio)
+
+
 def crear_app() -> FastAPI:
     """Punto de arranque de la API: uvicorn arranque:crear_app --factory --app-dir src/backend."""
     configuracion = cargar_configuracion()
     reloj = crear_reloj(configuracion.reloj)
     reloj_demo = reloj if isinstance(reloj, RelojControlable) else None
-    return crear_aplicacion(configuracion.cors_origen, reloj_demo)
+    return crear_aplicacion(
+        configuracion.cors_origen,
+        reloj_demo,
+        reservar_boletas=crear_reservar_boletas(configuracion, reloj),
+    )

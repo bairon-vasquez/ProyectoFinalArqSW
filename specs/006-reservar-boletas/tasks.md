@@ -85,7 +85,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Composición
 
-- [ ] T-06-15 Conectar `ConsultaSIA` según `SIA` y entregar `ServicioReservarBoletas` a la API
+- [x] T-06-15 Conectar `ConsultaSIA` según `SIA` y entregar `ServicioReservarBoletas` a la API
       Archivos: src/backend/arranque.py
       Escenarios: CU06-E01, E06
       Depende de: T-06-08, T-06-12, T-06-13, TEC-02
