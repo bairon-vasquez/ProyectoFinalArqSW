@@ -13,18 +13,21 @@ from adaptadores.entrada.api.rutas_demo import crear_rutas_demo
 from adaptadores.salida.reloj.reloj_controlable import RelojControlable
 from nucleo.puertos.entrada.pagar_reserva import PagarReserva
 from nucleo.puertos.entrada.registrar_evento import RegistrarEvento
+from nucleo.puertos.entrada.reservar_boletas import ReservarBoletas
 
 
 def crear_aplicacion(
     cors_origen: str,
     reloj_demo: RelojControlable | None = None,
     pagar_reserva: PagarReserva | None = None,
+    reservar_boletas: ReservarBoletas | None = None,
     registrar_evento: RegistrarEvento | None = None,
 ) -> FastAPI:
     """Crea la API y permite las llamadas del navegador solo desde cors_origen.
 
     Las rutas de demostración solo se registran si se entrega reloj_demo (ADR-007), y las del
-    pago y el registro de eventos si se entrega el servicio que implementa su puerto.
+    pago y el registro de eventos si se entrega el servicio que implementa su puerto. El
+    servicio de ReservarBoletas ya se recibe; su ruta la registra T-06-18.
     """
     aplicacion = FastAPI(title="Boletería de eventos culturales")
     registrar_errores(aplicacion)

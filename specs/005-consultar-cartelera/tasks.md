@@ -6,17 +6,17 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: puertos y aplicación
 
-- [ ] T-05-01 Puerto de entrada `ConsultarCartelera` con sus DTO
+- [x] T-05-01 Puerto de entrada `ConsultarCartelera` con sus DTO
       Archivos: src/backend/nucleo/puertos/entrada/consultar_cartelera.py
       Escenarios: CU05-E01, E07, E09
       Depende de: TEC-01
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-05-02 Métodos de repositorio: leer los eventos publicados y `contar_boletas_ocupadas(localidad_ids, ahora)` (compartido con T-06-06: lo crea la tarea que se haga primero)
+- [x] T-05-02 Métodos de repositorio: leer los eventos publicados y `contar_boletas_ocupadas(localidad_ids, ahora)` (compartido con T-06-06: lo crea la tarea que se haga primero)
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU05-E01 a E06
       Depende de: TEC-01, TEC-04
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-05-03 Servicio `ServicioConsultarCartelera`: hora del Reloj, eventos con venta abierta, cupo y orden
+- [x] T-05-03 Servicio `ServicioConsultarCartelera`: hora del Reloj, eventos con venta abierta, cupo y orden
       Archivos: src/backend/nucleo/aplicacion/consultar_cartelera.py
       Escenarios: CU05-E01 a E09
       Depende de: T-05-01, T-05-02, T-06-02 (`venta_abierta` y `cupo_disponible`), TEC-03, CU-03
