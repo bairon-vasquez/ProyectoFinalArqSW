@@ -24,7 +24,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptador de salida
 
-- [ ] T-05-04 Repositorios: eventos publicados y conteos de cupo con la hora recibida, sin bloqueos
+- [x] T-05-04 Repositorios: eventos publicados y conteos de cupo con la hora recibida, sin bloqueos
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py
       Escenarios: CU05-E01 a E06
       Depende de: T-05-02, TEC-04
@@ -32,12 +32,12 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptador de entrada
 
-- [ ] T-05-05 Esquemas de respuesta de la cartelera
+- [x] T-05-05 Esquemas de respuesta de la cartelera
       Archivos: src/backend/adaptadores/entrada/api/esquemas.py
       Escenarios: CU05-E01, E06, E07
       Depende de: T-05-01, TEC-05
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-05-06 Endpoint de cartelera
+- [x] T-05-06 Endpoint de cartelera
       Archivos: src/backend/adaptadores/entrada/api/rutas_comprador.py
       Escenarios: CU05-E01, E07, E09
       Depende de: T-05-01, T-05-05, TEC-05

@@ -8,6 +8,7 @@ from pydantic import BaseModel, StringConstraints
 
 from nucleo.dominio.evento import EstadoEvento
 from nucleo.dominio.pago import EstadoPago
+from nucleo.puertos.entrada.consultar_cartelera import EventoEnCartelera
 from nucleo.puertos.entrada.pagar_reserva import ResultadoPagarReserva, SolicitudPagarReserva
 from nucleo.puertos.entrada.registrar_evento import (
     DatosLocalidad,
@@ -129,4 +130,29 @@ class EsquemaEventoRegistrado(BaseModel):
 
     @classmethod
     def desde_dto(cls, evento: EventoRegistrado) -> Self:
+        return cls.model_validate(asdict(evento))
+
+
+# --- CU-05 Consultar cartelera ---
+
+
+class EsquemaLocalidadEnCartelera(BaseModel):
+    """El id es el localidad_id con el que se reserva (CU-06)."""
+
+    id: int
+    nombre: str
+    precio: int
+    cupo_disponible: int
+
+
+class EsquemaEventoEnCartelera(BaseModel):
+    id: int
+    nombre: str
+    fecha: date
+    hora_inicio: time
+    lugar: str
+    localidades: list[EsquemaLocalidadEnCartelera]
+
+    @classmethod
+    def desde_dto(cls, evento: EventoEnCartelera) -> Self:
         return cls.model_validate(asdict(evento))
