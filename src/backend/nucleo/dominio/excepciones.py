@@ -41,3 +41,22 @@ class SIANoDisponible(ErrorDeDominio):
 
 class DocumentoNoEncontrado(ErrorDeDominio):
     """El SIA no encontró el documento. Tarifa general con aviso (S-05, CU06-E07)."""
+
+
+# --- CU-07 Pagar reserva (plan de CU-07, tabla de errores; VentaCerrada es la de CU-06) ---
+
+
+class ReservaNoEncontrada(ErrorDeDominio):
+    """La reserva que se quiere pagar no existe (CU07-E11)."""
+
+
+class ReservaVencida(ErrorDeDominio):
+    """La reserva venció: pasaron sus 10 minutos (RN-05, CU07-E06, E07)."""
+
+
+class PagoPendiente(ErrorDeDominio):
+    """La reserva tiene un pago iniciado o pendiente; hay que esperar su respuesta (RN-06)."""
+
+
+class ReservaYaPagada(ErrorDeDominio):
+    """La reserva ya tiene un pago aprobado (RN-06, CU07-E10)."""

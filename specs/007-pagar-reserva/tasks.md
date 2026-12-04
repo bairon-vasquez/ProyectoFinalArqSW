@@ -16,7 +16,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU07-E01, E10
       Depende de: T-06-03 (crea `Reserva`)
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-07-03 Excepciones de dominio del pago (`ReservaNoEncontrada`, `ReservaVencida`, `PagoPendiente`, `ReservaYaPagada`; `VentaCerrada` viene de T-06-04)
+- [x] T-07-03 Excepciones de dominio del pago (`ReservaNoEncontrada`, `ReservaVencida`, `PagoPendiente`, `ReservaYaPagada`; `VentaCerrada` viene de T-06-04)
       Archivos: src/backend/nucleo/dominio/excepciones.py
       Escenarios: CU07-E05 a E11
       Depende de: TEC-01, T-06-04
