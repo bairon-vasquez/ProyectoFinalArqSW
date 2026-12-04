@@ -16,7 +16,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU06-E12, E15, E16
       Depende de: TEC-01, T-01-01 (crea `Evento` y `Localidad`)
       Responsable: Sergio Velásquez · Estimación: 1,5 h
-- [ ] T-06-03 Dominio `Reserva`: cantidad de 1 a 4, `vence_en`, `esta_vigente(ahora)`, `con_descuento` y monto con redondeo al peso
+- [x] T-06-03 Dominio `Reserva`: cantidad de 1 a 4, `vence_en`, `esta_vigente(ahora)`, `con_descuento` y monto con redondeo al peso
       Archivos: src/backend/nucleo/dominio/reserva.py
       Escenarios: CU06-E01, E02, E03, E04, E05, E08, E17, E18
       Depende de: T-06-01, T-06-02
