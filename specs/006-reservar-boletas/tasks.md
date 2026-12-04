@@ -11,7 +11,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU06-E02, E03, E04, E06, E07
       Depende de: TEC-01
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-06-02 `Localidad.cupo_disponible`, `Evento.venta_abierta(ahora)` y estado `PUBLICADO`
+- [x] T-06-02 `Localidad.cupo_disponible`, `Evento.venta_abierta(ahora)` y estado `PUBLICADO`
       Archivos: src/backend/nucleo/dominio/evento.py
       Escenarios: CU06-E12, E15, E16
       Depende de: TEC-01, T-01-01 (crea `Evento` y `Localidad`)
