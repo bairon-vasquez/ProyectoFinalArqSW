@@ -1,0 +1,134 @@
+"""Raíz de composición (ADR-005): lee la configuración y conecta cada puerto con su adaptador.
+
+Es el único módulo que lee las variables de entorno y que conoce las implementaciones.
+"""
+
+import os
+from collections.abc import Mapping
+from dataclasses import dataclass
+from pathlib import Path
+
+from adaptadores.salida.persistencia.unidad_trabajo import (
+    UnidadDeTrabajoSQLAlchemy,
+    crear_fabrica_sesiones,
+    crear_motor,
+)
+from adaptadores.salida.reloj.reloj_controlable import RelojControlable
+from adaptadores.salida.reloj.reloj_sistema import RelojSistema
+from nucleo.puertos.salida.consulta_sia import ConsultaSIA
+from nucleo.puertos.salida.pasarela_pago import PasarelaPago
+from nucleo.puertos.salida.reloj import Reloj
+from nucleo.puertos.salida.repositorios import UnidadDeTrabajo
+from nucleo.puertos.salida.servicio_mensajeria import ServicioMensajeria
+
+RUTA_ENV = Path(__file__).resolve().parents[2] / ".env"
+
+VARIABLES = ("PASARELA_PAGO", "MENSAJERIA", "SIA", "RELOJ", "DATABASE_URL", "CORS_ORIGEN")
+
+# DATABASE_URL y CORS_ORIGEN no tienen lista: solo se exige que existan.
+VALORES_VALIDOS: dict[str, tuple[str, ...]] = {
+    "PASARELA_PAGO": ("simulada_a", "simulada_b"),
+    "MENSAJERIA": ("consola", "archivo"),
+    "SIA": ("simulado",),
+    "RELOJ": ("sistema", "controlable"),
+}
+
+
+RELOJES: dict[str, type[Reloj]] = {"sistema": RelojSistema, "controlable": RelojControlable}
+
+
+class ErrorDeConfiguracion(Exception):
+    """Falta una variable o su valor no es válido: el backend no arranca."""
+
+
+@dataclass(frozen=True)
+class Configuracion:
+    pasarela_pago: str
+    mensajeria: str
+    sia: str
+    reloj: str
+    url_base_datos: str
+    cors_origen: str
+
+
+def leer_archivo_env(ruta: Path) -> dict[str, str]:
+    """Lee las líneas CLAVE=valor del archivo. Si no existe, no aporta variables."""
+    if not ruta.is_file():
+        return {}
+    variables: dict[str, str] = {}
+    for linea in ruta.read_text(encoding="utf-8-sig").splitlines():
+        clave, separador, valor = linea.strip().partition("=")
+        if separador and not clave.startswith("#"):
+            variables[clave.strip()] = _quitar_comillas(valor.strip())
+    return variables
+
+
+def _quitar_comillas(valor: str) -> str:
+    if len(valor) >= 2 and valor[0] == valor[-1] and valor[0] in "\"'":
+        return valor[1:-1]
+    return valor
+
+
+def _revisar_variable(nombre: str, valor: str) -> str | None:
+    """Devuelve el problema de la variable, o None si es válida."""
+    validos = VALORES_VALIDOS.get(nombre)
+    ayuda = f"Valores válidos: {', '.join(validos)}." if validos else "Ver .env.example."
+    if not valor:
+        return f"Falta la variable {nombre}. {ayuda}"
+    if validos and valor not in validos:
+        return f"La variable {nombre} tiene un valor no válido: '{valor}'. {ayuda}"
+    return None
+
+
+def validar_configuracion(variables: Mapping[str, str]) -> Configuracion:
+    """Valida las seis variables e informa todos los problemas a la vez."""
+    valores = {nombre: variables.get(nombre, "").strip() for nombre in VARIABLES}
+    problemas = [p for nombre, valor in valores.items() if (p := _revisar_variable(nombre, valor))]
+    if problemas:
+        raise ErrorDeConfiguracion("El backend no arranca:\n- " + "\n- ".join(problemas))
+    return Configuracion(
+        pasarela_pago=valores["PASARELA_PAGO"],
+        mensajeria=valores["MENSAJERIA"],
+        sia=valores["SIA"],
+        reloj=valores["RELOJ"],
+        url_base_datos=valores["DATABASE_URL"],
+        cors_origen=valores["CORS_ORIGEN"],
+    )
+
+
+def cargar_configuracion(
+    ruta_env: Path = RUTA_ENV, entorno: Mapping[str, str] = os.environ
+) -> Configuracion:
+    """Lee el .env y lo completa con el entorno del proceso, que tiene prioridad."""
+    return validar_configuracion({**leer_archivo_env(ruta_env), **entorno})
+
+
+def crear_pasarela_pago(configuracion: Configuracion) -> PasarelaPago:
+    tareas = {"simulada_a": "T-07-12", "simulada_b": "T-07-14"}
+    valor = configuracion.pasarela_pago
+    raise NotImplementedError(
+        f"PASARELA_PAGO={valor}: el adaptador lo crea la tarea {tareas[valor]}"
+    )
+
+
+def crear_servicio_mensajeria(configuracion: Configuracion) -> ServicioMensajeria:
+    raise NotImplementedError(
+        "MensajeriaConsola y MensajeriaArchivo llegan con CU-08; aún sin tarea"
+    )
+
+
+def crear_consulta_sia(configuracion: Configuracion) -> ConsultaSIA:
+    raise NotImplementedError(f"SIA={configuracion.sia}: el adaptador lo crea la tarea T-06-13")
+
+
+def crear_reloj(valor: str) -> Reloj:
+    """Crea el reloj que indica RELOJ. Se llama una sola vez: todos comparten esa instancia."""
+    if problema := _revisar_variable("RELOJ", valor):
+        raise ErrorDeConfiguracion(f"El backend no arranca:\n- {problema}")
+    return RELOJES[valor]()
+
+
+def crear_unidad_de_trabajo(configuracion: Configuracion) -> UnidadDeTrabajo:
+    """No abre ninguna conexión: la sesión se crea al entrar en el bloque `with`."""
+    motor = crear_motor(configuracion.url_base_datos)
+    return UnidadDeTrabajoSQLAlchemy(crear_fabrica_sesiones(motor))
