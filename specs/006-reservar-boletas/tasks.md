@@ -62,7 +62,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU06-E08
       Depende de: T-06-09
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-06-11 Mapeo dominio ↔ modelos de comprador y reserva
+- [x] T-06-11 Mapeo dominio ↔ modelos de comprador y reserva
       Archivos: src/backend/adaptadores/salida/persistencia/mapeadores.py
       Escenarios: CU06-E01
       Depende de: T-06-09
