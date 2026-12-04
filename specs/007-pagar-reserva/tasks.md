@@ -85,7 +85,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU07-E12
       Depende de: T-07-12
       Responsable: Bairon Vásquez · Estimación: 1 h
-- [ ] T-07-15 Archivo de respuestas de la pasarela B, con los mismos documentos que A
+- [x] T-07-15 Archivo de respuestas de la pasarela B, con los mismos documentos que A
       Archivos: src/backend/adaptadores/salida/pasarelas/ (archivo de respuestas de B)
       Escenarios: CU07-E12
       Depende de: T-07-13, T-07-14
