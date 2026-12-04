@@ -52,6 +52,13 @@ class RepositorioEventos(ABC):
     def listar_borradores(self) -> list[Evento]:
         """Eventos en estado BORRADOR, con sus localidades (CU-03, P-01)."""
 
+    @abstractmethod
+    def listar_publicados(self) -> list[Evento]:
+        """Eventos en estado PUBLICADO, con sus localidades, sin bloqueos (CU-05).
+
+        Incluye los que ya iniciaron: el servicio los descarta con venta_abierta(ahora).
+        """
+
 
 class RepositorioCompradores(ABC):
     """Compradores, identificados por documento (S-10)."""

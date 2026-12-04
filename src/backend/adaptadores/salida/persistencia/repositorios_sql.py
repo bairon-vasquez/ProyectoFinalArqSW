@@ -74,6 +74,9 @@ class RepositorioEventosSQL(RepositorioEventos):
     def listar_borradores(self) -> list[Evento]:
         raise NotImplementedError("T-03-02")
 
+    def listar_publicados(self) -> list[Evento]:
+        raise NotImplementedError("T-05-04")
+
 
 class RepositorioCompradoresSQL(RepositorioCompradores):
     """Compradores, identificados por documento (S-10)."""
