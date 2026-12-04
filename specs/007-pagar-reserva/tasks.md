@@ -103,7 +103,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU07-E05 a E11
       Depende de: T-07-03, TEC-05
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-07-18 Endpoint de pago
+- [x] T-07-18 Endpoint de pago
       Archivos: src/backend/adaptadores/entrada/api/rutas_comprador.py
       Escenarios: CU07-E01 a E11
       Depende de: T-07-06, T-07-16, T-07-17
