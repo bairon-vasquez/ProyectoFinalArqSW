@@ -1,13 +1,19 @@
 """Esquemas Pydantic de la API (ADR-002): el contrato HTTP, traducido a los DTO del núcleo."""
 
 from dataclasses import asdict
-from datetime import datetime
+from datetime import date, datetime, time
 from typing import Annotated, Self
 
 from pydantic import BaseModel, StringConstraints
 
+from nucleo.dominio.evento import EstadoEvento
 from nucleo.dominio.pago import EstadoPago
 from nucleo.puertos.entrada.pagar_reserva import ResultadoPagarReserva, SolicitudPagarReserva
+from nucleo.puertos.entrada.registrar_evento import (
+    DatosLocalidad,
+    EventoRegistrado,
+    SolicitudRegistrarEvento,
+)
 from nucleo.puertos.entrada.reservar_boletas import ReservaCreada, SolicitudReserva
 
 # Un dato en blanco cuenta como no escrito (CU06-E19).
@@ -78,3 +84,49 @@ class EsquemaReservaCreada(BaseModel):
     @classmethod
     def desde_dto(cls, reserva: ReservaCreada) -> Self:
         return cls.model_validate(asdict(reserva))
+
+
+# --- CU-01 Registrar evento ---
+
+
+class EsquemaLocalidad(BaseModel):
+    nombre: str
+    aforo: int
+    precio: int
+
+
+class EsquemaSolicitudEvento(BaseModel):
+    """Solo valida el formato: las invariantes del evento las exige el dominio (CU01-E04 a E10)."""
+
+    nombre: str
+    fecha: date
+    hora_inicio: time
+    lugar: str
+    localidades: list[EsquemaLocalidad]
+
+    def a_dto(self) -> SolicitudRegistrarEvento:
+        return SolicitudRegistrarEvento(
+            nombre=self.nombre,
+            fecha=self.fecha,
+            hora_inicio=self.hora_inicio,
+            lugar=self.lugar,
+            localidades=tuple(DatosLocalidad(**loc.model_dump()) for loc in self.localidades),
+        )
+
+
+class EsquemaLocalidadRegistrada(EsquemaLocalidad):
+    id: int
+
+
+class EsquemaEventoRegistrado(BaseModel):
+    id: int
+    nombre: str
+    fecha: date
+    hora_inicio: time
+    lugar: str
+    estado: EstadoEvento
+    localidades: list[EsquemaLocalidadRegistrada]
+
+    @classmethod
+    def desde_dto(cls, evento: EventoRegistrado) -> Self:
+        return cls.model_validate(asdict(evento))
