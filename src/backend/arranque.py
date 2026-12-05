@@ -3,6 +3,7 @@
 Es el único módulo que lee las variables de entorno y que conoce las implementaciones.
 """
 
+import logging
 import os
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
@@ -67,9 +68,15 @@ RUTA_ENV = Path(__file__).resolve().parents[2] / ".env"
 
 VARIABLES = ("PASARELA_PAGO", "MENSAJERIA", "SIA", "RELOJ", "DATABASE_URL", "CORS_ORIGEN")
 
+# Agregar una pasarela es agregar su importación y una línea aquí (ADR-005).
+PASARELAS: dict[str, type[PasarelaPago]] = {
+    "simulada_a": PasarelaSimuladaA,
+    "simulada_b": PasarelaSimuladaB,
+}
+
 # DATABASE_URL y CORS_ORIGEN no tienen lista: solo se exige que existan.
 VALORES_VALIDOS: dict[str, tuple[str, ...]] = {
-    "PASARELA_PAGO": ("simulada_a", "simulada_b"),
+    "PASARELA_PAGO": tuple(PASARELAS),
     "MENSAJERIA": ("consola", "archivo"),
     "SIA": ("simulado",),
     "RELOJ": ("sistema", "controlable"),
@@ -149,8 +156,7 @@ def cargar_configuracion(
 
 
 def crear_pasarela_pago(configuracion: Configuracion) -> PasarelaPago:
-    pasarelas = {"simulada_a": PasarelaSimuladaA, "simulada_b": PasarelaSimuladaB}
-    return pasarelas[configuracion.pasarela_pago]()
+    return PASARELAS[configuracion.pasarela_pago]()
 
 
 def crear_servicio_mensajeria(configuracion: Configuracion) -> ServicioMensajeria:
@@ -313,6 +319,7 @@ def crear_consultar_cartelera(configuracion: Configuracion, reloj: Reloj) -> Con
 
 def crear_app() -> FastAPI:
     """Punto de arranque de la API: uvicorn arranque:crear_app --factory --app-dir src/backend."""
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(message)s")
     configuracion = cargar_configuracion()
     reloj = crear_reloj(configuracion.reloj)
     reloj_demo = reloj if isinstance(reloj, RelojControlable) else None

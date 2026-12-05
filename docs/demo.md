@@ -103,6 +103,6 @@ Después se repiten los pasos 3 (levantar la base), 5 (migraciones) y 6 (datos) 
 
 ## Límites de esta demostración
 
-- La línea `Pasarela activa: …` que describe el ADR-005 no aparece en la consola con este arranque; la pasarela se reconoce por el prefijo de la referencia.
+- La pasarela activa se ve en la línea `Pasarela activa: …` de la consola al arrancar (ADR-005) y en el prefijo de la referencia.
 - La mensajería no se puede demostrar todavía: sus adaptadores no están implementados.
-- Se cambia entre dos pasarelas que ya existen. Agregar una nueva requiere un adaptador y cambios en `arranque.py`.
+- Se cambia entre dos pasarelas que ya existen. Agregar una nueva requiere un adaptador, su importación y una línea en `arranque.py`.
