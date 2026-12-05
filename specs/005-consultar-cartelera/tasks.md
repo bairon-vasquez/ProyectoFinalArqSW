@@ -66,7 +66,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Validación
 
-- [ ] T-05-10 Validar los escenarios y llenar `validacion.md`
+- [x] T-05-10 Validar los escenarios y llenar `validacion.md`
       Archivos: specs/005-consultar-cartelera/validacion.md
       Escenarios: CU05-E01 a E09
       Depende de: T-05-01 a T-05-09, TEC-07
