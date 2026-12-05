@@ -1,6 +1,7 @@
 """Evento y sus localidades (vista lógica; RN-01, RN-02, RN-11; plan de CU-01)."""
 
-from dataclasses import dataclass, field
+from collections.abc import Sequence
+from dataclasses import dataclass
 from datetime import date, datetime, time
 from enum import Enum
 
@@ -13,9 +14,13 @@ class EstadoEvento(Enum):
     CANCELADO = "cancelado"
 
 
-@dataclass
+@dataclass(frozen=True)
 class Localidad:
-    """Zona del escenario con aforo y precio propios, en COP enteros (RN-01, S-13)."""
+    """Zona del escenario con aforo y precio propios, en COP enteros (RN-01, S-13).
+
+    Es inmutable: para cambiarla se reemplaza por otra a través del Evento, que comprueba su
+    estado (RN-02).
+    """
 
     nombre: str
     aforo: int
@@ -39,9 +44,35 @@ class Evento:
     fecha: date
     hora_inicio: time
     lugar: str
-    localidades: list[Localidad] = field(default_factory=list)
+    localidades: Sequence[Localidad] = ()
     estado: EstadoEvento = EstadoEvento.BORRADOR
     id: int | None = None
+
+    def __post_init__(self) -> None:
+        self.localidades = tuple(self.localidades)
+
+    def agregar_localidad(self, localidad: Localidad) -> None:
+        """Agrega una localidad, solo en BORRADOR (RN-02, CU03-E04)."""
+        self._cambiar_localidades((*self.localidades, localidad))
+
+    def cambiar_localidad(self, nombre: str, nueva: Localidad) -> None:
+        """Reemplaza la localidad de ese nombre, solo en BORRADOR (RN-02, CU03-E04)."""
+        self._cambiar_localidades(
+            tuple(nueva if loc.nombre == nombre else loc for loc in self.localidades)
+        )
+
+    def quitar_localidad(self, nombre: str) -> None:
+        """Quita la localidad de ese nombre, solo en BORRADOR (RN-02)."""
+        self._cambiar_localidades(tuple(loc for loc in self.localidades if loc.nombre != nombre))
+
+    def _cambiar_localidades(self, localidades: tuple[Localidad, ...]) -> None:
+        self._exigir_borrador()
+        _validar_localidades(localidades)
+        self.localidades = localidades
+
+    def _exigir_borrador(self) -> None:
+        if self.estado is not EstadoEvento.BORRADOR:
+            raise EventoNoEnBorrador(f"El evento no está en borrador: está {self.estado.value}.")
 
     def inicio(self, ahora: datetime) -> datetime:
         """Fecha y hora de inicio en la misma zona horaria que `ahora` (S-14)."""
@@ -53,8 +84,7 @@ class Evento:
         `ahora` llega del puerto Reloj. Lanza EventoNoEnBorrador (CU03-E05, E06) o EventoInvalido
         si no tiene localidades o si su fecha y hora de inicio ya pasaron (CU03-E10, P-03).
         """
-        if self.estado is not EstadoEvento.BORRADOR:
-            raise EventoNoEnBorrador(f"El evento no está en borrador: está {self.estado.value}.")
+        self._exigir_borrador()
         if not self.localidades:
             raise EventoInvalido("El evento necesita al menos una localidad.")
         if self.inicio(ahora) <= ahora:
@@ -73,7 +103,7 @@ class Evento:
         fecha: date,
         hora_inicio: time,
         lugar: str,
-        localidades: list[Localidad],
+        localidades: Sequence[Localidad],
         ahora: datetime,
     ) -> "Evento":
         """Crea el evento en BORRADOR si cumple las invariantes del plan de CU-01.
@@ -82,7 +112,7 @@ class Evento:
         """
         _exigir_texto("nombre", nombre)
         _exigir_texto("lugar", lugar)
-        evento = cls(nombre, fecha, hora_inicio, lugar, list(localidades), EstadoEvento.BORRADOR)
+        evento = cls(nombre, fecha, hora_inicio, lugar, localidades, EstadoEvento.BORRADOR)
         if evento.inicio(ahora) <= ahora:
             raise EventoInvalido("La fecha y hora de inicio ya pasaron.")
         _validar_localidades(evento.localidades)
@@ -98,7 +128,7 @@ def _es_entero_positivo(valor: int) -> bool:
     return isinstance(valor, int) and not isinstance(valor, bool) and valor > 0
 
 
-def _validar_localidades(localidades: list[Localidad]) -> None:
+def _validar_localidades(localidades: Sequence[Localidad]) -> None:
     if not localidades:
         raise EventoInvalido("El evento necesita al menos una localidad.")
     nombres: set[str] = set()

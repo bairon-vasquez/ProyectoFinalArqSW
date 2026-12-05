@@ -1,13 +1,9 @@
 """Carga los datos de demostración: eventos ya publicados (T-00-10) y compradores de prueba para
 los resultados del pago (T-07-22) y los tipos de público del SIA (T-06-20). Parte de TEC-07.
 
-Supone una base vacía: no comprueba eventos duplicados, porque RepositorioEventos todavía no tiene
-consultas para eso, así que correrlo dos veces repite los eventos (los compradores no se repiten:
-se identifican por documento). Para repetir la carga hay que reiniciar la base:
-
-    docker compose down -v
-    docker compose up -d
-    alembic upgrade head
+Se puede ejecutar varias veces: un evento que ya está en borrador o publicado (mismo nombre y
+lugar) no se vuelve a crear, y los compradores se identifican por documento. Deja además un
+evento en borrador para publicarlo desde la administración (CU-03).
 
 Uso desde la raíz del repositorio, con el .env completo (PowerShell):
 
@@ -17,12 +13,12 @@ Uso desde la raíz del repositorio, con el .env completo (PowerShell):
 Alembic no lee el .env: DATABASE_URL debe estar además en el entorno al migrar.
 """
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from datetime import datetime, time, timedelta
 
 import arranque
 from nucleo.dominio.comprador import Comprador
-from nucleo.dominio.evento import EstadoEvento, Evento, Localidad
+from nucleo.dominio.evento import Evento, Localidad
 from nucleo.puertos.salida.repositorios import (
     RepositorioCompradores,
     RepositorioEventos,
@@ -64,6 +60,15 @@ EVENTOS_DEMO = (
 )
 
 
+BORRADOR_DEMO = EventoDemo(
+    "Recital de poesía",
+    75,
+    time(17, 0),
+    "Sala de lectura",
+    (("General", 60, 10_000),),
+)
+
+
 # Los documentos son los de respuestas_a.json y respuestas_b.json: de ellos depende el resultado
 # del pago con cualquiera de las dos pasarelas.
 COMPRADORES_PAGO = (
@@ -85,9 +90,9 @@ COMPRADORES_SIA = (
 COMPRADORES_DEMO = COMPRADORES_PAGO + COMPRADORES_SIA
 
 
-def crear_evento_publicado(demo: EventoDemo, ahora: datetime) -> Evento:
-    """Valida los datos con Evento.registrar y lo deja PUBLICADO (las fechas son futuras)."""
-    evento = Evento.registrar(
+def crear_borrador(demo: EventoDemo, ahora: datetime) -> Evento:
+    """Valida los datos con Evento.registrar, que deja el evento en BORRADOR."""
+    return Evento.registrar(
         nombre=demo.nombre,
         fecha=ahora.date() + timedelta(days=demo.dias_desde_hoy),
         hora_inicio=demo.hora_inicio,
@@ -95,11 +100,24 @@ def crear_evento_publicado(demo: EventoDemo, ahora: datetime) -> Evento:
         localidades=[Localidad(*datos) for datos in demo.localidades],
         ahora=ahora,
     )
-    return replace(evento, estado=EstadoEvento.PUBLICADO)
+
+
+def crear_evento_publicado(demo: EventoDemo, ahora: datetime) -> Evento:
+    """Publica el borrador con la regla del dominio (las fechas son futuras)."""
+    evento = crear_borrador(demo, ahora)
+    evento.publicar(ahora)
+    return evento
 
 
 def cargar_eventos(eventos: RepositorioEventos, ahora: datetime) -> list[Evento]:
-    return [eventos.agregar(crear_evento_publicado(demo, ahora)) for demo in EVENTOS_DEMO]
+    """Agrega los eventos de demostración que falten y devuelve solo los nuevos."""
+    existentes = {
+        (evento.nombre, evento.lugar)
+        for evento in (*eventos.listar_publicados(), *eventos.listar_borradores())
+    }
+    nuevos = [crear_evento_publicado(demo, ahora) for demo in EVENTOS_DEMO]
+    nuevos.append(crear_borrador(BORRADOR_DEMO, ahora))
+    return [eventos.agregar(e) for e in nuevos if (e.nombre, e.lugar) not in existentes]
 
 
 def cargar_compradores(compradores: RepositorioCompradores) -> list[Comprador]:

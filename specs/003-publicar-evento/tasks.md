@@ -10,7 +10,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea es un sub-issue
 
 | ID | Tarea | Responsable propuesto | Estimación | Iteración | Depende de | Escenarios |
 |---|---|---|---|---|---|---|
-| T-03-01 | `Evento.publicar(ahora)` con sus comprobaciones, las excepciones de dominio y el caso de uso `PublicarEvento` (publicar y listar borradores) | Sergio Velásquez | 0,5 h | 1 | TEC-01, TEC-03, T-01-01 | CU03-E01, E04 a E07, E09, E10 |
+| [x] T-03-01 | `Evento.publicar(ahora)` con sus comprobaciones, las excepciones de dominio y el caso de uso `PublicarEvento` (publicar y listar borradores) | Sergio Velásquez | 0,5 h | 1 | TEC-01, TEC-03, T-01-01 | CU03-E01, E04 a E07, E09, E10 |
 | [x] T-03-02 | Repositorio: obtener un evento por identificador, guardar su estado y listar los borradores | Mariana García | 0,5 h | 1 | TEC-04, T-01-02, T-03-01 | CU03-E01, E08, E09 |
 | [x] T-03-03 | Endpoints de publicación y de la lista de borradores, esquemas y traducción de errores a HTTP | Mariana García | 0,5 h | 1 | TEC-05, T-03-01 | CU03-E01, E05 a E07, E09, E10 |
 | [x] T-03-04 | Pantalla de borradores con la acción de publicar en `admin/` y cliente de la API | Bairon Vásquez | 0,75 h | 1 | TEC-06, T-01-04, T-03-03 | CU03-E01, E05, E09 |
