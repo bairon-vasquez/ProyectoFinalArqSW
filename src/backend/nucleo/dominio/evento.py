@@ -4,6 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date, datetime, time
 from enum import Enum
+from typing import Any
 
 from nucleo.dominio.excepciones import EventoInvalido, EventoNoEnBorrador
 
@@ -48,8 +49,14 @@ class Evento:
     estado: EstadoEvento = EstadoEvento.BORRADOR
     id: int | None = None
 
-    def __post_init__(self) -> None:
-        self.localidades = tuple(self.localidades)
+    def __setattr__(self, nombre: str, valor: Any) -> None:
+        """Las localidades se guardan como tupla y, fuera de BORRADOR, no se reemplazan (RN-02,
+        CU03-E04). La primera asignación es la del constructor, que admite cualquier estado."""
+        if nombre == "localidades":
+            if nombre in self.__dict__:
+                self._exigir_borrador()
+            valor = tuple(valor)
+        super().__setattr__(nombre, valor)
 
     def agregar_localidad(self, localidad: Localidad) -> None:
         """Agrega una localidad, solo en BORRADOR (RN-02, CU03-E04)."""
