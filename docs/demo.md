@@ -1,6 +1,6 @@
 # Guion de la demostración: cambiar de pasarela de pago sin tocar el código
 
-Objetivo OB-03 de [vision.md](vision.md): cambiar de pasarela no modifica el dominio ni los casos de uso. Se muestra pasando de `PASARELA_PAGO=simulada_a` a `simulada_b` editando solo el `.env` ([ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)).
+Objetivo OB-03 de la [visión](vision.md): cambiar de pasarela no modifica el dominio ni los casos de uso. Se muestra pasando de `PASARELA_PAGO=simulada_a` a `simulada_b` editando solo el `.env` ([ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)).
 
 Probado el 2026-12-04 sobre `main` en `aeca7bf`, en un clon limpio en Windows.
 
@@ -41,12 +41,10 @@ npm start
 2. En "Concierto de la orquesta universitaria", localidad "General", pulsar **Reservar**.
 3. Llenar el formulario y pulsar **Reservar**:
 
-   | Campo | Valor |
-   |---|---|
-   | Cantidad de boletas | 1 |
-   | Documento | 1000000001 |
-   | Correo | demo@example.com |
-   | Celular | 3000000001 |
+   - Cantidad de boletas: `1`
+   - Documento: `1000000001`
+   - Correo: `demo@example.com`
+   - Celular: `3000000001`
 
 4. Pulsar **Ir a pagar** y luego **Pagar**.
 
@@ -83,19 +81,15 @@ git diff --name-only HEAD -- src/backend/nucleo
 
 ## Opcional
 
-| Qué mostrar | Cómo | Resultado esperado |
-|---|---|---|
-| Pago rechazado | Paso 3 con el documento `1000000002` | `Pago rechazado: Fondos insuficientes` y aviso de que puede reintentar dentro del plazo |
-| Pago pendiente | Paso 3 con el documento `1000000003` | `Pago pendiente: espere la respuesta de la pasarela antes de pagar de nuevo.` |
-| Valor no válido | `PASARELA_PAGO=otra` y arrancar el backend | No arranca: `La variable PASARELA_PAGO tiene un valor no válido: 'otra'. Valores válidos: simulada_a, simulada_b.` Volver a un valor válido después |
+- **Pago rechazado:** repetir el paso 3 con el documento `1000000002`. Se ve `Pago rechazado: Fondos insuficientes` y el aviso de que puede reintentar dentro del plazo.
+- **Pago pendiente:** repetir el paso 3 con el documento `1000000003`. Se ve `Pago pendiente: espere la respuesta de la pasarela antes de pagar de nuevo.`
+- **Valor no válido:** poner `PASARELA_PAGO=otra` y arrancar el backend. No arranca y muestra `La variable PASARELA_PAGO tiene un valor no válido: 'otra'. Valores válidos: simulada_a, simulada_b.` Después hay que volver a un valor válido.
 
 ## Si algo falla
 
-| Síntoma | Causa y solución |
-|---|---|
-| `Máximo 4 boletas por evento: ya tienes 4 y pides 1.` | El documento llegó al máximo en ese evento: usar otro evento o [reiniciar los datos](#reiniciar-los-datos) |
-| Los eventos aparecen repetidos | El script de datos se ejecutó más de una vez: [reiniciar los datos](#reiniciar-los-datos) |
-| La referencia no cambia de `A-` a `B-` | El backend no se reinició después de editar el `.env`, o la terminal tiene definida la variable `PASARELA_PAGO`, que tiene prioridad sobre el archivo |
+- **`Máximo 4 boletas por evento: ya tienes 4 y pides 1.`** El documento llegó al máximo en ese evento: usar otro evento o [reiniciar los datos](#reiniciar-los-datos).
+- **Los eventos aparecen repetidos.** El script de datos se ejecutó más de una vez: [reiniciar los datos](#reiniciar-los-datos).
+- **La referencia no cambia de `A-` a `B-`.** El backend no se reinició después de editar el `.env`, o la terminal tiene definida la variable `PASARELA_PAGO`, que tiene prioridad sobre el archivo.
 
 ## Reiniciar los datos
 
