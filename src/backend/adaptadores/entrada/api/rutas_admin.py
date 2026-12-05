@@ -2,11 +2,12 @@
 entrega los servicios que los implementan.
 """
 
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Path, status
 
 from adaptadores.entrada.api.esquemas import (
+    ENTERO_MAXIMO,
     EsquemaError,
     EsquemaEventoPublicado,
     EsquemaEventoRegistrado,
@@ -60,7 +61,9 @@ def crear_rutas_publicacion(publicar_evento: PublicarEvento) -> APIRouter:
         return [EsquemaEventoPublicado.desde_dto(evento) for evento in borradores]
 
     @rutas.post("/eventos/{evento_id}/publicacion", responses=ERRORES_DE_LA_PUBLICACION)
-    def publicar(evento_id: int) -> EsquemaEventoPublicado:
+    def publicar(
+        evento_id: Annotated[int, Path(ge=1, le=ENTERO_MAXIMO)],
+    ) -> EsquemaEventoPublicado:
         """Publica un evento en borrador (CU-03)."""
         evento = publicar_evento.publicar(SolicitudPublicarEvento(evento_id))
         return EsquemaEventoPublicado.desde_dto(evento)

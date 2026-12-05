@@ -4,7 +4,7 @@ from dataclasses import asdict
 from datetime import date, datetime, time
 from typing import Annotated, Self
 
-from pydantic import BaseModel, StringConstraints
+from pydantic import BaseModel, Field, StringConstraints
 
 from nucleo.dominio.evento import EstadoEvento
 from nucleo.dominio.pago import EstadoPago
@@ -17,6 +17,10 @@ from nucleo.puertos.entrada.registrar_evento import (
     SolicitudRegistrarEvento,
 )
 from nucleo.puertos.entrada.reservar_boletas import ReservaCreada, SolicitudReserva
+
+# Los enteros se guardan como INTEGER de PostgreSQL: un valor mayor no cabe en la base.
+ENTERO_MAXIMO = 2_147_483_647
+Entero = Annotated[int, Field(ge=-ENTERO_MAXIMO, le=ENTERO_MAXIMO)]
 
 # Un dato en blanco cuenta como no escrito (CU06-E19).
 TextoObligatorio = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
@@ -33,7 +37,7 @@ class EsquemaError(BaseModel):
 
 
 class EsquemaSolicitudPagarReserva(BaseModel):
-    reserva_id: int
+    reserva_id: Entero
 
     def a_dto(self) -> SolicitudPagarReserva:
         return SolicitudPagarReserva(reserva_id=self.reserva_id)
@@ -63,8 +67,8 @@ class EsquemaResultadoPagarReserva(BaseModel):
 class EsquemaSolicitudReserva(BaseModel):
     """Solo valida el formato: la cantidad de 1 a 4 la exige el dominio (CU06-E08)."""
 
-    localidad_id: int
-    cantidad: int
+    localidad_id: Entero
+    cantidad: Entero
     documento: TextoObligatorio
     correo: TextoObligatorio
     celular: TextoObligatorio
@@ -93,8 +97,8 @@ class EsquemaReservaCreada(BaseModel):
 
 class EsquemaLocalidad(BaseModel):
     nombre: str
-    aforo: int
-    precio: int
+    aforo: Entero
+    precio: Entero
 
 
 class EsquemaSolicitudEvento(BaseModel):
