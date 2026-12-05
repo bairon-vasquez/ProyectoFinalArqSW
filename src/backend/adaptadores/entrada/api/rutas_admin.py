@@ -2,15 +2,17 @@
 entrega los servicios que los implementan.
 """
 
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, status
 
 from adaptadores.entrada.api.esquemas import (
     EsquemaError,
+    EsquemaEventoPublicado,
     EsquemaEventoRegistrado,
     EsquemaSolicitudEvento,
 )
+from nucleo.puertos.entrada.publicar_evento import PublicarEvento, SolicitudPublicarEvento
 from nucleo.puertos.entrada.registrar_evento import RegistrarEvento
 
 # Errores del registro para el contrato OpenAPI (plan de CU-01); los traduce errores.py.
@@ -19,6 +21,19 @@ ERRORES_DEL_REGISTRO: dict[int | str, dict[str, Any]] = {
         "model": EsquemaError,
         "description": "La solicitud no es válida o el evento no cumple una regla.",
     },
+}
+
+# Errores de la publicación para el contrato OpenAPI (plan de CU-03); los traduce errores.py.
+ERRORES_DE_LA_PUBLICACION: dict[int | str, dict[str, Any]] = {
+    404: {"model": EsquemaError, "description": "El evento no existe."},
+    409: {"model": EsquemaError, "description": "El evento no está en borrador."},
+    422: {
+        "model": EsquemaError,
+        "description": "La solicitud no es válida o la fecha y hora de inicio ya pasaron.",
+    },
+}
+ERRORES_DE_LA_LISTA: dict[int | str, dict[str, Any]] = {
+    422: {"model": EsquemaError, "description": "Falta estado=borrador o tiene otro valor."},
 }
 
 
@@ -30,5 +45,24 @@ def crear_rutas_admin(registrar_evento: RegistrarEvento) -> APIRouter:
         """Registra un evento en borrador con sus localidades (CU-01)."""
         evento = registrar_evento.registrar(solicitud.a_dto())
         return EsquemaEventoRegistrado.desde_dto(evento)
+
+    return rutas
+
+
+def crear_rutas_publicacion(publicar_evento: PublicarEvento) -> APIRouter:
+    rutas = APIRouter(tags=["administración"])
+
+    @rutas.get("/eventos", responses=ERRORES_DE_LA_LISTA)
+    def listar_borradores(estado: Literal["borrador"]) -> list[EsquemaEventoPublicado]:
+        """Lista los eventos en borrador para elegir cuál publicar (CU-03). estado solo filtra
+        la solicitud: es el único valor admitido."""
+        borradores = publicar_evento.listar_borradores()
+        return [EsquemaEventoPublicado.desde_dto(evento) for evento in borradores]
+
+    @rutas.post("/eventos/{evento_id}/publicacion", responses=ERRORES_DE_LA_PUBLICACION)
+    def publicar(evento_id: int) -> EsquemaEventoPublicado:
+        """Publica un evento en borrador (CU-03)."""
+        evento = publicar_evento.publicar(SolicitudPublicarEvento(evento_id))
+        return EsquemaEventoPublicado.desde_dto(evento)
 
     return rutas

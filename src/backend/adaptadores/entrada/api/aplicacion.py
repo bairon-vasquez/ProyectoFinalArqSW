@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from adaptadores.entrada.api.errores import registrar_errores
-from adaptadores.entrada.api.rutas_admin import crear_rutas_admin
+from adaptadores.entrada.api.rutas_admin import crear_rutas_admin, crear_rutas_publicacion
 from adaptadores.entrada.api.rutas_comprador import (
     crear_rutas_cartelera,
     crear_rutas_comprador,
@@ -17,6 +17,7 @@ from adaptadores.entrada.api.rutas_demo import crear_rutas_demo
 from adaptadores.salida.reloj.reloj_controlable import RelojControlable
 from nucleo.puertos.entrada.consultar_cartelera import ConsultarCartelera
 from nucleo.puertos.entrada.pagar_reserva import PagarReserva
+from nucleo.puertos.entrada.publicar_evento import PublicarEvento
 from nucleo.puertos.entrada.registrar_evento import RegistrarEvento
 from nucleo.puertos.entrada.reservar_boletas import ReservarBoletas
 
@@ -28,12 +29,13 @@ def crear_aplicacion(
     reservar_boletas: ReservarBoletas | None = None,
     registrar_evento: RegistrarEvento | None = None,
     consultar_cartelera: ConsultarCartelera | None = None,
+    publicar_evento: PublicarEvento | None = None,
 ) -> FastAPI:
     """Crea la API y permite las llamadas del navegador solo desde cors_origen.
 
     Las rutas de demostración solo se registran si se entrega reloj_demo (ADR-007), y las de la
-    cartelera, el pago, la reserva y el registro de eventos si se entrega el servicio que
-    implementa su puerto.
+    cartelera, el pago, la reserva, el registro y la publicación de eventos si se entrega el
+    servicio que implementa su puerto.
     """
     aplicacion = FastAPI(title="Boletería de eventos culturales")
     registrar_errores(aplicacion)
@@ -42,6 +44,8 @@ def crear_aplicacion(
     )
     if registrar_evento is not None:
         aplicacion.include_router(crear_rutas_admin(registrar_evento))
+    if publicar_evento is not None:
+        aplicacion.include_router(crear_rutas_publicacion(publicar_evento))
     if consultar_cartelera is not None:
         aplicacion.include_router(crear_rutas_cartelera(consultar_cartelera))
     if reservar_boletas is not None:

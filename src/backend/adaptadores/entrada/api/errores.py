@@ -18,6 +18,8 @@ from nucleo.dominio.excepciones import (
     ErrorDeDominio,
     EventoInvalido,
     EventoNoDisponible,
+    EventoNoEnBorrador,
+    EventoNoEncontrado,
     LimiteBoletasExcedido,
     LocalidadNoEncontrada,
     PagoPendiente,
@@ -32,6 +34,9 @@ from nucleo.dominio.excepciones import (
 CODIGOS_HTTP: dict[type[ErrorDeDominio], int] = {
     # CU-01 Registrar evento (422: propuesta de su plan.md, aprobada).
     EventoInvalido: 422,
+    # CU-03 Publicar evento (su fecha ya pasada es el EventoInvalido de arriba).
+    EventoNoEncontrado: 404,
+    EventoNoEnBorrador: 409,
     # CU-06 Reservar boletas (VentaCerrada está abajo, compartida con CU-07).
     LocalidadNoEncontrada: 404,
     EventoNoDisponible: 409,

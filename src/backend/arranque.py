@@ -29,6 +29,7 @@ from adaptadores.salida.reloj.reloj_sistema import RelojSistema
 from adaptadores.salida.sia.sia_simulado import SIASimulado
 from nucleo.aplicacion.consultar_cartelera import ServicioConsultarCartelera
 from nucleo.aplicacion.pagar_reserva import ServicioPagarReserva
+from nucleo.aplicacion.publicar_evento import ServicioPublicarEvento
 from nucleo.aplicacion.registrar_evento import ServicioRegistrarEvento
 from nucleo.aplicacion.reservar_boletas import ServicioReservarBoletas
 from nucleo.puertos.entrada.consultar_cartelera import ConsultarCartelera, EventoEnCartelera
@@ -36,6 +37,11 @@ from nucleo.puertos.entrada.pagar_reserva import (
     PagarReserva,
     ResultadoPagarReserva,
     SolicitudPagarReserva,
+)
+from nucleo.puertos.entrada.publicar_evento import (
+    EventoPublicado,
+    PublicarEvento,
+    SolicitudPublicarEvento,
 )
 from nucleo.puertos.entrada.registrar_evento import (
     EventoRegistrado,
@@ -233,6 +239,30 @@ def crear_registrar_evento(configuracion: Configuracion, reloj: Reloj) -> Regist
     return RegistrarEventoPorPeticion(crear_servicio)
 
 
+class PublicarEventoPorSolicitud(PublicarEvento):
+    """Usa un servicio nuevo en cada llamada, por la misma razón que ReservarBoletasPorSolicitud."""
+
+    def __init__(self, crear_servicio: Callable[[], PublicarEvento]) -> None:
+        self._crear_servicio = crear_servicio
+
+    def publicar(self, solicitud: SolicitudPublicarEvento) -> EventoPublicado:
+        return self._crear_servicio().publicar(solicitud)
+
+    def listar_borradores(self) -> tuple[EventoPublicado, ...]:
+        return self._crear_servicio().listar_borradores()
+
+
+def crear_publicar_evento(configuracion: Configuracion, reloj: Reloj) -> PublicarEvento:
+    """El motor y el reloj se comparten; la unidad de trabajo y sus repositorios no."""
+    sesiones = crear_fabrica_sesiones(crear_motor(configuracion.url_base_datos))
+
+    def crear_servicio() -> PublicarEvento:
+        unidad = UnidadDeTrabajoSQLAlchemy(sesiones)
+        return ServicioPublicarEvento(unidad, RepositorioEventosSQL(unidad), reloj)
+
+    return PublicarEventoPorSolicitud(crear_servicio)
+
+
 class PagarReservaPorSolicitud(PagarReserva):
     """Usa un servicio nuevo en cada llamada, por la misma razón que ReservarBoletasPorSolicitud."""
 
@@ -293,4 +323,5 @@ def crear_app() -> FastAPI:
         reservar_boletas=crear_reservar_boletas(configuracion, reloj),
         registrar_evento=crear_registrar_evento(configuracion, reloj),
         consultar_cartelera=crear_consultar_cartelera(configuracion, reloj),
+        publicar_evento=crear_publicar_evento(configuracion, reloj),
     )

@@ -10,6 +10,7 @@ from nucleo.dominio.evento import EstadoEvento
 from nucleo.dominio.pago import EstadoPago
 from nucleo.puertos.entrada.consultar_cartelera import EventoEnCartelera
 from nucleo.puertos.entrada.pagar_reserva import ResultadoPagarReserva, SolicitudPagarReserva
+from nucleo.puertos.entrada.publicar_evento import EventoPublicado
 from nucleo.puertos.entrada.registrar_evento import (
     DatosLocalidad,
     EventoRegistrado,
@@ -130,6 +131,25 @@ class EsquemaEventoRegistrado(BaseModel):
 
     @classmethod
     def desde_dto(cls, evento: EventoRegistrado) -> Self:
+        return cls.model_validate(asdict(evento))
+
+
+# --- CU-03 Publicar evento ---
+
+
+class EsquemaEventoPublicado(BaseModel):
+    """El evento publicado, y también cada elemento de la lista de borradores."""
+
+    id: int
+    nombre: str
+    fecha: date
+    hora_inicio: time
+    lugar: str
+    estado: EstadoEvento
+    localidades: list[EsquemaLocalidadRegistrada]
+
+    @classmethod
+    def desde_dto(cls, evento: EventoPublicado) -> Self:
         return cls.model_validate(asdict(evento))
 
 
