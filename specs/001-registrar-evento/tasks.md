@@ -13,7 +13,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea es un sub-issue
 | T-01-01 | Dominio `Evento` y `Localidad` con sus invariantes, excepción de validación y caso de uso `RegistrarEvento` | Sergio Velásquez | 0,75 h | 1 | TEC-01, TEC-03 | CU01-E01, E02, E04 a E08, E10 |
 | [x] T-01-02 | Persistencia: modelos, mapeadores, repositorio y migración de evento y localidad, con guardado en una unidad de trabajo | Mariana García | 1 h | 1 | TEC-04, T-01-01 | CU01-E01, E06, E09 |
 | [x] T-01-03 | Endpoint de registro, esquemas de entrada y salida, y traducción del error de validación a HTTP | Mariana García | 0,75 h | 1 | TEC-05, T-01-01 | CU01-E01, E04 a E08, E10 |
-| T-01-04 | Formulario de registro en `admin/` con localidades dinámicas y cliente de la API | Bairon Vásquez | 1 h | 1 | TEC-06, T-01-03 | CU01-E01, E02, E04 |
+| [x] T-01-04 | Formulario de registro en `admin/` con localidades dinámicas y cliente de la API | Bairon Vásquez | 1 h | 1 | TEC-06, T-01-03 | CU01-E01, E02, E04 |
 | T-01-05 | Validar los escenarios y llenar `validacion.md` | Mariana García | 0,5 h | 1 | T-01-01 a T-01-04, TEC-07 | CU01-E01 a E10 |
 
 **Total: 4 h** (la propuesta inicial era de 8 h), frente a 6 h en `drivers.md`. Por persona: Sergio 0,75 h, Mariana 2,25 h, Bairon 1 h.

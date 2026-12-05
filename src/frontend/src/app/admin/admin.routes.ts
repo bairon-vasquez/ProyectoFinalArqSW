@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
 
-import { InicioAdmin } from './inicio-admin';
+import { RegistrarEvento } from './registrar-evento/registrar-evento';
 
-export const rutasAdmin: Routes = [{ path: '', component: InicioAdmin }];
+export const rutasAdmin: Routes = [{ path: '', component: RegistrarEvento }];
