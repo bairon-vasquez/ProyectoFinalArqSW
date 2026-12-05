@@ -1,0 +1,53 @@
+<main>
+  <h1>Eventos en borrador</h1>
+
+  @if (publicado(); as evento) {
+    <p role="status">Evento {{ evento.id }}, {{ evento.nombre }}: {{ evento.estado }}.</p>
+  }
+
+  @if (error(); as mensaje) {
+    <p role="alert">{{ mensaje }}</p>
+  }
+
+  @if (borradores(); as lista) {
+    @for (evento of lista; track evento.id) {
+      <section>
+        <h2>Evento {{ evento.id }}: {{ evento.nombre }}</h2>
+        <p>
+          {{
+            evento.fecha + 'T' + evento.hora_inicio
+              | date: 'dd/MM/yyyy, h:mm a' : undefined : 'es-CO'
+          }}
+          · {{ evento.lugar }}
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Localidad</th>
+              <th scope="col">Aforo</th>
+              <th scope="col">Precio</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (localidad of evento.localidades; track localidad.id) {
+              <tr>
+                <td>{{ localidad.nombre }}</td>
+                <td>{{ localidad.aforo }}</td>
+                <td>
+                  {{ localidad.precio | currency: 'COP' : 'symbol-narrow' : '1.0-0' : 'es-CO' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        <button type="button" [disabled]="publicando()" (click)="publicar(evento.id)">
+          Publicar evento {{ evento.id }}
+        </button>
+      </section>
+    } @empty {
+      <p role="status">No hay eventos en borrador.</p>
+    }
+  } @else if (!error()) {
+    <p>Cargando los borradores…</p>
+  }
+</main>

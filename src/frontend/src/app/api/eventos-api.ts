@@ -42,12 +42,28 @@ export interface EventoRegistrado {
   localidades: LocalidadRegistrada[];
 }
 
-/** Cliente de los eventos en la parte de administración: POST /eventos (CU-01). */
+/** EsquemaEventoPublicado en el OpenAPI: tiene la misma forma que el evento registrado. */
+export type EventoPublicado = EventoRegistrado;
+
+/** Cliente de los eventos en la parte de administración (CU-01 y CU-03). */
 @Injectable({ providedIn: 'root' })
 export class EventosApi {
   private readonly http = inject(HttpClient);
 
   registrar(solicitud: SolicitudEvento): Observable<EventoRegistrado> {
     return this.http.post<EventoRegistrado>(`${environment.urlApi}/eventos`, solicitud);
+  }
+
+  listarBorradores(): Observable<EventoPublicado[]> {
+    return this.http.get<EventoPublicado[]>(`${environment.urlApi}/eventos`, {
+      params: { estado: 'borrador' },
+    });
+  }
+
+  publicar(eventoId: number): Observable<EventoPublicado> {
+    return this.http.post<EventoPublicado>(
+      `${environment.urlApi}/eventos/${eventoId}/publicacion`,
+      null,
+    );
   }
 }
