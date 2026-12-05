@@ -26,6 +26,7 @@ Equipo **LasPalomas**. El detalle de las responsabilidades y la revisión cruzad
 | [docs/adr/](docs/adr/) | Decisiones de arquitectura (ADR) | En construcción |
 | `docs/vistas/` | Vistas 4+1 (lógica, procesos, desarrollo, física) | Pendiente |
 | `specs/` | Una carpeta por caso de uso: `spec.md`, `plan.md`, `tasks.md` y `validacion.md` | Pendiente |
+| [docs/demo.md](docs/demo.md) | Guion de la demostración del cambio de pasarela (OB-03) | Disponible |
 | [docs/equipo/](docs/equipo/) | Normas, roles, estándares, lista de verificación de revisión y backlog | Disponible |
 
 ## Requisitos previos
@@ -33,14 +34,15 @@ Equipo **LasPalomas**. El detalle de las responsabilidades y la revisión cruzad
 | Herramienta | Versión |
 |---|---|
 | Python | 3.12 |
-| Node.js | 22 LTS (22.12 o superior) |
-| Angular CLI | 21 (`npm install -g @angular/cli@21`) |
+| Node.js | 22 LTS (22.12 o superior), con npm |
 | Docker (con Docker Compose) | Versión reciente |
 | Git | Versión reciente |
 
+No hace falta instalar Angular CLI de forma global: se instala con las dependencias del frontend (paso 8).
+
 ## Instalación desde cero
 
-Los comandos que dependen de archivos que aún no existen están marcados con *(Se completa en la Iteración 1)*. No se inventan nombres de módulos ni de archivos hasta que existan.
+Los comandos se ejecutan desde la raíz del repositorio, salvo que se indique otra carpeta.
 
 ### 1. Clonar el repositorio
 
@@ -73,13 +75,42 @@ docker compose up -d
 
 La base queda en `localhost:5432` con un volumen persistente. Se fija PostgreSQL 17 (`postgres:17` en `docker-compose.yml`, ADR-004).
 
+La primera vez tarda unos segundos en estar lista. Repita este comando hasta que responda `accepting connections` antes de seguir:
+
+```bash
+docker compose exec postgres pg_isready -h localhost
+```
+
+#### Si ya tiene un PostgreSQL en el puerto 5432
+
+Docker puede levantar el contenedor sin avisar, pero las conexiones llegan al otro PostgreSQL y el paso 5 falla con un error de autenticación de contraseña. Publique la base en otro puerto sin cambiar archivos del repositorio:
+
+1. Cree el archivo `puerto.yml` en la carpeta que contiene el repositorio (fuera de él), con este contenido:
+
+   ```yaml
+   services:
+     postgres:
+       ports: !override
+         - "15432:5432"
+   ```
+
+2. En `.env`, cambie `localhost:5432` por `localhost:15432` en `DATABASE_URL`.
+3. Levante la base con los dos archivos, y use los mismos `-f` en los demás comandos `docker compose up` y `down`:
+
+   ```bash
+   docker compose -f docker-compose.yml -f ../puerto.yml up -d
+   ```
+
 ### 4. Crear el entorno virtual e instalar las dependencias del backend
+
+Compruebe primero la versión: `python --version` debe decir `Python 3.12`. Si muestra otra, use el ejecutable de Python 3.12 para crear el entorno.
 
 PowerShell:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 ```
 
 Bash (Linux o macOS):
@@ -87,36 +118,73 @@ Bash (Linux o macOS):
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+pip install -r requirements.txt
 ```
-
-Luego, instale las dependencias con `pip install -r <archivo de dependencias>`. *(Se completa en la Iteración 1: el archivo de dependencias aún no existe.)*
 
 ### 5. Aplicar las migraciones con Alembic
 
-`alembic upgrade head`, ejecutado desde la carpeta que contenga la configuración de Alembic. *(Se completa en la Iteración 1: la configuración y las migraciones aún no existen.)*
+Alembic no lee el `.env`: antes hay que poner `DATABASE_URL` en la terminal. Queda definida solo en esa terminal y, mientras exista, tiene prioridad sobre el `.env`.
+
+PowerShell:
+
+```powershell
+$env:DATABASE_URL = (Select-String -Path .env -Pattern '^DATABASE_URL=').Line.Substring(13)
+alembic upgrade head
+```
+
+Bash:
+
+```bash
+export DATABASE_URL="$(grep '^DATABASE_URL=' .env | cut -d= -f2-)"
+alembic upgrade head
+```
 
 ### 6. Cargar los datos de demostración
 
-`<comando del script de datos de demostración>`: carga un organizador, eventos con localidades, compradores de prueba y, en el SIA simulado, estudiantes y egresados. *(Se completa en la Iteración 1: el script va en `src/backend/scripts/` y aún no existe.)*
+PowerShell:
+
+```powershell
+$env:PYTHONPATH = "src/backend"
+python -m scripts.cargar_datos
+```
+
+Bash:
+
+```bash
+PYTHONPATH=src/backend python -m scripts.cargar_datos
+```
+
+Carga tres eventos publicados y ocho compradores de prueba, y muestra la lista al terminar. Los estudiantes y egresados del SIA simulado ya vienen en el archivo que indica `SIA_DATOS`.
+
+Ejecútelo una sola vez: si se repite, los eventos quedan duplicados. Para empezar de nuevo, borre la base (se pierden todos sus datos) y repita los pasos 3, 5 y 6:
+
+```bash
+docker compose down -v
+```
 
 ### 7. Ejecutar el backend (FastAPI con uvicorn)
 
-`uvicorn <módulo:aplicación> --reload`. *(Se completa en la Iteración 1: la aplicación aún no existe.)*
+Con el entorno virtual activado:
 
-La documentación interactiva de la API (OpenAPI) queda disponible mientras corre el backend.
+```bash
+uvicorn arranque:crear_app --factory --app-dir src/backend
+```
+
+La API queda en `http://localhost:8000` y su documentación interactiva (OpenAPI) en `http://localhost:8000/docs`.
 
 ### 8. Instalar y ejecutar el frontend (Angular)
 
-Desde la carpeta del proyecto Angular:
+En otra terminal:
 
 ```bash
-npm install
-ng serve
+cd src/frontend
+npm ci
+npm start
 ```
 
-*(Se completa en la Iteración 1: el proyecto Angular, en `src/frontend/`, aún no existe.)*
+Use `npm ci` y no `npm install`: con npm 10, `npm install` reescribe `package-lock.json` y el repositorio deja de estar limpio.
 
-El frontend se sirve en `http://localhost:4200`, el origen que permite `CORS_ORIGEN` en `.env`.
+La aplicación se sirve en `http://localhost:4200`, el origen que permite `CORS_ORIGEN` en `.env`. La cartelera está en `http://localhost:4200/comprador`.
 
 ## Configuración de adaptadores
 
@@ -134,7 +202,7 @@ La pasarela de pago, el servicio de mensajería, el SIA y el reloj se eligen con
 
 ### Demostración: cambiar la pasarela de pago sin tocar el código
 
-Requisitos: instalación completa (secciones 1 a 8).
+Requisitos: instalación completa (secciones 1 a 8). El guion paso a paso, con los datos y los resultados esperados, está en [docs/demo.md](docs/demo.md).
 
 1. Confirme que el repositorio está limpio:
 
@@ -146,7 +214,7 @@ Requisitos: instalación completa (secciones 1 a 8).
 
 2. En `.env` deje `PASARELA_PAGO=simulada_a` y ejecute el backend (paso 7 de la instalación).
 
-3. Haga un pago de demostración desde la interfaz y anote la pasarela que lo procesó. Al arrancar, el backend escribe en el registro la pasarela activa (por ejemplo, `Pasarela activa: simulada_a`) y la referencia del pago empieza por `A-` con `simulada_a` o por `B-` con `simulada_b` (ADR-005).
+3. Haga un pago de demostración desde la interfaz y anote la referencia que muestra: empieza por `A-` con `simulada_a` o por `B-` con `simulada_b` (ADR-005). La línea de registro `Pasarela activa: …` que describe el ADR-005 hoy no aparece en la consola al arrancar con el comando del paso 7.
 
 4. Detenga el backend, edite `.env` y cambie la línea:
 
@@ -171,7 +239,7 @@ Requisitos: instalación completa (secciones 1 a 8).
 
    El resultado debe estar vacío.
 
-El mismo procedimiento sirve para `MENSAJERIA` (`consola` o `archivo`) y para `RELOJ` (`sistema` o `controlable`).
+`RELOJ` se cambia igual: con `controlable`, el backend agrega la ruta `POST /demo/reloj/adelantar` (visible en `/docs`). `MENSAJERIA` acepta `consola` o `archivo`, pero todavía no produce ningún efecto: los adaptadores de mensajería aún no están implementados.
 
 ## Cómo contribuir
 
