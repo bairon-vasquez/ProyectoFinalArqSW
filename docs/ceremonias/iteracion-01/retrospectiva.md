@@ -1,95 +1,122 @@
 # Retrospectiva de la iteración 1
 
-Registra: Mariana García (planeación y calidad) · Equipo LasPalomas · Iteración 1, del 28/11 al 04/12/2026 · Estado: **borrador**, por revisar en equipo.
+Registra: Mariana García (planeación y calidad) · Equipo LasPalomas · Iteración 1, del 28/11 al 04/12/2026 · Actualizada el 05/12/2026 · Estado: **borrador**, por revisar en equipo.
 
-Fuentes: `git log` de `main` en `ebb5e17`, los pull requests integrados, los `validacion.md`, el tablero (consultado el 04/12/2026) y la [planeación](planeacion.md). Solo se registra lo que se puede comprobar allí. El uso de IA está en [USO_IA.md](../../USO_IA.md).
+Fuentes: `git log` de `main` en `b0a5476` (etiqueta `v0.1`), los pull requests integrados, los `validacion.md`, el tablero (consultado al cierre del 04/12/2026), la [planeación](planeacion.md) y las horas reales que declaró el equipo. El uso de IA está en [USO_IA.md](../../USO_IA.md).
 
 ## 1. Qué se entregó
 
 | Bloque | Tareas integradas en `main` | Horas estimadas integradas |
 |---|---|---|
 | Base técnica (T-00) | 10 de 10 | 4,5 h de 4,5 h |
-| CU-01 Registrar evento | 3 de 5 | 2,5 h de 4 h |
-| CU-03 Publicar evento | 1 de 5 | 0,5 h de 2,75 h |
+| CU-01 Registrar evento | 5 de 5 | 4 h de 4 h |
+| CU-03 Publicar evento | 5 de 5 | 2,75 h de 2,75 h |
 | CU-05 Consultar cartelera | 10 de 10 | 3,75 h de 3,75 h |
 | CU-06 Reservar boletas | 21 de 21 | 12 h de 12 h |
 | CU-07 Pagar reserva | 23 de 23 | 9,75 h de 9,75 h |
 | Verificación en cada PR (T-08) | 1 de 1 | 1 h de 1 h |
-| Entregables (E) | 2 de 6 | 0,75 h de 2,5 h |
+| Entregables (E) | 5 de 6 | 2 h de 2,5 h |
+| **Total** | **80 de 81** | **39,75 h de 40,25 h** |
 
-E-05 y E-06 se cuentan como pendientes hasta que se integre el pull request que las trae.
+E-05 se cuenta como pendiente: su primera versión entró con #169, pero el issue #99 sigue abierto. T-03-05 está integrada, pero en el tablero sigue "En Revisión" porque CU03-E06 no está validado (#45).
 
-| Validación | Resultado registrado | Estado del documento |
+| Validación | Resultado registrado | Pendiente |
 |---|---|---|
-| [CU-05](../../../specs/005-consultar-cartelera/validacion.md) | Los 9 escenarios cumplen; sin incumplimientos de arquitectura; 4 observaciones | Pendiente de revisión |
-| [CU-06](../../../specs/006-reservar-boletas/validacion.md) | Los 20 escenarios cumplen, incluida la concurrencia (10 solicitudes × 5 repeticiones) | Pendiente de revisión |
-| [CU-07](../../../specs/007-pagar-reserva/validacion.md) | Los 12 escenarios cumplen con las dos pasarelas; no cumplen dos puntos de arquitectura (H-01 a H-03) | Pendiente de revisión; el issue #70 sigue abierto |
-| [CU-01](../../../specs/001-registrar-evento/validacion.md) y [CU-03](../../../specs/003-publicar-evento/validacion.md) | Sin validar | Todas las filas en "Pendiente" |
+| [CU-01](../../../specs/001-registrar-evento/validacion.md) | Los 10 escenarios cumplen | El error 500 con un aforo fuera de rango (O-01) se corrigió en #178 y no se ha repetido en la validación |
+| [CU-03](../../../specs/003-publicar-evento/validacion.md) | 9 cumplen, tras revalidar E04; 1 no validado (E06) | E06 depende de CU-04; publicación simultánea (O-02) |
+| [CU-05](../../../specs/005-consultar-cartelera/validacion.md) | Los 9 escenarios cumplen | Ningún incumplimiento de arquitectura |
+| [CU-06](../../../specs/006-reservar-boletas/validacion.md) | Los 20 escenarios cumplen, incluida la concurrencia (10 solicitudes × 5 repeticiones) | |
+| [CU-07](../../../specs/007-pagar-reserva/validacion.md) | Los 12 escenarios cumplen con las dos pasarelas; H-01 y H-03 resueltos y H-02 aceptado (#180) | |
+
+En total, 60 de 61 escenarios cumplen y 1 no está validado. Los cinco documentos siguen en estado "pendiente de revisión".
 
 | Objetivo de la planeación | Estado en `main` |
 |---|---|
 | Núcleo, cartelera, reserva y pago con las dos pasarelas | Integrados y validados (tabla anterior) |
-| Evento: registrar y publicar | Parcial: `POST /eventos` y el caso de uso de publicar; sin pantalla de administración ni endpoint de publicación |
+| Evento: registrar y publicar | Hecho, con endpoints y pantallas de administración (#171, #173, #174) |
 | ADR-001 aceptado | Hecho (#77) |
 | Vistas y secuencias | Secuencias de CU-06 y CU-07 actualizadas (#161); `docs/vistas/` no tiene las vistas de procesos ni física |
 | Retrospectiva | Este documento |
-| Demostración y README desde cero (E-04) | Pendiente |
-| Acta de planeación de la iteración 2 (E-03) | Pendiente |
-| Etiqueta v0.1 | Pendiente: el repositorio no tiene etiquetas |
+| Demostración y README desde cero (E-04) | Hecho (#172, [guion de la demo](../../demo.md)) |
+| Acta de planeación de la iteración 2 (E-03) | Integrada (#177, #182), todavía en [borrador](../iteracion-02/planeacion.md) |
+| Etiqueta v0.1 | Creada |
 
 ## 2. Qué salió bien
 
-- Los 41 escenarios de CU-05, CU-06 y CU-07 quedaron registrados como cumplidos, con evidencia fechada.
-- La regla de dependencia se revisa sola en cada pull request (T-08-01, #135) y las tres validaciones la registran como cumplida.
+- Los cinco casos de uso de la iteración quedaron construidos y con validación registrada con evidencia fechada.
+- La regla de dependencia se revisa sola en cada pull request (T-08-01, #135).
 - La pasarela se cambia editando el `.env`, sin cambios en el código (CU07-E12).
 - El último cupo no se vende dos veces con solicitudes simultáneas (CU06-E13) y no se crean dos pagos activos (CU07-E09).
+- Los fallos que encontraron las validaciones se corrigieron y se volvieron a probar en CU-03 y CU-07 (#178 a #181).
+- El README se probó desde cero y `requirements.txt` fija `opentelemetry-api`.
 - El trabajo entró por pull requests, repartido entre los tres integrantes.
 
 ## 3. Qué no salió bien
 
+- El esfuerzo real (cerca de 66 h) superó las 40,25 h estimadas y la capacidad de 9,6 h (sección 4).
 - La carga superó la capacidad desde la planeación: 64 h de tareas de casos de uso frente a 9,6 h. Aun con las estimaciones ajustadas (40,25 h en total) es varias veces la capacidad.
-- La integración se concentró al final: de los 54 pull requests integrados, 41 entraron el 04/12 o el 05/12 (fechas UTC).
-- CU-01 y CU-03 quedaron incompletos, así que un organizador no puede publicar un evento desde el sistema; los datos publicados salen del script de demostración (observación O-03 de CU-05).
+- El trabajo se concentró en dos días: de los 68 pull requests integrados, 55 entraron el 04/12 (hora de Colombia).
 - Cambios en paralelo sobre `arranque.py` y `aplicacion.py` produjeron conflictos al integrar (#159 y #162).
-- El README no permite instalar ni arrancar desde cero.
-- `requirements.txt` no fija `opentelemetry-api`; con la versión 1.46.0 la API respondía 500.
-- `cargar_datos.py` repite los eventos si se ejecuta dos veces: T-00-10 está integrada, pero el issue #94 sigue abierto.
-- La arquitectura de CU-07 tiene hallazgos abiertos: el registro de la pasarela activa no se ve al arrancar (H-01) y agregar una pasarela toca más de una línea (H-02). H-03 (resumen en la pantalla de pago) se registró antes de integrar el formulario de reserva (#165) y falta volver a validarlo.
-- No se registraron horas reales. En el uso de IA, 16 PR con tareas no traen la línea y las 21 líneas que hay no dicen qué corrigió la persona.
+- Las validaciones encontraron fallos al final: CU03-E04, errores 500 con números fuera de rango y los hallazgos de CU-07.
+- Quedan abiertos CU03-E06, la publicación simultánea y el organizador en los datos de demostración (TEC-07, #24).
+- En el uso de IA, de los 68 pull requests integrados, 34 traen la línea USO_IA y ninguna dice qué corrigió la persona.
+- Las horas no se anotaron por tarea: solo se conocen por bloques de trabajo (sección 4).
 
 ## 4. Horas estimadas frente a reales
 
-Las estimadas son las ajustadas que tiene el tablero. **Las horas reales no están registradas** en el repositorio ni en el tablero; cada integrante debe anotarlas. Hasta entonces la comparación que pide el issue #99 no está completa.
+**Horas reales declaradas por el equipo.** Los tres trabajaron en el mismo horario, cada uno en tareas distintas, así que las horas del equipo son la suma de las tres personas. Son aproximadas: incluyen pausas cortas que no se midieron y el segundo día terminó cerca de la medianoche. No hay medición por tarea. Toda la iteración es una sola semana y el trabajo declarado es el de dos días.
 
-| Integrante | Estimadas | De tareas integradas | De tareas pendientes | Reales | Capacidad |
-|---|---|---|---|---|---|
-| Sergio Velásquez | 12,5 h | 12,5 h | 0 h | no registradas | 3,2 h |
-| Mariana García | 13 h | 10 h | 3 h | no registradas | 3,2 h |
-| Bairon Vásquez | 14,75 h | 12,25 h | 2,5 h | no registradas | 3,2 h |
-| **Equipo** | **40,25 h** | **34,75 h** | **5,5 h** | no registradas | **9,6 h** |
-
-## 5. Lo que pasa a la iteración 2
-
-**Propuesta, por confirmar el equipo.** En el tablero estas tareas siguen en la iteración 1; no se movieron.
-
-| Tarea | Qué es | Responsable | Estimación |
+| Día | Horario | Por persona | Equipo (3 personas) |
 |---|---|---|---|
-| T-01-04 (#39) | Crear el formulario de registro en `admin/` con localidades dinámicas y cliente de la API | Bairon Vásquez | 1 h |
-| T-01-05 (#40) | Validar los escenarios y llenar `validacion.md` | Mariana García | 0,5 h |
-| T-03-02 (#42) | Implementar el repositorio: obtener un evento por identificador, guardar su estado y listar los borradores | Mariana García | 0,5 h |
-| T-03-03 (#43) | Crear los endpoints de publicación y de la lista de borradores, esquemas y traducción de errores a HTTP | Mariana García | 0,5 h |
-| T-03-04 (#44) | Crear la pantalla de borradores con la acción de publicar en `admin/` y cliente de la API | Bairon Vásquez | 0,75 h |
-| T-03-05 (#45) | Validar los escenarios y llenar `validacion.md` | Mariana García | 0,5 h |
-| **Total** | | | **3,75 h** |
+| 03/12 | 5:00 p. m. a 3:00 a. m. | 10 h | 30 h |
+| 04/12 | 12:00 m. a cerca de las 12:00 a. m. | cerca de 12 h | cerca de 36 h |
+| **Total** | | **cerca de 22 h** | **cerca de 66 h** |
 
-También quedan abiertos E-03 y E-04, la revisión de los tres `validacion.md` y la etiqueta v0.1. CU-02, CU-04 y CU-08 a CU-12 ya estaban planeados para la iteración 2.
+**Reuniones:** no están incluidas. Fueron presenciales, antes de empezar a trabajar, y su duración queda **por confirmar**.
 
-## 6. Acciones propuestas
+**Comparación.** Las estimadas son las [horas ajustadas](../../equipo/capacidad-y-sub-issues.md) que tiene el tablero. La capacidad se calcula como (7 h disponibles − 3 h de reuniones) × 0,8. La diferencia es horas reales menos la otra cifra.
+
+| Integrante | Estimadas | De tareas integradas | Reales (aprox.) | Diferencia con las estimadas | Capacidad | Diferencia con la capacidad |
+|---|---|---|---|---|---|---|
+| Sergio Velásquez | 12,5 h | 12,5 h | 22 h | +9,5 h | 3,2 h | +18,8 h |
+| Mariana García | 13 h | 12,5 h | 22 h | +9 h | 3,2 h | +18,8 h |
+| Bairon Vásquez | 14,75 h | 14,75 h | 22 h | +7,25 h | 3,2 h | +18,8 h |
+| **Equipo** | **40,25 h** | **39,75 h** | **66 h** | **+25,75 h** | **9,6 h** | **+56,4 h** |
+
+- El equipo usó cerca de 1,6 veces las horas estimadas. Frente a las 39,75 h de tareas integradas, la diferencia es de +26,25 h.
+- Trabajó cerca de 6,9 veces la capacidad calculada y cerca de 3,1 veces las 7 h disponibles que declaró cada persona, sin contar las reuniones.
+- Como no hay horas por tarea, no se puede saber en cuáles estuvo la diferencia.
+
+## 5. Aprendizajes
+
+Los tres hallazgos de la validación de CU-03:
+
+| Hallazgo | Qué pasó | Estado al cierre | Aprendizaje propuesto |
+|---|---|---|---|
+| CU03-E04 no cumplía | El dominio dejaba cambiar las localidades de un evento publicado, aunque el plan daba la protección por hecha | Corregido en #178 y #179; revalidado en #181: cumple. `evento.estado` sigue siendo asignable desde el código | Probar en el dominio las protecciones que el plan da por hechas, incluida la reasignación |
+| Doble publicación simultánea (O-02) | Con 10 solicitudes sobre el mismo borrador, en 4 de 5 repeticiones 5 respondieron 200 y 5 respondieron 409; en la otra, 1 y 9. El estado final es `publicado` | **Abierto.** No se volvió a probar; la lectura para publicar no bloquea el evento. Corregirlo toca el orden de bloqueos del ADR-006 | Decidir la concurrencia en el plan de toda operación que cambie un estado |
+| Error 500 con un identificador enorme (O-03) | `POST /eventos/99999999999/publicacion` respondía 500 | Corregido en #178; revalidado en #181: responde 422 | Limitar en el contrato los números al rango de la base y probar los extremos |
+
+## 6. Lo que pasa a la iteración 2
+
+**Propuesta, por confirmar el equipo.** No quedan tareas de la iteración 1 por construir. Siguen abiertos:
+
+- CU03-E06, que se valida cuando exista CU-04 (#45).
+- La publicación simultánea (CU-03 O-02).
+- El organizador en los datos de demostración (TEC-07, #24).
+- Repetir en la validación de CU-01 el aforo fuera de rango (O-01).
+- La revisión de los cinco `validacion.md`.
+- Las vistas de procesos y física.
+
+Los casos de uso de la iteración 2 están en su [acta de planeación](../iteracion-02/planeacion.md).
+
+## 7. Acciones propuestas
 
 Por aprobar en equipo.
 
-1. Anotar las horas reales en cada pull request o en el tablero. *Responsable: cada integrante.*
-2. Incluir la línea USO_IA, con lo que corrigió la persona, en todas las descripciones de PR. *Responsable: cada autor.*
+1. Anotar las horas reales por tarea y persona, en cada pull request o en el tablero, y medir las reuniones. *Responsable: cada integrante.*
+2. Completar en la línea USO_IA lo que corrigió la persona. *Responsable: cada autor.*
 3. Integrar durante la semana y no solo al cierre. *Responsable: Equipo.*
-4. Fijar `opentelemetry-api` en `requirements.txt` y completar el README (E-04). *Responsable: Bairon Vásquez.*
-5. Revisar los tres `validacion.md` y decidir los hallazgos H-01 a H-03. *Responsable: Mariana García, con Sergio Velásquez.*
+4. Validar cada caso de uso apenas se integre, para corregir antes del cierre. *Responsable: Mariana García.*
+5. Decidir cómo se corrige la publicación simultánea. *Responsable: Sergio Velásquez, con Mariana García.*
+6. Revisar los cinco `validacion.md`. *Responsable: Equipo.*
