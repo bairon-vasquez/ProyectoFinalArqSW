@@ -22,10 +22,10 @@ Equipo **LasPalomas**. El detalle de las responsabilidades y la revisión cruzad
 | [docs/vision.md](docs/vision.md) | Objetivos de negocio, alcance, stakeholders, restricciones, supuestos y riesgos | Disponible |
 | [docs/drivers.md](docs/drivers.md) | Casos de uso, escenarios de calidad, restricciones, preocupaciones arquitectónicas y matriz de priorización | Disponible |
 | [docs/priorizacion.md](docs/priorizacion.md) | Decisiones sobre el orden del backlog | Disponible |
-| `docs/arquitectura.md` | Documento de arquitectura completo, con la deuda técnica aceptada | Pendiente |
+| [docs/arquitectura.md](docs/arquitectura.md) | Documento de arquitectura completo, con la deuda técnica aceptada | Disponible |
 | [docs/adr/](docs/adr/) | Decisiones de arquitectura (ADR) | En construcción |
-| `docs/vistas/` | Vistas 4+1 (lógica, procesos, desarrollo, física) | Pendiente |
-| `specs/` | Una carpeta por caso de uso: `spec.md`, `plan.md`, `tasks.md` y `validacion.md` | Pendiente |
+| [docs/vistas/](docs/vistas/) | Vistas 4+1: están la lógica, la de desarrollo y las secuencias de CU-06 y CU-07; faltan procesos y física | En construcción |
+| [specs/](specs/) | Una carpeta por caso de uso: `spec.md`, `plan.md`, `tasks.md` y `validacion.md` | CU-01, 03, 05, 06 y 07 |
 | [docs/demo.md](docs/demo.md) | Guion de la demostración del cambio de pasarela (OB-03) | Disponible |
 | [docs/equipo/](docs/equipo/) | Normas, roles, estándares, lista de verificación de revisión y backlog | Disponible |
 
@@ -154,9 +154,9 @@ Bash:
 PYTHONPATH=src/backend python -m scripts.cargar_datos
 ```
 
-Carga tres eventos publicados y ocho compradores de prueba, y muestra la lista al terminar. Los estudiantes y egresados del SIA simulado ya vienen en el archivo que indica `SIA_DATOS`.
+Carga tres eventos publicados, un evento en borrador y ocho compradores de prueba, y muestra lo que cargó. Los estudiantes y egresados del SIA simulado ya vienen en el archivo que indica `SIA_DATOS`.
 
-Ejecútelo una sola vez: si se repite, los eventos quedan duplicados. Para empezar de nuevo, borre la base (se pierden todos sus datos) y repita los pasos 3, 5 y 6:
+Se puede repetir: los eventos que ya están no se duplican. Para empezar de nuevo, borre la base (se pierden todos sus datos) y repita los pasos 3, 5 y 6:
 
 ```bash
 docker compose down -v
@@ -214,7 +214,7 @@ Requisitos: instalación completa (secciones 1 a 8). El guion paso a paso, con l
 
 2. En `.env` deje `PASARELA_PAGO=simulada_a` y ejecute el backend (paso 7 de la instalación).
 
-3. Haga un pago de demostración desde la interfaz y anote la referencia que muestra: empieza por `A-` con `simulada_a` o por `B-` con `simulada_b` (ADR-005). La línea de registro `Pasarela activa: …` que describe el ADR-005 hoy no aparece en la consola al arrancar con el comando del paso 7.
+3. Haga un pago de demostración desde la interfaz y anote la referencia que muestra: empieza por `A-` con `simulada_a` o por `B-` con `simulada_b` (ADR-005). Al arrancar, la consola muestra la línea `Pasarela activa: …` (ADR-005).
 
 4. Detenga el backend, edite `.env` y cambie la línea:
 
