@@ -38,7 +38,7 @@ De 61 escenarios, 60 cumplen y 1 no está validado. Los cinco documentos siguen 
 - **ADR-001 aceptado:** cumplido.
 - **Vistas y secuencias:** parcial. Faltan las vistas de procesos y física.
 - **Demostración:** el [guion](../../demo.md) está escrito y probado. Su presentación en la revisión la completa Mariana García.
-- **Retrospectiva:** escrita, en borrador. Las horas reales están en la sección 4.1 y se agregan a la retrospectiva con el PR #183.
+- **Retrospectiva:** escrita, en borrador. Las horas reales quedaron integradas con el PR #183 y se resumen en la sección 4.1.
 - **Acta de planeación de la iteración 2:** escrita, en borrador.
 - **Etiqueta v0.1:** cumplido.
 
@@ -60,7 +60,7 @@ El equipo usó cerca de 1,6 veces las horas estimadas y 6,9 veces la capacidad c
 - **CU-03 y su validación** (#25, #45): falta CU03-E06.
 - **Configuración de adaptadores** (TEC-02, #19): la mensajería no tiene adaptador. Llega con CU-08.
 - **Datos de demostración** (TEC-07, #24): no se carga un organizador. Depende de una decisión sobre el ADR-008.
-- **Retrospectiva** (#99): falta integrar las horas reales (PR #183).
+- **Retrospectiva** (#99): las horas reales ya están integradas (PR #183); el issue sigue abierto.
 - **Publicación simultánea:** varias solicitudes sobre el mismo borrador se responden como aceptadas (observación O-02 de CU-03).
 - **Aforo fuera de rango:** el error 500 se corrigió, pero la validación de CU-01 no se ha repetido.
 
@@ -76,7 +76,7 @@ Aprobados por el equipo.
 
 1. CU03-E06 (#25, #45), #19 y #24 pasan a la iteración 2 y se mueven en el tablero. *Responsable: Equipo.*
 2. Revisar los cinco `validacion.md`. *Responsable: el revisor que indica cada documento.*
-3. Anotar las horas reales. *Responsable: cada integrante.* Avance al 05/12: registradas por día (sección 4.1); faltan las de reuniones.
+3. Anotar las horas reales. *Responsable: cada integrante.* Avance al 05/12: registradas por día (sección 4.1 y [retrospectiva](retrospectiva.md)); faltan las de reuniones.
 
 ## Puntos de esta acta por completar
 
