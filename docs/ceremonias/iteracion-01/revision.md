@@ -38,13 +38,13 @@ De 61 escenarios, 60 cumplen y 1 no está validado. Los cinco documentos siguen 
 - **ADR-001 aceptado:** cumplido.
 - **Vistas y secuencias:** parcial. Faltan las vistas de procesos y física.
 - **Demostración:** el [guion](../../demo.md) está escrito y probado. Su presentación en la revisión la completa Mariana García.
-- **Retrospectiva:** escrita, en borrador. Las horas reales quedaron integradas con el PR #183 y se resumen en la sección 4.1.
+- **Retrospectiva:** escrita y aprobada. Las horas reales quedaron integradas con el PR #183 y se resumen en la sección 4.1.
 - **Acta de planeación de la iteración 2:** escrita, en borrador.
 - **Etiqueta v0.1:** cumplido.
 
 ### 4.1. Horas reales frente a estimadas
 
-Los tres integrantes trabajaron en el mismo horario, cada uno en tareas distintas: el 03/12 de 5:00 p. m. a 3:00 a. m. (10 h) y el 04/12 de 12:00 m. a cerca de las 12:00 a. m. (cerca de 12 h). Las horas son aproximadas, incluyen pausas cortas sin medir y no se anotaron por tarea. Las de reuniones no están incluidas y quedan **por confirmar**.
+Los tres integrantes trabajaron en el mismo horario, cada uno en tareas distintas: el 03/12 de 5:00 p. m. a 3:00 a. m. (10 h) y el 04/12 de 12:00 m. a cerca de las 12:00 a. m. (cerca de 12 h). Las horas son aproximadas, incluyen pausas cortas sin medir y no se anotaron por tarea. Aparte, cada día hubo una reunión presencial de 1 h para organizarse antes de empezar: 2 h por persona y 6 h de equipo, que no están en la tabla porque las estimadas no incluyen reuniones.
 
 | Integrante | Estimadas | Reales (aprox.) | Diferencia | Capacidad | Diferencia |
 |---|---|---|---|---|---|
@@ -76,7 +76,7 @@ Aprobados por el equipo.
 
 1. CU03-E06 (#25, #45), #19 y #24 pasan a la iteración 2 y se mueven en el tablero. *Responsable: Equipo.*
 2. Revisar los cinco `validacion.md`. *Responsable: el revisor que indica cada documento.*
-3. Anotar las horas reales. *Responsable: cada integrante.* Avance al 05/12: registradas por día (sección 4.1 y [retrospectiva](retrospectiva.md)); faltan las de reuniones.
+3. Anotar las horas reales. *Responsable: cada integrante.* Avance al 05/12: registradas por día (sección 4.1 y [retrospectiva](retrospectiva.md)); las reuniones sumaron 2 h por persona; falta el detalle por tarea.
 
 ## Puntos de esta acta por completar
 
