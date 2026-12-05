@@ -1,5 +1,5 @@
 """Carga los datos de demostración: eventos ya publicados (T-00-10) y compradores de prueba para
-los resultados del pago (T-07-22). Parte de TEC-07.
+los resultados del pago (T-07-22) y los tipos de público del SIA (T-06-20). Parte de TEC-07.
 
 Supone una base vacía: no comprueba eventos duplicados, porque RepositorioEventos todavía no tiene
 consultas para eso, así que correrlo dos veces repite los eventos (los compradores no se repiten:
@@ -66,11 +66,23 @@ EVENTOS_DEMO = (
 
 # Los documentos son los de respuestas_a.json y respuestas_b.json: de ellos depende el resultado
 # del pago con cualquiera de las dos pasarelas.
-COMPRADORES_DEMO = (
+COMPRADORES_PAGO = (
     Comprador("1000000001", "pago.aprobado@example.com", "3000000001"),  # aprobado
     Comprador("1000000002", "pago.rechazado@example.com", "3000000002"),  # rechazado
     Comprador("1000000003", "pago.pendiente@example.com", "3000000003"),  # pendiente
 )
+
+# Los documentos son los de sia.json: de ellos depende el tipo de público que responde el SIA
+# simulado al reservar (T-06-20).
+COMPRADORES_SIA = (
+    Comprador("2000000001", "estudiante@example.com", "3000000011"),  # estudiante
+    Comprador("2000000002", "egresado@example.com", "3000000012"),  # egresado
+    Comprador("2000000003", "estudiante.egresado@example.com", "3000000013"),  # ambos
+    Comprador("2000000004", "publico.general@example.com", "3000000014"),  # público general
+    Comprador("2000000005", "sin.respuesta@example.com", "3000000015"),  # el SIA no responde
+)
+
+COMPRADORES_DEMO = COMPRADORES_PAGO + COMPRADORES_SIA
 
 
 def crear_evento_publicado(demo: EventoDemo, ahora: datetime) -> Evento:

@@ -1,0 +1,55 @@
+<main>
+  <h1>Reservar boletas, localidad {{ localidadId || '' }}</h1>
+
+  @if (reserva(); as creada) {
+    <section role="status">
+      <p>Reserva {{ creada.reserva_id }} creada.</p>
+      @if (creada.aviso_tarifa_general) {
+        <p>No se pudo verificar su tipo de público: se aplicó la tarifa general.</p>
+      }
+      <dl>
+        <dt>Localidad</dt>
+        <dd>{{ creada.localidad_id }}</dd>
+        <dt>Cantidad</dt>
+        <dd>{{ creada.cantidad }}</dd>
+        <dt>Precio unitario</dt>
+        <dd>
+          {{ creada.precio_unitario | currency: 'COP' : 'symbol-narrow' : '1.0-0' : 'es-CO' }}
+        </dd>
+        <dt>Boleta con descuento</dt>
+        <dd>{{ creada.con_descuento ? 'Sí' : 'No' }}</dd>
+        <dt>Monto total</dt>
+        <dd>{{ creada.monto | currency: 'COP' : 'symbol-narrow' : '1.0-0' : 'es-CO' }}</dd>
+        <dt>La reserva vence</dt>
+        <dd>{{ creada.vence_en | date: 'dd/MM/yyyy, h:mm a' : undefined : 'es-CO' }}</dd>
+      </dl>
+      <button type="button" (click)="irAPagar(creada)">Ir a pagar</button>
+    </section>
+  } @else {
+    <form [formGroup]="formulario" (ngSubmit)="reservar()">
+      <p>
+        <label for="cantidad">Cantidad de boletas</label>
+        <input id="cantidad" type="number" formControlName="cantidad" />
+      </p>
+      <p>
+        <label for="documento">Documento</label>
+        <input id="documento" type="text" formControlName="documento" />
+      </p>
+      <p>
+        <label for="correo">Correo</label>
+        <input id="correo" type="email" formControlName="correo" autocomplete="email" />
+      </p>
+      <p>
+        <label for="celular">Celular</label>
+        <input id="celular" type="tel" formControlName="celular" autocomplete="tel" />
+      </p>
+      <button type="submit" [disabled]="enviando()">
+        {{ enviando() ? 'Reservando…' : 'Reservar' }}
+      </button>
+    </form>
+  }
+
+  @if (error(); as mensaje) {
+    <p role="alert">{{ mensaje }}</p>
+  }
+</main>
