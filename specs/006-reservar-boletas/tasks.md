@@ -124,7 +124,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Validación
 
-- [ ] T-06-21 Validar los escenarios, incluida la concurrencia, y llenar `validacion.md`
+- [x] T-06-21 Validar los escenarios, incluida la concurrencia, y llenar `validacion.md`
       Archivos: specs/006-reservar-boletas/validacion.md
       Escenarios: CU06-E01 a E20
       Depende de: T-06-01 a T-06-20
