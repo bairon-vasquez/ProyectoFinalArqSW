@@ -6,6 +6,8 @@ Spec: [spec.md](spec.md). Formato según la sección 7 de [estandares.md](../../
 
 **Resumen:** los 12 escenarios de la spec **cumplen** con `PASARELA_PAGO=simulada_a` y `simulada_b`. La validación arquitectónica encontró dos puntos que **no cumplen** (ADR-005 y una parte del plan); están en [Hallazgos](#hallazgos).
 
+**Revisión posterior (2026-12-04, `7befefc`):** H-01 y H-03 están resueltos y H-02 se aceptó. Ver [Revisión de los hallazgos](#revisión-de-los-hallazgos-2026-12-04-7befefc).
+
 ## Entorno y arranque
 
 - Windows 11, Python 3.12 en un entorno nuevo instalado desde `requirements.txt` (FastAPI 0.165.1, uvicorn 0.55.0, SQLAlchemy 2.1.9, Alembic 1.20.1, psycopg 3.3.9, opentelemetry-api 1.46.1), Node 22.14.0 y npm 11.12.1.
@@ -345,4 +347,131 @@ LLAMADA A LA PASARELA simulada_b reserva=7
 LLAMADA A LA PASARELA simulada_b reserva=8
 LLAMADA A LA PASARELA simulada_b reserva=10
 LLAMADA A LA PASARELA simulada_b reserva=11
+```
+
+## Revisión de los hallazgos (2026-12-04, `7befefc`)
+
+Revisa: Mariana García (gerente de calidad y proceso). Se repitieron **solo H-01, H-02 y H-03**, después de las correcciones del PR #178. La tabla de [Hallazgos](#hallazgos) y el resto del documento se conservan como se registraron sobre `a737f76`. No se corrigió código.
+
+**Entorno:** clon nuevo en una carpeta temporal; Windows 11, Python 3.12.5 con `requirements.txt` (FastAPI 0.165.1, uvicorn 0.55.0, SQLAlchemy 2.1.9, Alembic 1.20.1, psycopg 3.3.9, opentelemetry-api 1.46.1), Node 24.22.1. Pasos del [README](../../README.md#instalación-desde-cero), con PostgreSQL en un proyecto y un volumen nuevos (`-p t0723`) en el puerto 15432, porque el 5432 estaba ocupado. En `.env` solo se cambiaron las credenciales, el puerto de la base y, durante la revisión, `PASARELA_PAGO`; `RELOJ=sistema`. La pantalla se manejó con Edge sin ventana y un script temporal fuera del repositorio.
+
+| ID | Resultado | Obtenido frente a esperado | Evidencia (2026-12-04) |
+|---|---|---|---|
+| H-01 | **Resuelto** | Esperado: al arrancar se escribe `Pasarela activa: …`. Obtenido: con el comando del README la consola muestra `INFO: Pasarela activa: simulada_a` y, tras cambiar el `.env`, `simulada_b`; aparece una sola vez, también después de varios pagos | 21:07:10 y 21:07:37 en el [registro](#registro-de-la-revisión) |
+| H-02 | **Aceptado** (Mariana García, 2026-12-04) | `arranque.py` tiene ahora un solo registro `PASARELAS`, como el ejemplo del ADR-005, y los valores válidos salen de él: ya no hay que tocar `VALORES_VALIDOS` ni `crear_pasarela_pago`. Agregar una pasarela modifica **dos líneas** de `arranque.py`: la importación y la entrada del registro. El ADR-005 (procedimiento, paso 2, y consecuencias) y DT-03 dicen **una línea**. Se acepta la diferencia: la importación acompaña al registro explícito en `arranque.py`. Queda por ajustar la redacción del ADR-005 y DT-03. Ver [comparación](#h-02-comparación-con-el-adr-005-y-dt-03) | 21:07:46 a 21:08:01 |
+| H-03 | **Resuelto** | Esperado: la pantalla de pago muestra monto y vencimiento. Obtenido, recorriendo cartelera → Reservar → Ir a pagar: "Monto $ 30.000" y "La reserva vence 04/12/2026, 9:17 p. m.", iguales a la respuesta de `POST /reservas` y a la base; se mantienen al recargar y después de pagar, con los resultados aprobado, rechazado y pendiente. Si se abre la dirección de pago directamente, sin pasar por la reserva, dice "El resumen de la reserva no está disponible en esta pantalla." (consultar una reserva es CU-11, fuera de esta spec) | 21:07:13 a 21:07:45; reservas 1 a 4 |
+
+### H-02: comparación con el ADR-005 y DT-03
+
+| Punto | ADR-005 y DT-03 | Estado en `7befefc` |
+|---|---|---|
+| Registro por puerto en `arranque.py` | Diccionario `PASARELAS` | Cumple (`arranque.py:72-75`) |
+| Valor ausente o no registrado | No arranca y muestra los valores válidos | Cumple: con `simulada_c` sin registrar, código 1 y "Valores válidos: simulada_a, simulada_b." |
+| Líneas de `arranque.py` al agregar una pasarela | Una: la entrada del registro | Dos: importación (junto a `arranque.py:15-16`) y entrada; el comentario de `arranque.py:71` lo dice |
+| Núcleo | No se toca (EAC-01) | Cumple |
+
+Ensayo desechable, solo en el clon temporal: se creó `pasarela_simulada_c.py`, se agregaron las dos líneas y `PASARELA_PAGO=simulada_c`. La consola mostró `Pasarela activa: simulada_c`, un pago hecho desde la pantalla quedó aprobado con referencia `C-`, `git diff --numstat` dio 2 líneas agregadas en `arranque.py` y `git diff --name-only HEAD -- src/backend/nucleo` quedó vacío. Después se descartó el ensayo (`git status` limpio). `.env.example` y la tabla del README son documentación y no se cambiaron en el ensayo.
+
+### Registro de la revisión
+
+Se omiten las líneas de la traza con rutas del equipo. Las horas de `vence_en` en la base están en UTC.
+
+```text
+[2026-12-04 21:07:06] HEAD 7befefc Merge pull request #179 from bairon-vasquez/feature/T-03-01-bloquear-reasignacion
+[2026-12-04 21:07:07] git status --short = ""
+[2026-12-04 21:07:07] 
+--- H-01 y H-03 con simulada_a
+[2026-12-04 21:07:10] consola al arrancar (uvicorn arranque:crear_app --factory --app-dir src/backend):
+    INFO:     Pasarela activa: simulada_a
+    INFO:     SIA activo: simulado
+    INFO:     Started server process [36180]
+    INFO:     Waiting for application startup.
+    INFO:     Application startup complete.
+    INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2026-12-04 21:07:13] A aprobado cartelera -> Reservar, ruta /comprador/reservar/1
+[2026-12-04 21:07:14] A aprobado la pantalla pide POST /reservas {"localidad_id":1,"cantidad":1,"documento":"1000000001","correo":"demo@example.com","celular":"3000000001"} -> 201 {"reserva_id":1,"localidad_id":1,"cantidad":1,"precio_unitario":30000,"con_descuento":false,"monto":30000,"vence_en":"2026-12-04T21:17:13.989935-05:00","aviso_tarifa_general":false}
+[2026-12-04 21:07:14] A aprobado pantalla de reserva: Reservar boletas, localidad 1 | Reserva 1 creada. | Localidad | 1 | Cantidad | 1 | Precio unitario | $ 30.000 | Boleta con descuento | No | Monto total | $ 30.000 | La reserva vence | 04/12/2026, 9:17 p. m. | Ir a pagar
+[2026-12-04 21:07:16] A aprobado pantalla de pago, ruta /comprador/pagar/1: Pagar reserva 1 | Monto | $ 30.000 | La reserva vence | 04/12/2026, 9:17 p. m. | Pagar
+[2026-12-04 21:07:16] SQL: select id, monto, vence_en, estado from reserva where id = 1 => 1|30000|2026-12-05 02:17:13.989935+00|VIGENTE
+[2026-12-04 21:07:18] A aprobado tras recargar la página: Pagar reserva 1 | Monto | $ 30.000 | La reserva vence | 04/12/2026, 9:17 p. m. | Pagar
+[2026-12-04 21:07:20] A aprobado la pantalla pide POST /pagos {"reserva_id":1} -> 200 {"reserva_id":1,"estado":"aprobado","referencia":"A-581a275e…","motivo":null}
+[2026-12-04 21:07:20] A aprobado tras Pagar: Pagar reserva 1 | Monto | $ 30.000 | La reserva vence | 04/12/2026, 9:17 p. m. | Pagar | Pago aprobado. Referencia: A-581a275e…
+[2026-12-04 21:07:21] SQL: select r.estado, p.estado, p.monto, left(p.referencia, 10) from reserva r join pago p on p.reserva_id = r.id where r.id = 1 => CONFIRMADA|APROBADO|30000|A-581a275e
+[2026-12-04 21:07:22] A rechazado cartelera -> Reservar, ruta /comprador/reservar/1
+[2026-12-04 21:07:23] A rechazado la pantalla pide POST /reservas {"localidad_id":1,"cantidad":1,"documento":"1000000002","correo":"demo@example.com","celular":"3000000001"} -> 201 {"reserva_id":2,"localidad_id":1,"cantidad":1,"precio_unitario":30000,"con_descuento":false,"monto":30000,"vence_en":"2026-12-04T21:17:22.770831-05:00","aviso_tarifa_general":false}
+[2026-12-04 21:07:23] A rechazado pantalla de reserva: Reservar boletas, localidad 1 | Reserva 2 creada. | Localidad | 1 | Cantidad | 1 | Precio unitario | $ 30.000 | Boleta con descuento | No | Monto total | $ 30.000 | La reserva vence | 04/12/2026, 9:17 p. m. | Ir a pagar
+[2026-12-04 21:07:24] A rechazado pantalla de pago, ruta /comprador/pagar/2: Pagar reserva 2 | Monto | $ 30.000 | La reserva vence | 04/12/2026, 9:17 p. m. | Pagar
+[2026-12-04 21:07:25] SQL: select id, monto, vence_en, estado from reserva where id = 2 => 2|30000|2026-12-05 02:17:22.770831+00|VIGENTE
+[2026-12-04 21:07:27] A rechazado la pantalla pide POST /pagos {"reserva_id":2} -> 200 {"reserva_id":2,"estado":"rechazado","referencia":"A-8b0e0318…","motivo":"Fondos insuficientes"}
+[2026-12-04 21:07:27] A rechazado tras Pagar: Pagar reserva 2 | Monto | $ 30.000 | La reserva vence | 04/12/2026, 9:17 p. m. | Pagar | Pago rechazado: Fondos insuficientes | Puede intentar de nuevo dentro del plazo de la reserva.
+[2026-12-04 21:07:27] SQL: select r.estado, p.estado, p.monto, left(p.referencia, 10) from reserva r join pago p on p.reserva_id = r.id where r.id = 2 => VIGENTE|RECHAZADO|30000|A-8b0e0318
+[2026-12-04 21:07:28] A pendiente cartelera -> Reservar, ruta /comprador/reservar/1
+[2026-12-04 21:07:29] A pendiente la pantalla pide POST /reservas {"localidad_id":1,"cantidad":1,"documento":"1000000003","correo":"demo@example.com","celular":"3000000001"} -> 201 {"reserva_id":3,"localidad_id":1,"cantidad":1,"precio_unitario":30000,"con_descuento":false,"monto":30000,"vence_en":"2026-12-04T21:17:28.932147-05:00","aviso_tarifa_general":false}
+[2026-12-04 21:07:29] A pendiente pantalla de reserva: Reservar boletas, localidad 1 | Reserva 3 creada. | Localidad | 1 | Cantidad | 1 | Precio unitario | $ 30.000 | Boleta con descuento | No | Monto total | $ 30.000 | La reserva vence | 04/12/2026, 9:17 p. m. | Ir a pagar
+[2026-12-04 21:07:31] A pendiente pantalla de pago, ruta /comprador/pagar/3: Pagar reserva 3 | Monto | $ 30.000 | La reserva vence | 04/12/2026, 9:17 p. m. | Pagar
+[2026-12-04 21:07:31] SQL: select id, monto, vence_en, estado from reserva where id = 3 => 3|30000|2026-12-05 02:17:28.932147+00|VIGENTE
+[2026-12-04 21:07:33] A pendiente la pantalla pide POST /pagos {"reserva_id":3} -> 200 {"reserva_id":3,"estado":"pendiente","referencia":"A-a989fd9d…","motivo":null}
+[2026-12-04 21:07:33] A pendiente tras Pagar: Pagar reserva 3 | Monto | $ 30.000 | La reserva vence | 04/12/2026, 9:17 p. m. | Pagar | Pago pendiente: espere la respuesta de la pasarela antes de pagar de nuevo.
+[2026-12-04 21:07:33] SQL: select r.estado, p.estado, p.monto, left(p.referencia, 10) from reserva r join pago p on p.reserva_id = r.id where r.id = 3 => VIGENTE|PENDIENTE|30000|A-a989fd9d
+[2026-12-04 21:07:34] URL de pago abierta directamente (sin pasar por la reserva): Pagar reserva 1 | El resumen de la reserva no está disponible en esta pantalla. | Pagar
+[2026-12-04 21:07:34] consola tras los pagos, líneas con "Pasarela activa": ["INFO:     Pasarela activa: simulada_a"]
+[2026-12-04 21:07:35] API detenida
+[2026-12-04 21:07:35] 
+--- H-01 con simulada_b
+[2026-12-04 21:07:35] .env: PASARELA_PAGO=simulada_b
+[2026-12-04 21:07:37] consola al arrancar (uvicorn arranque:crear_app --factory --app-dir src/backend):
+    INFO:     Pasarela activa: simulada_b
+    INFO:     SIA activo: simulado
+    INFO:     Started server process [34636]
+    INFO:     Waiting for application startup.
+    INFO:     Application startup complete.
+    INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2026-12-04 21:07:39] B aprobado cartelera -> Reservar, ruta /comprador/reservar/1
+[2026-12-04 21:07:40] B aprobado la pantalla pide POST /reservas {"localidad_id":1,"cantidad":1,"documento":"1000000001","correo":"demo@example.com","celular":"3000000001"} -> 201 {"reserva_id":4,"localidad_id":1,"cantidad":1,"precio_unitario":30000,"con_descuento":false,"monto":30000,"vence_en":"2026-12-04T21:17:39.770866-05:00","aviso_tarifa_general":false}
+[2026-12-04 21:07:40] B aprobado pantalla de reserva: Reservar boletas, localidad 1 | Reserva 4 creada. | Localidad | 1 | Cantidad | 1 | Precio unitario | $ 30.000 | Boleta con descuento | No | Monto total | $ 30.000 | La reserva vence | 04/12/2026, 9:17 p. m. | Ir a pagar
+[2026-12-04 21:07:41] B aprobado pantalla de pago, ruta /comprador/pagar/4: Pagar reserva 4 | Monto | $ 30.000 | La reserva vence | 04/12/2026, 9:17 p. m. | Pagar
+[2026-12-04 21:07:43] SQL: select id, monto, vence_en, estado from reserva where id = 4 => 4|30000|2026-12-05 02:17:39.770866+00|VIGENTE
+[2026-12-04 21:07:45] B aprobado la pantalla pide POST /pagos {"reserva_id":4} -> 200 {"reserva_id":4,"estado":"aprobado","referencia":"B-699e1396…","motivo":null}
+[2026-12-04 21:07:45] B aprobado tras Pagar: Pagar reserva 4 | Monto | $ 30.000 | La reserva vence | 04/12/2026, 9:17 p. m. | Pagar | Pago aprobado. Referencia: B-699e1396…
+[2026-12-04 21:07:45] SQL: select r.estado, p.estado, p.monto, left(p.referencia, 10) from reserva r join pago p on p.reserva_id = r.id where r.id = 4 => CONFIRMADA|APROBADO|30000|B-699e1396
+[2026-12-04 21:07:46] API detenida
+[2026-12-04 21:07:46] git status --short = "" ; git diff --name-only HEAD = ""
+[2026-12-04 21:07:46] 
+--- H-02: valor no registrado
+[2026-12-04 21:07:46] .env: PASARELA_PAGO=simulada_c
+[2026-12-04 21:07:49] arranque con simulada_c sin registrar, código 1 
+    arranque.ErrorDeConfiguracion: El backend no arranca:
+    - La variable PASARELA_PAGO tiene un valor no válido: 'simulada_c'. Valores válidos: simulada_a, simulada_b.
+[2026-12-04 21:07:49] 
+--- H-02: ensayo desechable en el clon temporal: agregar simulada_c
+[2026-12-04 21:07:49] git diff de arranque.py:
+diff --git a/src/backend/arranque.py b/src/backend/arranque.py
+index 6972842..a43bc59 100644
+--- a/src/backend/arranque.py
++++ b/src/backend/arranque.py
+@@ -16,0 +17 @@ from adaptadores.salida.pasarelas.pasarela_simulada_b import PasarelaSimuladaB
++from adaptadores.salida.pasarelas.pasarela_simulada_c import PasarelaSimuladaC
+@@ -74,0 +76 @@ PASARELAS: dict[str, type[PasarelaPago]] = {
++    "simulada_c": PasarelaSimuladaC,
+[2026-12-04 21:07:49] git diff --numstat: 2	0	src/backend/arranque.py | sin seguimiento: src/backend/adaptadores/salida/pasarelas/pasarela_simulada_c.py
+[2026-12-04 21:07:52] consola al arrancar (uvicorn arranque:crear_app --factory --app-dir src/backend):
+    INFO:     Pasarela activa: simulada_c
+    INFO:     SIA activo: simulado
+    INFO:     Started server process [33944]
+    INFO:     Waiting for application startup.
+    INFO:     Application startup complete.
+    INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2026-12-04 21:07:54] C aprobado cartelera -> Reservar, ruta /comprador/reservar/1
+[2026-12-04 21:07:55] C aprobado la pantalla pide POST /reservas {"localidad_id":1,"cantidad":1,"documento":"1000000001","correo":"demo@example.com","celular":"3000000001"} -> 201 {"reserva_id":5,"localidad_id":1,"cantidad":1,"precio_unitario":30000,"con_descuento":false,"monto":30000,"vence_en":"2026-12-04T21:17:54.762019-05:00","aviso_tarifa_general":false}
+[2026-12-04 21:07:55] C aprobado pantalla de reserva: Reservar boletas, localidad 1 | Reserva 5 creada. | Localidad | 1 | Cantidad | 1 | Precio unitario | $ 30.000 | Boleta con descuento | No | Monto total | $ 30.000 | La reserva vence | 04/12/2026, 9:17 p. m. | Ir a pagar
+[2026-12-04 21:07:56] C aprobado pantalla de pago, ruta /comprador/pagar/5: Pagar reserva 5 | Monto | $ 30.000 | La reserva vence | 04/12/2026, 9:17 p. m. | Pagar
+[2026-12-04 21:07:58] SQL: select id, monto, vence_en, estado from reserva where id = 5 => 5|30000|2026-12-05 02:17:54.762019+00|VIGENTE
+[2026-12-04 21:08:00] C aprobado la pantalla pide POST /pagos {"reserva_id":5} -> 200 {"reserva_id":5,"estado":"aprobado","referencia":"C-8efa833d…","motivo":null}
+[2026-12-04 21:08:00] C aprobado tras Pagar: Pagar reserva 5 | Monto | $ 30.000 | La reserva vence | 04/12/2026, 9:17 p. m. | Pagar | Pago aprobado. Referencia: C-8efa833d…
+[2026-12-04 21:08:01] SQL: select r.estado, p.estado, p.monto, left(p.referencia, 10) from reserva r join pago p on p.reserva_id = r.id where r.id = 5 => CONFIRMADA|APROBADO|30000|C-8efa833d
+[2026-12-04 21:08:01] API detenida
+[2026-12-04 21:08:01] git diff --name-only HEAD -- src/backend/nucleo = ""
+[2026-12-04 21:08:01] .env: PASARELA_PAGO=simulada_a
+[2026-12-04 21:08:01] ensayo descartado; git status --short = ""
+[2026-12-04 21:08:01] errores de JavaScript: 0
 ```
