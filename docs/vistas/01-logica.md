@@ -21,6 +21,9 @@ classDiagram
         lugar
         estado : EstadoEvento
         publicar(ahora)
+        agregar_localidad(localidad)
+        cambiar_localidad(nombre, nueva)
+        quitar_localidad(nombre)
         cancelar()
         venta_abierta(ahora) bool
     }
