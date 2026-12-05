@@ -81,7 +81,7 @@ sequenceDiagram
 
 - Dos endpoints en `rutas_admin.py`. Las rutas exactas se fijan en el contrato OpenAPI (*propuesta*: `GET /eventos?estado=borrador` y `POST /eventos/{id}/publicacion`).
 - Los esquemas de respuesta se declaran en `esquemas.py`: el evento con su identificador, datos, estado y localidades.
-- **Errores** (*propuesta*; la tabla se confirma al aprobar el plan), traducidos en `errores.py`: evento no encontrado → **404**; evento que no está en borrador → **409**. Sin trazas internas.
+- **Errores** (*propuesta*; la tabla se confirma al aprobar el plan), traducidos en `errores.py`: evento no encontrado → **404**; evento que no está en borrador → **409**; borrador cuya fecha y hora de inicio ya pasaron (CU03-E10) → **422**, el mismo `EventoInvalido` de CU-01 (*propuesta* del 04/12/2026, T-03-03; la revisa Sergio). Sin trazas internas.
 
 ## 5. Frontend
 
