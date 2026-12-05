@@ -6,6 +6,8 @@ Spec: [spec.md](spec.md). Formato según la sección 7 de [estandares.md](../../
 
 **Resumen:** de los 10 escenarios, **8 cumplen**, **1 no cumple** (CU03-E04) y **1 queda no validado** (CU03-E06). No se corrigió código.
 
+**Revalidación posterior (2026-12-04, `7befefc`):** CU03-E04 ahora **cumple** y O-03 está resuelta; CU03-E06 sigue no validado. Ver [Revalidación](#revalidación-de-cu03-e04-y-de-o-03-2026-12-04-7befefc).
+
 ## Entorno y arranque
 
 - Windows 11, Python 3.12.5 en un entorno nuevo instalado desde `requirements.txt` (FastAPI 0.165.1, uvicorn 0.55.0, SQLAlchemy 2.1.9, Alembic 1.20.1, psycopg 3.3.9, Pydantic 2.14.4, opentelemetry-api 1.46.1), Node 24.22.1 y npm 12.2.1.
@@ -241,4 +243,79 @@ Comprador 2000000005 | sin.respuesta@example.com | 3000000015
 [20:31:22] repetición 4 evento 12 códigos: 200 200 200 200 409 409 200 409 409 409
 [20:31:22] repetición 5 evento 13 códigos: 409 200 200 200 200 409 409 409 409 200
 [20:31:22] errores de JavaScript: 0
+```
+
+## Revalidación de CU03-E04 y de O-03 (2026-12-04, `7befefc`)
+
+Autora: Mariana García. Se repitió **solo CU03-E04** y se revisó la observación O-03, después de las correcciones de los PR #178 y #179. Lo registrado sobre `e091b33` se conserva sin cambios. No se corrigió código.
+
+**Entorno:** clon nuevo en una carpeta temporal; Windows 11, Python 3.12.5 con `requirements.txt` (FastAPI 0.165.1, uvicorn 0.55.0, SQLAlchemy 2.1.9, Alembic 1.20.1, psycopg 3.3.9, Pydantic 2.14.4, opentelemetry-api 1.46.1). Backend arrancado con los pasos del [README](../../README.md#instalación-desde-cero), con PostgreSQL en un proyecto y un volumen nuevos (`-p t0306`) en el puerto 15432, porque el 5432 estaba ocupado. En `.env` solo se cambiaron las credenciales, el puerto de la base y `RELOJ=controlable`. No se usó el frontend: P-05 pide comprobar el contrato y el dominio.
+
+| Escenario u observación | Resultado | Obtenido frente a esperado | Evidencia (2026-12-04) |
+|---|---|---|---|
+| CU03-E04 Las localidades no se modifican tras publicar | **Cumple** | Esperado (spec P-05): el contrato no ofrece operaciones que cambien localidades y el dominio rechaza el cambio al intentarlo directamente. Obtenido: el OpenAPI no tiene ninguna (`PUT`, `PATCH`, `DELETE` y `POST` sobre el evento y sus localidades dan 404). Sobre el evento publicado leído del repositorio, `cambiar_localidad`, `agregar_localidad`, `quitar_localidad` y reasignar `evento.localidades` (con otra tupla, con una lista vacía y con `+=`) lanzan `EventoNoEnBorrador`; asignar `aforo` lanza `FrozenInstanceError`; `append` y asignar por posición lanzan `AttributeError`. En todos, las localidades quedan igual, y las filas de la base no cambian. Como control, en un borrador las operaciones sí se permiten | 21:12:41-42 en el [registro](#registro-de-la-revalidación) |
+| O-03 Identificador fuera de rango | **Resuelta** | Antes respondía 500. Ahora `99999999999` y `2147483648` dan 422 `SolicitudInvalida`; `2147483647`, el mayor admitido, y `999999` dan 404; `0` y `-1` dan 422. El OpenAPI declara el rango de 1 a 2147483647. Ningún 500 en el registro del servidor y ningún estado cambió | 21:12:42 |
+
+**Límite observado, fuera del escenario:** `evento.estado` sigue siendo asignable. Si el código cambia a mano el estado de un evento publicado a `BORRADOR`, después puede reemplazar sus localidades (probado en memoria; la base no cambió). Ninguna ruta ni caso de uso hace esa asignación. CU03-E04 pide rechazar cambios de localidades en un evento publicado, no proteger el estado.
+
+**Estado de los escenarios con esta revalidación:** 9 cumplen y CU03-E06 sigue **no validado** hasta que exista CU-04. Los demás escenarios no se repitieron. Con esto quedan atendidas O-01 y O-03; las demás observaciones no se revisaron.
+
+**Arquitectura:** el punto "Plan, sección 3: localidades inmutables en el dominio", registrado como no cumplido, ahora **cumple**: `Localidad` es inmutable (`dominio/evento.py:18-19`) y `Evento` rechaza los cambios fuera de borrador (`:52`, `:61-82`). En `7befefc`, el comando de dependencia sobre `nucleo/` da 0 líneas, `lint-imports` 4 contratos cumplidos, y `ruff check`, `ruff format --check` y `mypy src/backend` pasan sin errores.
+
+### Registro de la revalidación
+
+Salida de un script temporal, fuera del repositorio. `SQL:` muestra cada sentencia ejecutada con `psql` en la base temporal.
+
+```text
+[2026-12-04 21:12:41] == precondición: evento de CU03-E01 publicado
+[2026-12-04 21:12:41] POST /eventos {"nombre": "Concierto de gala", "fecha": "2026-12-15", "hora_inicio": "19:00", "lugar": "Auditorio Principal", "localidades": [{"nombre": "General", "aforo": 100, "precio": 30000}, {"nombre": "Preferencial", "aforo": 40, "precio": 60000}]} -> 201 {"id":1,"nombre":"Concierto de gala","fecha":"2026-12-15","hora_inicio":"19:00:00","lugar":"Auditorio Principal","estado":"borrador","localidades":[{"nombre":"General","aforo":100,"precio":30000,"id":1},{"nombre":"Preferencial","aforo":40,"precio":60000,"id":2}]}
+[2026-12-04 21:12:41] POST /eventos/1/publicacion  -> 200 {"id":1,"nombre":"Concierto de gala","fecha":"2026-12-15","hora_inicio":"19:00:00","lugar":"Auditorio Principal","estado":"publicado","localidades":[{"nombre":"General","aforo":100,"precio":30000,"id":1},{"nombre":"Preferencial","aforo":40,"precio":60000,"id":2}]}
+[2026-12-04 21:12:41] SQL: select e.id, e.nombre, e.estado, l.id, l.nombre, l.aforo, l.precio from evento e join localidad l on l.evento_id = e.id order by e.id, l.id => 1|Concierto de gala|PUBLICADO|1|General|100|30000 ; 1|Concierto de gala|PUBLICADO|2|Preferencial|40|60000
+[2026-12-04 21:12:41] == E04: contrato OpenAPI
+[2026-12-04 21:12:41] openapi /eventos POST,GET
+[2026-12-04 21:12:41] openapi /eventos/{evento_id}/publicacion POST
+[2026-12-04 21:12:41] openapi /cartelera GET
+[2026-12-04 21:12:41] openapi /reservas POST
+[2026-12-04 21:12:41] openapi /pagos POST
+[2026-12-04 21:12:41] openapi /demo/reloj/adelantar POST
+[2026-12-04 21:12:41] PUT /eventos/1 {"aforo": 200} -> 404 {"codigo":"RecursoNoEncontrado","mensaje":"El recurso pedido no existe."}
+[2026-12-04 21:12:41] PATCH /eventos/1 {"aforo": 200} -> 404 {"codigo":"RecursoNoEncontrado","mensaje":"El recurso pedido no existe."}
+[2026-12-04 21:12:41] DELETE /eventos/1 {"aforo": 200} -> 404 {"codigo":"RecursoNoEncontrado","mensaje":"El recurso pedido no existe."}
+[2026-12-04 21:12:41] POST /eventos/1/localidades {"aforo": 200} -> 404 {"codigo":"RecursoNoEncontrado","mensaje":"El recurso pedido no existe."}
+[2026-12-04 21:12:41] PUT /eventos/1/localidades/1 {"aforo": 200} -> 404 {"codigo":"RecursoNoEncontrado","mensaje":"El recurso pedido no existe."}
+[2026-12-04 21:12:41] DELETE /eventos/1/localidades/1 {"aforo": 200} -> 404 {"codigo":"RecursoNoEncontrado","mensaje":"El recurso pedido no existe."}
+[2026-12-04 21:12:41] == E04: dominio directo, sobre el evento publicado leído del repositorio
+[2026-12-04 21:12:41] antes: PUBLICADO [('General', 100, 30000), ('Preferencial', 40, 60000)]
+[2026-12-04 21:12:41] evento.cambiar_localidad('General', Localidad('General', 200, 30000)) -> EventoNoEnBorrador: El evento no está en borrador: está publicado. | localidades sin cambios: True
+[2026-12-04 21:12:41] evento.agregar_localidad(VIP) -> EventoNoEnBorrador: El evento no está en borrador: está publicado. | localidades sin cambios: True
+[2026-12-04 21:12:41] evento.quitar_localidad('Preferencial') -> EventoNoEnBorrador: El evento no está en borrador: está publicado. | localidades sin cambios: True
+[2026-12-04 21:12:41] evento.localidades[0].aforo = 200 -> FrozenInstanceError: cannot assign to field 'aforo' | localidades sin cambios: True
+[2026-12-04 21:12:41] evento.localidades.append(VIP) -> AttributeError: 'tuple' object has no attribute 'append' | localidades sin cambios: True
+[2026-12-04 21:12:41] evento.localidades[0] = VIP -> AttributeError: 'tuple' object has no attribute '__setitem__' | localidades sin cambios: True
+[2026-12-04 21:12:41] evento.localidades = (VIP,) -> EventoNoEnBorrador: El evento no está en borrador: está publicado. | localidades sin cambios: True
+[2026-12-04 21:12:41] evento.localidades = [] -> EventoNoEnBorrador: El evento no está en borrador: está publicado. | localidades sin cambios: True
+[2026-12-04 21:12:41] evento.localidades += (VIP,) -> EventoNoEnBorrador: El evento no está en borrador: está publicado. | localidades sin cambios: True
+[2026-12-04 21:12:42] SQL: select e.id, e.nombre, e.estado, l.id, l.nombre, l.aforo, l.precio from evento e join localidad l on l.evento_id = e.id order by e.id, l.id => 1|Concierto de gala|PUBLICADO|1|General|100|30000 ; 1|Concierto de gala|PUBLICADO|2|Preferencial|40|60000
+[2026-12-04 21:12:42] filas sin cambios: True
+[2026-12-04 21:12:42] == control: en un borrador las mismas operaciones sí se permiten (en memoria, sin guardar)
+[2026-12-04 21:12:42] POST /eventos {"nombre": "Borrador de control", "fecha": "2026-12-15", "hora_inicio": "19:00", "lugar": "Auditorio Principal", "localidades": [{"nombre": "General", "aforo": 100, "precio": 30000}, {"nombre": "Preferencial", "aforo": 40, "precio": 60000}]} -> 201 {"id":2,"nombre":"Borrador de control","fecha":"2026-12-15","hora_inicio":"19:00:00","lugar":"Auditorio Principal","estado":"borrador","localidades":[{"nombre":"General","aforo":100,"precio":30000,"id":3},{"nombre":"Preferencial","aforo":40,"precio":60000,"id":4}]}
+[2026-12-04 21:12:42] cambiar: BORRADOR [('General', 200, 30000), ('Preferencial', 40, 60000)]
+[2026-12-04 21:12:42] agregar: BORRADOR [('General', 200, 30000), ('Preferencial', 40, 60000), ('VIP', 10, 90000)]
+[2026-12-04 21:12:42] quitar: BORRADOR [('General', 200, 30000), ('Preferencial', 40, 60000)]
+[2026-12-04 21:12:42] reemplazar: BORRADOR [('VIP', 10, 90000)]
+[2026-12-04 21:12:42] == límite fuera del escenario: cambiar el estado a mano y después las localidades (en memoria)
+[2026-12-04 21:12:42] evento.estado = BORRADOR y reemplazar -> SIN excepción | BORRADOR [('VIP', 10, 90000)]
+[2026-12-04 21:12:42] SQL: select e.id, e.nombre, e.estado, l.id, l.nombre, l.aforo, l.precio from evento e join localidad l on l.evento_id = e.id where e.id = 1 order by e.id, l.id => 1|Concierto de gala|PUBLICADO|1|General|100|30000 ; 1|Concierto de gala|PUBLICADO|2|Preferencial|40|60000
+[2026-12-04 21:12:42] filas sin cambios: True
+[2026-12-04 21:12:42] == O-03: identificador fuera de rango
+[2026-12-04 21:12:42] SQL: select string_agg(id || ':' || estado, ',' order by id) from evento => 1:PUBLICADO,2:BORRADOR
+[2026-12-04 21:12:42] POST /eventos/99999999999/publicacion  -> 422 {"codigo":"SolicitudInvalida","mensaje":"La solicitud no es válida. Revise: path.evento_id."}
+[2026-12-04 21:12:42] POST /eventos/2147483648/publicacion  -> 422 {"codigo":"SolicitudInvalida","mensaje":"La solicitud no es válida. Revise: path.evento_id."}
+[2026-12-04 21:12:42] POST /eventos/2147483647/publicacion  -> 404 {"codigo":"EventoNoEncontrado","mensaje":"No existe el evento 2147483647."}
+[2026-12-04 21:12:42] POST /eventos/999999/publicacion  -> 404 {"codigo":"EventoNoEncontrado","mensaje":"No existe el evento 999999."}
+[2026-12-04 21:12:42] POST /eventos/0/publicacion  -> 422 {"codigo":"SolicitudInvalida","mensaje":"La solicitud no es válida. Revise: path.evento_id."}
+[2026-12-04 21:12:42] POST /eventos/-1/publicacion  -> 422 {"codigo":"SolicitudInvalida","mensaje":"La solicitud no es válida. Revise: path.evento_id."}
+[2026-12-04 21:12:42] SQL: select string_agg(id || ':' || estado, ',' order by id) from evento => 1:PUBLICADO,2:BORRADOR
+[2026-12-04 21:12:42] estados sin cambios: True
+[2026-12-04 21:12:42] parámetro en el OpenAPI: {"type": "integer", "maximum": 2147483647, "minimum": 1, "title": "Evento Id"}
 ```
