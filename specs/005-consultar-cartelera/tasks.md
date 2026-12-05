@@ -58,7 +58,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU05-E01, E07
       Depende de: T-05-06, TEC-06
       Responsable: Bairon Vásquez · Estimación: 0,5 h
-- [ ] T-05-09 Componente de cartelera, con el mensaje de lista vacía
+- [x] T-05-09 Componente de cartelera, con el mensaje de lista vacía
       Archivos: src/frontend/src/app/comprador/ (componente de consultar cartelera)
       Escenarios: CU05-E01, E06, E07, E09
       Depende de: T-05-08

@@ -1,0 +1,46 @@
+<main>
+  <h1>Cartelera</h1>
+
+  @if (error(); as mensaje) {
+    <p role="alert">{{ mensaje }}</p>
+  } @else if (eventos(); as lista) {
+    @for (evento of lista; track evento.id) {
+      <section>
+        <h2>{{ evento.nombre }}</h2>
+        <p>
+          {{
+            evento.fecha + 'T' + evento.hora_inicio
+              | date: 'dd/MM/yyyy, h:mm a' : undefined : 'es-CO'
+          }}
+          · {{ evento.lugar }}
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Localidad</th>
+              <th scope="col">Precio</th>
+              <th scope="col">Cupo disponible</th>
+              <th scope="col">Reserva</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (localidad of evento.localidades; track localidad.id) {
+              <tr>
+                <td>{{ localidad.nombre }}</td>
+                <td>
+                  {{ localidad.precio | currency: 'COP' : 'symbol-narrow' : '1.0-0' : 'es-CO' }}
+                </td>
+                <td>{{ localidad.cupo_disponible }}</td>
+                <td><a [routerLink]="['/comprador/reservar', localidad.id]">Reservar</a></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+    } @empty {
+      <p role="status">No hay eventos disponibles.</p>
+    }
+  } @else {
+    <p>Cargando la cartelera…</p>
+  }
+</main>
