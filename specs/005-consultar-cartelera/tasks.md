@@ -45,7 +45,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Composición
 
-- [ ] T-05-07 Entregar `ServicioConsultarCartelera` a la API
+- [x] T-05-07 Entregar `ServicioConsultarCartelera` a la API
       Archivos: src/backend/arranque.py
       Escenarios: CU05-E01, E05, E08
       Depende de: T-05-03, T-05-04, T-05-06, TEC-02

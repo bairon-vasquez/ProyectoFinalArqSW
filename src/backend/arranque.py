@@ -27,9 +27,11 @@ from adaptadores.salida.persistencia.unidad_trabajo import (
 from adaptadores.salida.reloj.reloj_controlable import RelojControlable
 from adaptadores.salida.reloj.reloj_sistema import RelojSistema
 from adaptadores.salida.sia.sia_simulado import SIASimulado
+from nucleo.aplicacion.consultar_cartelera import ServicioConsultarCartelera
 from nucleo.aplicacion.pagar_reserva import ServicioPagarReserva
 from nucleo.aplicacion.registrar_evento import ServicioRegistrarEvento
 from nucleo.aplicacion.reservar_boletas import ServicioReservarBoletas
+from nucleo.puertos.entrada.consultar_cartelera import ConsultarCartelera, EventoEnCartelera
 from nucleo.puertos.entrada.pagar_reserva import (
     PagarReserva,
     ResultadoPagarReserva,
@@ -256,6 +258,29 @@ def crear_pagar_reserva(configuracion: Configuracion, reloj: Reloj) -> PagarRese
     return PagarReservaPorSolicitud(crear_servicio)
 
 
+class ConsultarCarteleraPorSolicitud(ConsultarCartelera):
+    """Usa un servicio nuevo en cada llamada, por la misma razón que ReservarBoletasPorSolicitud."""
+
+    def __init__(self, crear_servicio: Callable[[], ConsultarCartelera]) -> None:
+        self._crear_servicio = crear_servicio
+
+    def consultar(self) -> tuple[EventoEnCartelera, ...]:
+        return self._crear_servicio().consultar()
+
+
+def crear_consultar_cartelera(configuracion: Configuracion, reloj: Reloj) -> ConsultarCartelera:
+    """El motor y el reloj se comparten; la unidad de trabajo y sus repositorios no."""
+    sesiones = crear_fabrica_sesiones(crear_motor(configuracion.url_base_datos))
+
+    def crear_servicio() -> ConsultarCartelera:
+        unidad = UnidadDeTrabajoSQLAlchemy(sesiones)
+        return ServicioConsultarCartelera(
+            unidad, RepositorioEventosSQL(unidad), RepositorioReservasSQL(unidad), reloj
+        )
+
+    return ConsultarCarteleraPorSolicitud(crear_servicio)
+
+
 def crear_app() -> FastAPI:
     """Punto de arranque de la API: uvicorn arranque:crear_app --factory --app-dir src/backend."""
     configuracion = cargar_configuracion()
@@ -267,4 +292,5 @@ def crear_app() -> FastAPI:
         pagar_reserva=crear_pagar_reserva(configuracion, reloj),
         reservar_boletas=crear_reservar_boletas(configuracion, reloj),
         registrar_evento=crear_registrar_evento(configuracion, reloj),
+        consultar_cartelera=crear_consultar_cartelera(configuracion, reloj),
     )
