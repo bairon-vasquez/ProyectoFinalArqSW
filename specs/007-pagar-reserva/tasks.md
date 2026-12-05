@@ -137,7 +137,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Validación
 
-- [ ] T-07-23 Validar los escenarios y llenar `validacion.md`
+- [x] T-07-23 Validar los escenarios y llenar `validacion.md`
       Archivos: specs/007-pagar-reserva/validacion.md
       Escenarios: CU07-E01 a E12
       Depende de: T-07-01 a T-07-22
