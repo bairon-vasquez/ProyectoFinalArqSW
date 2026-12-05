@@ -41,27 +41,24 @@ Frente a las 36 h de los casos de uso, según la [matriz de los drivers](../../d
 
 ### 4.1. Tareas de prioridad B: lo que no quede en `main` al cierre de la iteración 1
 
-**Lista final: por completar al cierre.**
+**Lista final: vacía.** No queda ninguna tarea de prioridad B por integrar.
 
-Corte provisional, con `main` en `0cc3d22`:
+Corte, con `main` en `c837ac6` (04/12/2026, 23:39):
 
-- Todas las tareas de los cinco `tasks.md` tienen su commit en `main`: CU-01 (5 de 5), CU-03 (5 de 5), CU-05 (10 de 10), CU-06 (21 de 21) y CU-07 (23 de 23). Esto incluye T-07-23.
-- También la base técnica (T-00, 10 de 10), la verificación en cada pull request (T-08-01) y los entregables E-02, E-04, E-05 y E-06. E-01 está cerrado (#95) y E-03 es esta acta.
-- Las seis tareas que la [retrospectiva](../iteracion-01/retrospectiva.md) proponía pasar a la iteración 2 (T-01-04, T-01-05 y T-03-02 a T-03-05) se integraron después de su corte.
+- Los cinco `tasks.md` no tienen casillas sin marcar: CU-01 (5 de 5), CU-03 (5 de 5), CU-05 (10 de 10), CU-06 (21 de 21) y CU-07 (23 de 23).
+- CU03-E04 ahora cumple (PR #179 y revalidación del PR #181, [validación de CU-03](../../../specs/003-publicar-evento/validacion.md)). El identificador fuera de rango al publicar (O-03) también quedó resuelto.
+- Los hallazgos de CU-07 se revisaron (PR #180): H-01 y H-03 están resueltos y H-02 se aceptó ([validación de CU-07](../../../specs/007-pagar-reserva/validacion.md)). El issue #70 está cerrado.
+- `requirements.txt` fija `opentelemetry-api==1.46.1`.
+- La repetición de eventos al ejecutar dos veces `cargar_datos.py` se corrigió (PR #178). El issue #94 está cerrado.
 
-Asuntos abiertos de la iteración 1 en ese corte, para revisar al cierre:
+Asuntos de la iteración 1 que siguen abiertos:
 
-- **Etiqueta v0.1:** el repositorio no tiene etiquetas.
-- **CU03-E04 no cumple:** el dominio no protege las localidades de un evento publicado ([validación de CU-03](../../../specs/003-publicar-evento/validacion.md), O-01). El issue #45 sigue abierto.
-- **CU03-E06 no validado:** depende de CU-04.
-- **Otras observaciones de CU-03:** publicaciones simultáneas que responden varias veces como aceptadas (O-02) y un error 500 con un identificador fuera de rango (O-03).
-- **Observación de CU-01:** error 500 con un aforo fuera de rango ([validación de CU-01](../../../specs/001-registrar-evento/validacion.md), O-01).
-- **Hallazgos de CU-07** ([validación](../../../specs/007-pagar-reserva/validacion.md)): no se ve el registro de la pasarela activa (H-01) y agregar una pasarela toca más de una línea (H-02). H-03 se registró antes de integrar el formulario de reserva y falta volver a validarlo. El issue #70 sigue abierto.
+- **CU03-E06 no validado:** depende de CU-04. El issue #45 sigue abierto.
+- **Aforo fuera de rango en CU-01:** el error 500 se corrigió en el código (PR #178), pero la [validación de CU-01](../../../specs/001-registrar-evento/validacion.md) (O-01) no se ha repetido.
+- **Publicación simultánea:** varias solicitudes sobre el mismo borrador se responden como aceptadas ([validación de CU-03](../../../specs/003-publicar-evento/validacion.md), O-02).
+- **Organizador en los datos de demostración:** `cargar_datos.py` no lo carga (TEC-07, #24). Depende de la decisión de Sergio Velásquez sobre el ADR-008.
 - **Validaciones:** las de los cinco casos de uso siguen en estado "pendiente de revisión".
-- **Datos de demostración:** `cargar_datos.py` repite los eventos si se ejecuta dos veces (issue #94) y no carga un organizador ni eventos en borrador (TEC-07, #24).
-- **Dependencias:** `requirements.txt` no fija `opentelemetry-api`; con la versión 1.46.0 la API respondía 500.
-- **Retrospectiva:** faltan las horas reales (issue #99).
-- **Trazabilidad:** T-01-01 y T-03-01 están integradas pero sin marcar en sus `tasks.md`. Siguen abiertos los issues de CU-01, CU-03, CU-05, CU-06 y CU-07 y los de TEC-01 a TEC-08.
+- **Horas reales:** faltan en la retrospectiva (issue #99).
 
 ### 4.2. Casos de uso de la iteración 2
 
