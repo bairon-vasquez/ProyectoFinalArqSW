@@ -1,6 +1,6 @@
 # Retrospectiva de la iteración 1
 
-Registra: Mariana García (planeación y calidad) · Equipo LasPalomas · Iteración 1, del 28/11 al 04/12/2026 · Actualizada el 05/12/2026 · Estado: **borrador**, por revisar en equipo.
+Registra: Mariana García (planeación y calidad) · Equipo LasPalomas · Iteración 1, del 28/11 al 04/12/2026 · Actualizada el 05/12/2026 · Estado: **aprobado** por el equipo.
 
 Fuentes: `git log` de `main` en `b0a5476` (etiqueta `v0.1`), los pull requests integrados, los `validacion.md`, el tablero (consultado al cierre del 04/12/2026), la [planeación](planeacion.md) y las horas reales que declaró el equipo. El uso de IA está en [USO_IA.md](../../USO_IA.md).
 
@@ -72,7 +72,7 @@ En total, 60 de 61 escenarios cumplen y 1 no está validado. Los cinco documento
 | 04/12 | 12:00 m. a cerca de las 12:00 a. m. | cerca de 12 h | cerca de 36 h |
 | **Total** | | **cerca de 22 h** | **cerca de 66 h** |
 
-**Reuniones:** no están incluidas. Fueron presenciales, antes de empezar a trabajar, y su duración queda **por confirmar**.
+**Reuniones:** una hora presencial cada día, para organizarse antes de empezar y fuera de los horarios de la tabla: 2 h por persona y 6 h de equipo. Sumadas al trabajo en tareas son cerca de 24 h por persona y 72 h de equipo. La comparación usa solo las horas de tareas, porque las estimadas no incluyen reuniones.
 
 **Comparación.** Las estimadas son las [horas ajustadas](../../equipo/capacidad-y-sub-issues.md) que tiene el tablero. La capacidad se calcula como (7 h disponibles − 3 h de reuniones) × 0,8. La diferencia es horas reales menos la otra cifra.
 
@@ -84,14 +84,14 @@ En total, 60 de 61 escenarios cumplen y 1 no está validado. Los cinco documento
 | **Equipo** | **40,25 h** | **39,75 h** | **66 h** | **+25,75 h** | **9,6 h** | **+56,4 h** |
 
 - El equipo usó cerca de 1,6 veces las horas estimadas. Frente a las 39,75 h de tareas integradas, la diferencia es de +26,25 h.
-- Trabajó cerca de 6,9 veces la capacidad calculada y cerca de 3,1 veces las 7 h disponibles que declaró cada persona, sin contar las reuniones.
+- Trabajó cerca de 6,9 veces la capacidad calculada y cerca de 3,1 veces las 7 h disponibles que declaró cada persona, sin contar las reuniones. Las reuniones sumaron 2 h por persona, frente a las 3 h semanales que descuenta la capacidad.
 - Como no hay horas por tarea, no se puede saber en cuáles estuvo la diferencia.
 
 ## 5. Aprendizajes
 
 Los tres hallazgos de la validación de CU-03:
 
-| Hallazgo | Qué pasó | Estado al cierre | Aprendizaje propuesto |
+| Hallazgo | Qué pasó | Estado al cierre | Aprendizaje |
 |---|---|---|---|
 | CU03-E04 no cumplía | El dominio dejaba cambiar las localidades de un evento publicado, aunque el plan daba la protección por hecha | Corregido en #178 y #179; revalidado en #181: cumple. `evento.estado` sigue siendo asignable desde el código | Probar en el dominio las protecciones que el plan da por hechas, incluida la reasignación |
 | Doble publicación simultánea (O-02) | Con 10 solicitudes sobre el mismo borrador, en 4 de 5 repeticiones 5 respondieron 200 y 5 respondieron 409; en la otra, 1 y 9. El estado final es `publicado` | **Abierto.** No se volvió a probar; la lectura para publicar no bloquea el evento. Corregirlo toca el orden de bloqueos del ADR-006 | Decidir la concurrencia en el plan de toda operación que cambie un estado |
@@ -99,7 +99,7 @@ Los tres hallazgos de la validación de CU-03:
 
 ## 6. Lo que pasa a la iteración 2
 
-**Propuesta, por confirmar el equipo.** No quedan tareas de la iteración 1 por construir. Siguen abiertos:
+**Aprobado por el equipo.** No quedan tareas de la iteración 1 por construir. Siguen abiertos:
 
 - CU03-E06, que se valida cuando exista CU-04 (#45).
 - La publicación simultánea (CU-03 O-02).
@@ -110,11 +110,11 @@ Los tres hallazgos de la validación de CU-03:
 
 Los casos de uso de la iteración 2 están en su [acta de planeación](../iteracion-02/planeacion.md).
 
-## 7. Acciones propuestas
+## 7. Acciones
 
-Por aprobar en equipo.
+Aprobadas por el equipo.
 
-1. Anotar las horas reales por tarea y persona, en cada pull request o en el tablero, y medir las reuniones. *Responsable: cada integrante.*
+1. Anotar las horas reales por tarea y persona, en cada pull request o en el tablero. *Responsable: cada integrante.*
 2. Completar en la línea USO_IA lo que corrigió la persona. *Responsable: cada autor.*
 3. Integrar durante la semana y no solo al cierre. *Responsable: Equipo.*
 4. Validar cada caso de uso apenas se integre, para corregir antes del cierre. *Responsable: Mariana García.*
