@@ -53,7 +53,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Frontend
 
-- [ ] T-05-08 Cliente de la API para la cartelera
+- [x] T-05-08 Cliente de la API para la cartelera
       Archivos: src/frontend/src/app/api/
       Escenarios: CU05-E01, E07
       Depende de: T-05-06, TEC-06
