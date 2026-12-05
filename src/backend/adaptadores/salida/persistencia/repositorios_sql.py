@@ -67,13 +67,25 @@ class RepositorioEventosSQL(RepositorioEventos):
         return evento, next(loc for loc in evento.localidades if loc.id == localidad_id)
 
     def obtener(self, evento_id: int) -> Evento | None:
-        raise NotImplementedError("T-03-02")
+        modelo = self._unidad_de_trabajo.sesion.get(EventoModelo, evento_id)
+        return None if modelo is None else evento_a_dominio(modelo)
 
     def actualizar(self, evento: Evento) -> None:
-        raise NotImplementedError("T-03-02")
+        """Solo cambia el estado: publicar no modifica los datos ni las localidades (RN-02)."""
+        sesion = self._unidad_de_trabajo.sesion
+        sesion.get_one(EventoModelo, evento.id).estado = evento.estado
+        sesion.flush()
 
     def listar_borradores(self) -> list[Evento]:
-        raise NotImplementedError("T-03-02")
+        """En el orden en que se registraron, con las localidades leídas en una sola consulta."""
+        consulta = (
+            select(EventoModelo)
+            .where(EventoModelo.estado == EstadoEvento.BORRADOR)
+            .order_by(EventoModelo.id)
+            .options(selectinload(EventoModelo.localidades))
+        )
+        modelos = self._unidad_de_trabajo.sesion.scalars(consulta)
+        return [evento_a_dominio(modelo) for modelo in modelos]
 
     def listar_publicados(self) -> list[Evento]:
         """Sin bloqueos. Las localidades de todos los eventos se leen en una sola consulta."""
