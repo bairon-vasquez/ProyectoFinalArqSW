@@ -116,7 +116,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU06-E01, E06, E08, E12, E19
       Depende de: T-06-18, TEC-06
       Responsable: Bairon Vásquez · Estimación: 3 h
-- [ ] T-06-20 Compradores de prueba con los documentos del SIA simulado y uno de público general
+- [x] T-06-20 Compradores de prueba con los documentos del SIA simulado y uno de público general
       Archivos: src/backend/scripts/ (script de datos de demostración)
       Escenarios: CU06-E01 a E07
       Depende de: T-06-14, TEC-07
