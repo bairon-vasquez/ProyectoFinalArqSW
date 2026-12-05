@@ -53,6 +53,7 @@ En total, 60 de 61 escenarios cumplen y 1 no está validado. Los cinco documento
 
 ## 3. Qué no salió bien
 
+- El esfuerzo real (cerca de 66 h) superó las 40,25 h estimadas y la capacidad de 9,6 h (sección 4).
 - La carga superó la capacidad desde la planeación: 64 h de tareas de casos de uso frente a 9,6 h. Aun con las estimaciones ajustadas (40,25 h en total) es varias veces la capacidad.
 - El trabajo se concentró en dos días: de los 68 pull requests integrados, 55 entraron el 04/12 (hora de Colombia).
 - Cambios en paralelo sobre `arranque.py` y `aplicacion.py` produjeron conflictos al integrar (#159 y #162).
@@ -63,13 +64,13 @@ En total, 60 de 61 escenarios cumplen y 1 no está validado. Los cinco documento
 
 ## 4. Horas estimadas frente a reales
 
-**Horas reales declaradas por el equipo.** Son aproximadas: incluyen pausas cortas que no se midieron y el segundo día terminó cerca de la medianoche. El equipo las repartió en partes iguales; no hay medición por persona ni por tarea. Toda la iteración es una sola semana y el trabajo declarado es el de dos días.
+**Horas reales declaradas por el equipo.** Los tres trabajaron en el mismo horario, cada uno en tareas distintas, así que las horas del equipo son la suma de las tres personas. Son aproximadas: incluyen pausas cortas que no se midieron y el segundo día terminó cerca de la medianoche. No hay medición por tarea. Toda la iteración es una sola semana y el trabajo declarado es el de dos días.
 
-| Día | Horario | Equipo | Por persona |
+| Día | Horario | Por persona | Equipo (3 personas) |
 |---|---|---|---|
-| 03/12 | 5:00 p. m. a 3:00 a. m. | 10 h | 3,33 h |
-| 04/12 | 12:00 m. a cerca de las 12:00 a. m. | cerca de 12 h | cerca de 4 h |
-| **Total** | | **cerca de 22 h** | **cerca de 7,33 h** |
+| 03/12 | 5:00 p. m. a 3:00 a. m. | 10 h | 30 h |
+| 04/12 | 12:00 m. a cerca de las 12:00 a. m. | cerca de 12 h | cerca de 36 h |
+| **Total** | | **cerca de 22 h** | **cerca de 66 h** |
 
 **Reuniones:** no están incluidas. Fueron presenciales, antes de empezar a trabajar, y su duración queda **por confirmar**.
 
@@ -77,14 +78,14 @@ En total, 60 de 61 escenarios cumplen y 1 no está validado. Los cinco documento
 
 | Integrante | Estimadas | De tareas integradas | Reales (aprox.) | Diferencia con las estimadas | Capacidad | Diferencia con la capacidad |
 |---|---|---|---|---|---|---|
-| Sergio Velásquez | 12,5 h | 12,5 h | 7,33 h | −5,17 h | 3,2 h | +4,13 h |
-| Mariana García | 13 h | 12,5 h | 7,33 h | −5,67 h | 3,2 h | +4,13 h |
-| Bairon Vásquez | 14,75 h | 14,75 h | 7,33 h | −7,42 h | 3,2 h | +4,13 h |
-| **Equipo** | **40,25 h** | **39,75 h** | **22 h** | **−18,25 h** | **9,6 h** | **+12,4 h** |
+| Sergio Velásquez | 12,5 h | 12,5 h | 22 h | +9,5 h | 3,2 h | +18,8 h |
+| Mariana García | 13 h | 12,5 h | 22 h | +9 h | 3,2 h | +18,8 h |
+| Bairon Vásquez | 14,75 h | 14,75 h | 22 h | +7,25 h | 3,2 h | +18,8 h |
+| **Equipo** | **40,25 h** | **39,75 h** | **66 h** | **+25,75 h** | **9,6 h** | **+56,4 h** |
 
-- El equipo usó cerca del 55 % de las horas estimadas. Frente a las 39,75 h de tareas integradas, la diferencia es de −17,75 h.
-- Trabajó cerca de 2,3 veces la capacidad calculada, sin contar las reuniones.
-- Como las horas se repartieron en partes iguales, las diferencias por persona reflejan sobre todo cuánto tenía estimado cada una.
+- El equipo usó cerca de 1,6 veces las horas estimadas. Frente a las 39,75 h de tareas integradas, la diferencia es de +26,25 h.
+- Trabajó cerca de 6,9 veces la capacidad calculada y cerca de 3,1 veces las 7 h disponibles que declaró cada persona, sin contar las reuniones.
+- Como no hay horas por tarea, no se puede saber en cuáles estuvo la diferencia.
 
 ## 5. Aprendizajes
 
