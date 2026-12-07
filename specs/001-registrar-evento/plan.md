@@ -95,7 +95,7 @@ Formulario en `admin/` para registrar el evento: sus cuatro datos y una lista de
 | TEC-03 | Puerto `Reloj` (CU01-E10) |
 | TEC-04 | Persistencia en PostgreSQL y Alembic |
 | TEC-05, TEC-06 | Esqueletos de la API y de Angular |
-| TEC-07 | Datos de demostración y organizador para validar |
+| TEC-07 | Datos de demostración para validar (sin organizador, ADR-008) |
 
 ## 7. Verificación
 

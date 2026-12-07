@@ -56,7 +56,7 @@ Asuntos de la iteración 1 que siguen abiertos:
 - **CU03-E06 no validado:** depende de CU-04. El issue #45 sigue abierto.
 - **Aforo fuera de rango en CU-01:** el error 500 se corrigió en el código (PR #178), pero la [validación de CU-01](../../../specs/001-registrar-evento/validacion.md) (O-01) no se ha repetido.
 - **Publicación simultánea:** varias solicitudes sobre el mismo borrador se responden como aceptadas ([validación de CU-03](../../../specs/003-publicar-evento/validacion.md), O-02).
-- **Organizador en los datos de demostración:** `cargar_datos.py` no lo carga (TEC-07, #24). Depende de la decisión de Sergio Velásquez sobre el ADR-008.
+- *Organizador en los datos de demostración:* resuelto por decisión (TEC-07, #24). El ADR-008 protege la administración con una clave única en el .env, así que no hay organizador que cargar.
 - **Validaciones:** las de los cinco casos de uso siguen en estado "pendiente de revisión".
 - **Horas reales:** faltan en la retrospectiva (issue #99).
 
