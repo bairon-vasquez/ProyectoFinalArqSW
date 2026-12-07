@@ -13,7 +13,7 @@ Como organizador quiero registrar un evento en borrador con sus localidades (afo
 | Elemento | Valor |
 |---|---|
 | Actor | Organizador de eventos |
-| Precondición | El organizador está en la parte de administración. Hay al menos un organizador cargado por el script de demostración (S-03). El mecanismo de acceso lo decide CU-12 (ver P-04) |
+| Precondición | El organizador está en la parte de administración. El organizador conoce la clave de administración (S-03, [ADR-008](../../docs/adr/ADR-008-acceso-organizador.md)); no hay organizador que cargar. Esa verificación la construye CU-12 (ver P-04) |
 | Entrada | Nombre, fecha, hora de inicio y lugar del evento; una o varias localidades, cada una con nombre, aforo y precio en COP |
 | Resultado | Un evento en estado borrador, con sus localidades y un identificador, guardado en la base de datos |
 | Dependencias | TEC-01 (estructura y puertos), TEC-02 (configuración), TEC-04 (persistencia), TEC-05 y TEC-06 (esqueletos de la API y de Angular), TEC-07 (datos de demostración, para validar) |
@@ -63,7 +63,7 @@ Esta operación no calcula cupo ni toma bloqueos: crea filas nuevas y no compite
 - Editar el evento en borrador: CU-02 (S-08).
 - Publicar el evento: CU-03. Publicado, sus localidades no se modifican (RN-02).
 - Cancelar el evento: CU-04.
-- Acceso del organizador: CU-12. Mientras no exista, esta operación no está protegida (P-04).
+- Acceso del organizador: CU-12, con una clave única en el `.env` ([ADR-008](../../docs/adr/ADR-008-acceso-organizador.md)). Mientras CU-12 no exista, esta operación no está protegida (P-04).
 - Listar los eventos en borrador: el catálogo de `drivers.md` no lo incluye como caso de uso (P-05).
 - Reportes de ventas y varios organizadores con permisos: fuera del alcance de la visión.
 - Diseño visual: no se evalúa.
@@ -75,7 +75,7 @@ Esta operación no calcula cupo ni toma bloqueos: crea filas nuevas y no compite
 | P-01 | Qué es un aforo y un precio válidos | El enunciado no los acota. Propuesta: aforo entero mayor que 0 y precio entero mayor que 0 (S-13). Un precio 0 haría pagos de 0 COP y un descuento sin efecto. Decisión: no se permiten eventos gratuitos |
 | P-02 | Evento con fecha y hora de inicio ya pasadas | **Decisión (03/12/2026, reemplaza la del 02/12):** se rechaza. CU-01 compara la fecha y hora de inicio con la hora del puerto Reloj (CU01-E10). Un evento así no podría venderse (RN-11) |
 | P-03 | Nombres de localidad repetidos dentro de un evento | Provisional: se rechazan, para que la cartelera no muestre dos localidades indistinguibles. Confirmado. |
-| P-04 | Acceso del organizador (S-03, PA-08) | CU-01 se construye antes que CU-12 y no queda protegido hasta entonces. Se registra como deuda técnica si CU-12 no se construye (DP-06 de [priorizacion.md](../../docs/priorizacion.md)) (se decide en el ADR-008) |
+| P-04 | Acceso del organizador (S-03, PA-08) | CU-01 se construye antes que CU-12 y no queda protegido hasta entonces. Se registra como deuda técnica si CU-12 no se construye (DP-06 de [priorizacion.md](../../docs/priorizacion.md)) (mecanismo decidido en el [ADR-008](../../docs/adr/ADR-008-acceso-organizador.md): clave única en el `.env`) |
 | P-05 | Cómo encuentra el organizador un borrador para editarlo o publicarlo | Ningún caso de uso del catálogo lista los eventos en borrador, y CU-02 y CU-03 necesitan elegir uno. Provisional: la respuesta del registro devuelve el identificador y la pantalla lo muestra. Decisión: el listado de borradores lo cubre CU-03 (CU03-E09) |
 | P-06 | Eventos con el mismo nombre y fecha | Provisional: se permiten. El enunciado no exige unicidad |
 | P-07 | Fecha y hora | Se guardan como fecha y hora de inicio separadas (como en la [vista lógica](../../docs/vistas/01-logica.md)) y se interpretan en America/Bogota (S-14) |

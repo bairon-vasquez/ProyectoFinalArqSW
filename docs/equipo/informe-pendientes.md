@@ -27,10 +27,10 @@ Entra por pull request. Pasan Ruff, mypy e import-linter, y se probó contra un 
 
 ### Necesita una decisión del equipo
 
-- **Organizador en los datos de demostración** (TEC-07, #24). El enunciado lo exige y el modelo no tiene organizador. Sergio lo decide en el ADR-008, junto con CU-12.
+- **Organizador en los datos de demostración** (TEC-07, #24). Resuelto en el ADR-008: no hay organizador que cargar; el acceso es una clave única en el `.env`.
 - **CU-08 cambia la transacción del pago** (DT-06): Sergio ajusta el ADR-006. Si se usa la librería `qrcode`, el plan lo confirma contra los ADR.
 - **Publicaciones simultáneas** (CU-03 O-02): bloquear el evento cambia el orden de bloqueos del ADR-006.
-- **Qué se recorta.** Propuesta: construir CU-08, CU-09 y CU-10, luego CU-04; registrar CU-12, CU-11 y CU-02 como deuda en DT-05. Si CU-12 sale, el organizador de TEC-07 hay que resolverlo igual.
+- **Qué se recorta.** Propuesta: construir CU-08, CU-09 y CU-10, luego CU-04; registrar CU-12, CU-11 y CU-02 como deuda en DT-05. El organizador de TEC-07 ya no queda pendiente (ADR-008), pero sin CU-12 la administración queda sin proteger (DP-06).
 
 ### Necesita a una persona
 
@@ -57,7 +57,7 @@ En orden de dependencias. Ninguno tiene carpeta en `specs/`.
 2. CU-09 Vencer reservas (Sergio, #30).
 3. CU-10 Confirmación de la pasarela (Sergio, #31). Depende de CU-08 y CU-09.
 4. CU-04 Cancelar evento (Mariana, #32). Depende de CU-08 y CU-10.
-5. CU-12 Acceso del organizador (Mariana, #33), con el ADR-008.
+5. CU-12 Acceso del organizador (Mariana, #33), con la clave única del ADR-008.
 6. CU-11 Estado de la reserva (Bairon, #34).
 7. CU-02 Editar borrador (Mariana, #35). Puede usar los métodos de localidades que se agregaron al dominio.
 

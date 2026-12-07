@@ -85,7 +85,7 @@ Responsable propuesto: según el área técnica de [roles](roles.md) (sección 5
 ### TEC-07 Script de datos de demostración
 
 - **Etiquetas:** técnico · sin cuadrante (—)
-- **Cuerpo:** Como equipo de desarrollo quiero un script que cargue un organizador, eventos con localidades, compradores de prueba y, en el SIA simulado, estudiantes y egresados, para demostrar el sistema desde cero.
+- **Cuerpo:** Como equipo de desarrollo quiero un script que cargue eventos con localidades, compradores de prueba y, en el SIA simulado, estudiantes y egresados, para demostrar el sistema desde cero.
 - **Origen:** [drivers](../drivers.md): RT-11; S-03, S-06; enunciado.
 - **Especificación:** sin especificar.
 - **Criterios de aceptación:** se completan desde el enunciado; el script crece con cada caso de uso (el SIA simulado llega con CU-06).

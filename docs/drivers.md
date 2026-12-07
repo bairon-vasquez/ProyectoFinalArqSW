@@ -39,7 +39,7 @@ Este catálogo se deja en tabla porque el enunciado pide la columna "Se especifi
 | CU-09 | Vencer reservas sin pago confirmado | Sistema, por el reloj | **Sí** | RN-05, RN-03: libera el cupo a los 10 minutos | sin especificar |
 | CU-10 | Procesar la confirmación de la pasarela | Pasarela de pago | **Sí** | RN-06, RN-07, RN-11, S-11, S-12. Incluye la confirmación tardía y el reembolso automático | sin especificar |
 | CU-11 | Consultar el estado de la reserva y del pago | Comprador | No | RN-06: quien tiene un pago pendiente necesita verlo | sin especificar |
-| CU-12 | Acceder a la parte de administración | Organizador | No | S-03: hay al menos un organizador y el acceso se decide en un ADR | sin especificar |
+| CU-12 | Acceder a la parte de administración | Organizador | No | S-03 y [ADR-008](adr/ADR-008-acceso-organizador.md): una clave de administración única en el `.env`; no hay organizador que cargar | sin especificar |
 
 ### 1.3 Casos de uso primarios
 
@@ -223,7 +223,7 @@ Son las mismas de la [visión](vision.md). Aquí agregamos qué implica cada una
 - **PA-08. Acceso del organizador.** Algo mínimo para proteger la administración (S-03); sin eso cualquiera publica o cancela.
 - **PA-09. Código de boleta y QR.** De dónde sale la aleatoriedad, cómo garantiza la base que no se repita y dónde se genera la imagen. La librería de QR no puede entrar al núcleo (RN-08, EAC-07, RT-02).
 
-El ADR-005 resuelve PA-03 y PA-04, el ADR-006 PA-02 y el ADR-007 PA-07. PA-08 quedará en un ADR-008 cuando CU-12 entre al alcance.
+El ADR-005 resuelve PA-03 y PA-04, el ADR-006 PA-02 y el ADR-007 PA-07. El [ADR-008](adr/ADR-008-acceso-organizador.md) resuelve PA-08: una clave de administración única en el `.env`.
 
 ## 5. Matriz de priorización
 
