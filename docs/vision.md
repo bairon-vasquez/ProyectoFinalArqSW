@@ -74,7 +74,7 @@ Todos se validan con el docente. S-05, S-11 y S-12 quedaron validados el 03/12/2
 
 - **S-01. Volumen.** El sistema se dimensiona para una demostración.
 - **S-02. Concurrencia.** Varios compradores compiten por el último cupo y nunca se supera. Falta definir cuántos.
-- **S-03. Acceso del organizador.** Hay al menos un organizador, cargado por el script. El mecanismo de acceso se decide en un ADR.
+- **S-03. Acceso del organizador.** No hay cuentas de organizador: la administración se protege con una clave única definida en el `.env` y compartida por quienes administran, y el script de datos no carga ningún organizador ([ADR-008](adr/ADR-008-acceso-organizador.md)).
 - **S-04. Datos del SIA.** Con un documento, el SIA responde si es estudiante, egresado, ambos o ninguno. Nada más.
 - **S-05. SIA sin respuesta** (o documento no encontrado). *Decisión validada con el docente (03/12/2026):* se cobra tarifa de público general y se avisa antes de pagar.
 - **S-06. Sistemas externos.** Valen adaptadores simulados, como los define el enunciado.
