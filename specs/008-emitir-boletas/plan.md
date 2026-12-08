@@ -1,12 +1,10 @@
 # Plan: 008 Emitir y enviar boletas con QR
 
-Autor: Bairon Vásquez · Aprueba frente a la arquitectura: Sergio Velásquez · Estado: borrador para revisión · Iteración 2
+Autor: Bairon Vásquez · Aprueba frente a la arquitectura: Sergio Velásquez · Estado: aprobado (PR #189, 08/12/2026) · Iteración 2
 
 Spec: [spec.md](spec.md). Formato de [prompts/2-planear.md](../../prompts/2-planear.md).
 
-**Plan condicionado al [ADR-009](../../docs/adr/ADR-009-libreria-qr.md)** (librería de QR), que está propuesto y sin aprobar. El plan supone su recomendación, `qrcode[png]`. Si se elige otra opción, cambian solo `generador_qr_imagen.py`, `requirements.txt` y la lista de importaciones prohibidas.
-
-Lo marcado *propuesta* lo confirma Sergio al aprobar el plan.
+La librería de QR es `qrcode[png]` ([ADR-009](../../docs/adr/ADR-009-libreria-qr.md), aceptado). Lo marcado *propuesta* quedó aprobado con el PR #189.
 
 ## Decisiones que aplican
 
@@ -14,7 +12,7 @@ Lo marcado *propuesta* lo confirma Sergio al aprobar el plan.
 - **[ADR-002](../../docs/adr/ADR-002-backend.md):** las excepciones de dominio se traducen a HTTP solo en `errores.py`.
 - **[ADR-005](../../docs/adr/ADR-005-integracion-pasarelas-mensajeria.md):** `ServicioMensajeria` con `MensajeriaConsola` y `MensajeriaArchivo`, elegidos por `MENSAJERIA`; cada adaptador escribe al arrancar cuál está activo.
 - **[ADR-006](../../docs/adr/ADR-006-persistencia.md):** las boletas se insertan en la transacción 2 del pago; el QR y el envío van después; código `UNIQUE`; reintento y, si no basta, DT-02.
-- **[ADR-009](../../docs/adr/ADR-009-libreria-qr.md) (propuesto):** `qrcode[png]`.
+- **[ADR-009](../../docs/adr/ADR-009-libreria-qr.md):** `qrcode[png]`.
 - **[Vista de desarrollo](../../docs/vistas/03-desarrollo.md):** nombres de carpetas, puertos y adaptadores. **[Vista lógica](../../docs/vistas/01-logica.md):** `Boleta` y `EstadoBoleta`.
 
 ## Componentes
@@ -125,6 +123,10 @@ sequenceDiagram
 - Regla de dependencia: los comandos de la vista de desarrollo, Ruff, mypy e import-linter.
 
 Al implementar se actualizan la DT-06 en `arquitectura.md` y la P-01 de CU-07. Las tareas empiezan en `T-08-02`.
+
+## Pendiente que puede cambiar este plan
+
+La decisión P-05 de la [spec de CU-09](../009-vencer-reservas/spec.md) dice que un "aprobado" que llega después del vencimiento se trata como confirmación tardía (RN-07). Hoy CU-07, y por tanto este plan, confirma la reserva y emite las boletas en ese caso. P-05 exige cambiar CU-07, CU-10, la vista lógica, la DT-02 y el ADR-006, y ninguno ha cambiado todavía. Cuando se haga, `emitir` se sigue llamando solo en la transacción que confirma la reserva.
 
 ## Fuera de alcance
 

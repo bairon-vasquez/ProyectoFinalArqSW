@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Propuesto** (pendiente de aprobación) |
+| Estado | Aceptado |
 | Autor | Bairon Vásquez, redactado con el agente de IA |
 | Fecha | 08/12/2026 |
-| Aprobación de arquitectura | Pendiente: Sergio Velásquez (gerente de desarrollo) |
+| Aprobación de arquitectura | Sergio Velásquez (gerente de desarrollo), al aprobar el PR #189 (08/12/2026) |
 | Relacionados | [ADR-001](ADR-001-estilo-arquitectonico.md) (QR en `adaptadores/salida/qr/`), [ADR-002](ADR-002-backend.md) (backend), [ADR-006](ADR-006-persistencia.md) (el QR va después de confirmar), [spec de CU-08](../../specs/008-emitir-boletas/spec.md) |
 
 ## 1. Contexto
@@ -24,9 +24,9 @@ Las tres se instalaron con Python 3.12 en un entorno temporal el 08/12/2026. Nin
 
 En A y C se comprobó que generan un PNG válido para un código de 16 caracteres. B no se probó generando imágenes.
 
-## 3. Decisión propuesta
+## 3. Decisión
 
-**Opción A: `qrcode[png]`**, con las versiones fijadas en `requirements.txt`. Cumple lo que CU-08 necesita, evita `pillow` y no cambia lo que ya dicen los documentos. Si se prefiere la menor cantidad de paquetes, la opción C también sirve.
+**Se adopta la opción A: `qrcode[png]`**, con las versiones fijadas en `requirements.txt`. Cumple lo que CU-08 necesita, evita `pillow` y no cambia lo que ya dicen los documentos.
 
 ## 4. Consecuencias
 

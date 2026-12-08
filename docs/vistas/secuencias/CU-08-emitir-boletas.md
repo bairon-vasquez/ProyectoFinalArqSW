@@ -1,6 +1,6 @@
 # Secuencia CU-08: Emitir y enviar boletas
 
-Plan: [specs/008-emitir-boletas/plan.md](../../../specs/008-emitir-boletas/plan.md). Está condicionado al [ADR-009](../../adr/ADR-009-libreria-qr.md), propuesto.
+Plan: [specs/008-emitir-boletas/plan.md](../../../specs/008-emitir-boletas/plan.md).
 
 ```mermaid
 sequenceDiagram
