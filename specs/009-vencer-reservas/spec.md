@@ -23,7 +23,7 @@ Característica: CU-09 Vencer reservas sin pago confirmado
     Cuando el reloj llega a t0 + 10:00 y corre la tarea periódica
     Entonces la reserva queda vencida
     Y el cupo de la localidad vuelve de 6 a 10
-    # [NECESITA ACLARACIÓN: ¿se notifica al comprador cuando vence una reserva sin ningún pago, con pagos rechazados o con un pago pendiente? Los documentos solo piden el aviso para el pago iniciado sin respuesta (DT-02)]
+    Y no se notifica al comprador
 
   Escenario: CU09-E02 Límite del plazo (EAC-04)
     Dado una reserva de 4 boletas creada en t0
@@ -67,6 +67,7 @@ Característica: CU-09 Vencer reservas sin pago confirmado
     Cuando el reloj llega a t0 + 10:00 y corre la tarea periódica
     Entonces la reserva queda vencida y el cupo vuelve a 10
     Y el pago sigue pendiente, a la espera de la confirmación de la pasarela
+    Y no se notifica al comprador
 
   Escenario: CU09-E09 La confirmación llega después del vencimiento (relación con CU-10)
     Dado una reserva vencida por la tarea periódica con un pago pendiente
@@ -81,11 +82,31 @@ Característica: CU-09 Vencer reservas sin pago confirmado
     Y el pago queda rechazado con el motivo "sin respuesta de la pasarela"
     Y se notifica al comprador
     Y no se vuelve a consultar a la pasarela
-    # [NECESITA ACLARACIÓN: ¿qué debe decir la notificación al comprador? DT-02 deja que resuelva con la pasarela un posible cobro, pero no fija el contenido]
-    # [NECESITA ACLARACIÓN: el puerto de mensajería existe pero no tiene adaptador. ¿CU-09 construye los adaptadores de MENSAJERIA o los entrega CU-08 y CU-09 depende de él?]
-    # [NECESITA ACLARACIÓN: si la notificación falla, ¿la reserva queda vencida de todos modos? ¿Se reintenta el aviso?]
+    Y el aviso dice que la reserva venció, que no se emitieron boletas y que, si le hicieron el cobro, se contacte directamente con la pasarela de pago
 
-  # [NECESITA ACLARACIÓN: un pago iniciado puede no estar perdido, sino esperando todavía la respuesta (se pidió antes de t0 + 10:00). Si CU-09 ya lo rechazó y después la pasarela responde "aprobado" o "pendiente" a CU-07, ¿qué debe pasar? Hoy CU-07 guardaría esa respuesta encima y, si es "aprobado", confirmaría la reserva aunque su cupo ya se haya vendido a otro (contradice RN-03)]
+
+  Escenario: CU09-E14 Falla el envío del aviso
+    Dado una reserva con un pago iniciado sin respuesta y la mensajería fallando
+    Cuando el reloj llega a t0 + 10:00 y corre la tarea periódica
+    Entonces la reserva queda vencida, el cupo vuelve a 10 y el pago queda rechazado
+    Y el fallo del envío queda registrado
+    Y el aviso no se reintenta
+
+  Escenario: CU09-E15 La pasarela responde "aprobado" después del vencimiento (RN-07)
+    Dado un pago pedido en t0 + 9:59 cuya respuesta todavía no ha llegado
+    Cuando el reloj llega a t0 + 10:00 y después la pasarela responde "aprobado"
+    Entonces la respuesta se trata como una confirmación tardía, haya corrido o no la tarea periódica
+    Y la reserva solo se confirma si todavía hay cupo y se cumplen las demás condiciones de CU-10
+    Y en caso contrario se reembolsa el pago y se avisa al comprador
+    Y la localidad nunca queda con más boletas que su aforo
+
+  Escenario: CU09-E16 La pasarela responde "pendiente" o "rechazado" después del vencimiento
+    Dado un pago iniciado que la tarea periódica ya rechazó por falta de respuesta
+    Cuando la pasarela responde "pendiente"
+    Entonces el pago queda pendiente con su referencia, para que CU-10 procese su confirmación
+    Cuando en otro caso igual la pasarela responde "rechazado"
+    Entonces el pago queda rechazado con el motivo que dio la pasarela
+    Y en ningún caso la reserva vuelve a estar vigente
 
   Escenario: CU09-E11 La tarea no repite lo que ya hizo
     Dado una reserva ya vencida por la tarea periódica
@@ -118,7 +139,7 @@ El cupo no es un contador que se devuelva: es aforo − boletas pagadas − bole
 |---|---|
 | Actor | El sistema, por el reloj (tarea periódica). No hay acción del comprador ni pantalla |
 | Precondición | Existen reservas creadas con CU-06 |
-| Dependencias | CU-06 (la reserva), CU-07 (los pagos), Reloj y persistencia. El aviso al comprador depende de la mensajería (ver las aclaraciones) |
+| Dependencias | CU-06 (la reserva), CU-07 (los pagos), Reloj y persistencia. El aviso al comprador depende de la mensajería (P-03) |
 
 ## Cómo se prueba
 
@@ -131,6 +152,23 @@ El cupo no es un contador que se devuelva: es aforo − boletas pagadas − bole
 - Anular las reservas de un evento cancelado: CU-04.
 - Consultar el estado de la reserva: CU-11.
 
-## Preguntas abiertas
+## Decisiones propuestas
 
-Son las marcas `[NECESITA ACLARACIÓN]` del bloque anterior; la revisión termina cuando no quede ninguna.
+Resuelven las dudas de la primera versión. Quedan sujetas a la revisión del pull request.
+
+| ID | Tema | Decisión | Por qué |
+|---|---|---|---|
+| P-01 | Aviso al vencer | Solo se notifica el pago iniciado sin respuesta (DT-02) | Es el único aviso que piden los documentos |
+| P-02 | Contenido del aviso | Reserva vencida, sin boletas y, si hubo cobro, contactar a la pasarela | Mismo criterio que DT-01 |
+| P-03 | Adaptadores de mensajería | Los entrega CU-08, que va antes en el backlog. Si CU-09 se implementa primero, su `plan.md` los incluye (`MensajeriaConsola` y `MensajeriaArchivo`, [ADR-005](../../docs/adr/ADR-005-integracion-pasarelas-mensajeria.md)) | No agrega puertos ni adaptadores nuevos |
+| P-04 | Falla del aviso | El vencimiento se guarda primero; el fallo se registra y no se reintenta | La liberación del cupo (OB-04) no depende de la mensajería |
+| P-05 | Respuesta de la pasarela después del vencimiento | Se aplica RN-07, como en la confirmación tardía | Evita la sobreventa (RN-03) y no deja un cobro sin boletas ni reembolso |
+
+## Cambios que exige P-05 fuera de esta spec
+
+No se hacen en este pull request:
+
+- **CU-07:** al recibir la respuesta debe releer el pago y la vigencia de la reserva antes de guardar. Hoy confirma la reserva sin comprobarlo.
+- **CU-10:** la regla de confirmación tardía debe poder aplicarse a esa respuesta; CU-07 depende de que exista.
+- **[Vista lógica](../../docs/vistas/01-logica.md):** el pago rechazado por falta de respuesta puede pasar a pendiente, aprobado o reembolsado.
+- **DT-02 y [ADR-006](../../docs/adr/ADR-006-persistencia.md):** el riesgo de cobro sin resolver queda solo para cuando la respuesta nunca llega.
