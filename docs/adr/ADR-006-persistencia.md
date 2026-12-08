@@ -1,6 +1,6 @@
 # ADR-006: Persistencia de los datos y protección del cupo
 
-- Estado: Aceptado | Fecha: 27/11/2026 | Autora: Mariana García
+- Estado: Aceptado | Fecha: 27/11/2026 | Autora: Mariana García | Ajuste del 06/12/2026 (emisión de boletas en la transacción 2, DT-06): decisiones 1 y 2 tomadas el 06/12/2026 y la 3 por decidir, ver "Emisión de boletas en la misma transacción"
 
 Relacionados: [vision.md](../vision.md), [drivers.md](../drivers.md), [ADR-001](ADR-001-estilo-arquitectonico.md) (estilo hexagonal), [ADR-002](ADR-002-backend.md) (backend), [ADR-004](ADR-004-base-de-datos.md) (PostgreSQL), [ADR-005](ADR-005-integracion-pasarelas-mensajeria.md) (pago pendiente y confirmación posterior), [ADR-007](ADR-007-reloj-como-puerto.md) (el reloj como puerto) y la [vista de desarrollo](../vistas/03-desarrollo.md) (nombres de repositorios y archivos).
 
@@ -12,7 +12,7 @@ El [ADR-004](ADR-004-base-de-datos.md) eligió PostgreSQL y dejó para este ADR 
 - Una reserva con pago pendiente no se puede volver a pagar, y una reserva no se paga dos veces (RN-06, EAC-05, R-04).
 - El núcleo no depende de la base de datos ni del ORM y se comunica solo por puertos (RT-02).
 - El tiempo llega solo por el puerto Reloj, también cuando se consulta el cupo (RT-04).
-- El script de datos de demostración carga eventos, compradores y organizador (RT-11).
+- El script de datos de demostración carga eventos y compradores (RT-11). No carga organizador: la administración se protege con una clave en el `.env` ([ADR-008](ADR-008-acceso-organizador.md)).
 
 Fuerzas que tensionan la decisión:
 
@@ -123,7 +123,7 @@ La reserva pasa por dos transacciones cortas alrededor de la llamada a la pasare
 
 1. **Transacción 1 (CU-07).** Se bloquea la fila de la reserva, se comprueba que sigue vigente (con la hora del Reloj) y que **no tiene un pago activo**, y se inserta un intento de pago en estado `INICIADO`. Se confirma.
 2. **Sin transacción:** se llama a `PasarelaPago.iniciar_pago` ([ADR-005](ADR-005-integracion-pasarelas-mensajeria.md)).
-3. **Transacción 2.** Se bloquea el pago, se guarda su resultado (`APROBADO`, `RECHAZADO` o `PENDIENTE`) y su referencia. Si es `APROBADO`, **en esta misma transacción** se confirma la reserva y se emiten las boletas, para que no exista una boleta sin pago confirmado ni un pago confirmado sin boletas (ACID, ADR-004).
+3. **Transacción 2.** Se bloquea el pago, se guarda su resultado (`APROBADO`, `RECHAZADO` o `PENDIENTE`) y su referencia. Si es `APROBADO`, **en esta misma transacción** se confirma la reserva y se emiten las boletas, para que no exista una boleta sin pago confirmado ni un pago confirmado sin boletas (ACID, ADR-004). En la iteración 1 todavía no existe CU-08: esta transacción confirma la reserva sin emitir boletas (DT-06). Qué entra en la emisión y qué pasa si falla está decidido en la sección "Emisión de boletas en la misma transacción".
 
 El estado `INICIADO` es nuevo respecto a los tres estados del ADR-005 (aceptado el 2026-12-02).
 
@@ -133,6 +133,24 @@ Un pago está **activo** si su estado es `INICIADO`, `PENDIENTE` o `APROBADO`. U
 - **En la base:** un **índice único parcial** sobre el pago por reserva, solo para los estados activos (`UNIQUE (reserva_id) WHERE estado IN ('INICIADO', 'PENDIENTE', 'APROBADO')`). Si por un error del caso de uso dos intentos llegaran a insertarse, la base rechaza el segundo; el adaptador traduce ese error a una excepción de dominio. Esta defensa no depende de que el código se acuerde del bloqueo (R-02).
 
 **Confirmación tardía (CU-10).** Es idempotente, como exige el ADR-005. Se localiza el pago por su referencia (`UNIQUE`), se toman los bloqueos en el orden fijo (localidad antes que reserva y pago, porque la confirmación tardía puede necesitar el cupo, RN-07) y se **relee el estado**: si el pago ya no está `PENDIENTE`, no se hace nada.
+
+### Emisión de boletas en la misma transacción (ajuste del 06/12/2026, DT-06)
+
+**Fijado.** Cuando exista CU-08 (iteración 2), `PagarReserva` llama al puerto de entrada `EmitirBoletas` **dentro de la transacción 2**. El resultado `APROBADO` del pago, la reserva `CONFIRMADA` y las boletas se confirman juntos o no se confirma nada. La [vista de desarrollo](../vistas/03-desarrollo.md) también hace que `ProcesarConfirmacionPago` (CU-10) llame a `EmitirBoletas`, así que la misma regla le aplica a la confirmación tardía; su transacción ya toma localidad, reserva y pago.
+
+**El orden de bloqueos no cambia:** comprador → localidad → reserva → pago. Las boletas son filas nuevas que se insertan con la reserva y el pago ya bloqueados; la emisión no toma ningún bloqueo adicional. El cupo sigue contando las boletas pagadas por las reservas `CONFIRMADA` y no por filas de `Boleta` ([vista lógica](../vistas/01-logica.md)), así que emitir no cambia el cálculo del cupo.
+
+**Decisiones del gerente de desarrollo (Sergio Velásquez, 06/12/2026).** Las 1 y 2 quedaron decididas; la 3 sigue por decidir.
+
+| # | Qué decidir | Opciones | Decisión |
+|---|---|---|---|
+| 1 | **Qué entra en la transacción.** El paso 1 de la reserva exige que ningún sistema externo se llame mientras se sostiene un bloqueo, y en esta transacción están bloqueados la reserva y el pago. La vista de desarrollo dice que `EmitirBoletas` usa `GeneradorQR` (librería local) y `ServicioMensajeria` (envío externo) | **a)** Dentro: solo los códigos y las filas de `Boleta`; el QR y el envío van **después** de confirmar. **b)** Dentro: filas y QR (sin red); el envío va después de confirmar. **c)** Todo dentro, incluido el envío | **Decidido: a).** La transacción 2 solo inserta los códigos y las filas de `Boleta`. El QR y el envío se disparan después de confirmar, así que ningún sistema externo se llama con la reserva y el pago bloqueados, y un fallo de la mensajería no deshace un pago aprobado. La forma exacta (por ejemplo, un segundo método del mismo puerto `EmitirBoletas`) la fija el `plan.md` de CU-08, sin puertos nuevos |
+| 2 | **Si la emisión falla dentro de la transacción** (código repetido, error del QR). La pasarela ya devolvió `APROBADO`; si la transacción se revierte, el pago queda `INICIADO` y la DT-02 lo marcaría `RECHAZADO` al vencer la reserva aunque la pasarela haya cobrado | **a)** Reintentar la emisión (por ejemplo, con otro código) y, si sigue fallando, dejarlo como la DT-02. **b)** Confirmar el pago y la reserva y emitir las boletas después, de forma idempotente (rompe "pago confirmado sin boletas"). **c)** Revertir y pedir el reembolso a la pasarela con `PasarelaPago` | **Decidido: a).** Se reintenta la emisión con otro código y, si sigue fallando, se trata como cualquier falla de la transacción 2: DT-02. No se agregan estados ni reembolsos. Con la decisión 1 en a), la falla posible es un código repetido o un error de la base. En PostgreSQL un `INSERT` que viola `UNIQUE` aborta toda la transacción, así que el reintento necesita un punto de guardado o comprobar el código antes; lo resuelve el `plan.md` de CU-08. **Riesgo que se mantiene:** si el reintento no basta, la DT-02 marca `RECHAZADO` un pago que la pasarela pudo cobrar |
+| 3 | **Cómo comparte la transacción `EmitirBoletas`.** Debe usar la `UnidadDeTrabajo` que `PagarReserva` ya abrió; el mecanismo (compartir la misma unidad por constructor, o recibir los repositorios de la unidad abierta) no está en la vista de desarrollo | Se resuelve en el `plan.md` de CU-08, sin crear puertos nuevos | **Por decidir** |
+
+Qué afecta cada decisión: la 1 deja los bloqueos de reserva y pago sin llamadas externas y hace que la caída de la mensajería no impida un pago; la 2 mantiene el riesgo de la DT-02; la 3 solo cambia el código de CU-08. Ninguna cambia el orden de bloqueos.
+
+**Pendiente para el `plan.md` de CU-08 (PA-09).** Dónde se genera la imagen QR ya está decidido (adaptador `GeneradorQRImagen`, ADR-001). Falta decidir de dónde sale la aleatoriedad del código y cómo se evita repetirlo; se decide en el plan de CU-08, o en un ADR-009 si necesita una librería nueva. No se decide aquí.
 
 ### Migraciones
 
@@ -176,6 +194,7 @@ El script (`src/backend/scripts/`) usa **los mismos repositorios y la misma `Uni
 
 - **EAC-03:** diez solicitudes simultáneas sobre una localidad con un cupo, repetido cinco veces (propuesta del equipo, [drivers.md](../drivers.md)): exactamente una reserva y nueve respuestas de cupo agotado, y la base nunca muestra un cupo negativo. Se registra en `validacion.md` de CU-06 con salida de consola como evidencia.
 - **EAC-05:** dos intentos simultáneos de pagar la misma reserva producen un solo pago activo; el segundo recibe el rechazo de RN-06.
+- **Boletas (cuando exista CU-08):** un pago aprobado deja la reserva `CONFIRMADA` con tantas boletas como la cantidad de la reserva, cada una con un código distinto. Si la emisión falla, no queda ni el pago `APROBADO` ni la reserva `CONFIRMADA` sin boletas. El caso de falla sigue la decisión 2: se reintenta y, si no basta, se trata como la DT-02.
 - **Regla de dependencia:** la búsqueda de imports del [checklist](../equipo/checklist-revision.md) devuelve vacío para `sqlalchemy` en `src/backend/nucleo/`.
 
 ## Qué debía confirmarse tras la clase de arquitectura hexagonal
@@ -190,3 +209,6 @@ Revisado y aprobado el 03/12/2026 por Sergio Velásquez (gerente de desarrollo).
 | 4 | Bloqueo por comprador para el límite de 4 boletas (RN-04) | **Decidido:** sí; el comprador tiene fila propia ([vista de desarrollo](../vistas/03-desarrollo.md)) |
 | 5 | Aprobación de Sergio Velásquez como gerente de desarrollo (`normas.md`, sección 3) | **Aprobado** en el PR #13 (03/12/2026) y confirmado en esta revisión |
 | 6 | Si este ADR sigue válido en caso de que ADR-001 cambie a Clean Architecture | **No aplica:** el ADR-001 se aceptó con arquitectura hexagonal el 03/12/2026 |
+| 7 | Qué entra en la transacción de la emisión de boletas (DT-06, decisión 1) | **Decidido (06/12/2026):** solo códigos y filas; el QR y el envío van después de confirmar |
+| 8 | Qué pasa si la emisión falla después de que la pasarela aprobó (DT-06, decisión 2) | **Decidido (06/12/2026):** reintento y, si no basta, DT-02 |
+| 9 | Cómo comparte `EmitirBoletas` la transacción de `PagarReserva` (DT-06, decisión 3) | **Por decidir**, en el `plan.md` de CU-08 |
