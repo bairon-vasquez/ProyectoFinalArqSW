@@ -23,7 +23,7 @@ Característica: CU-08 Emitir y enviar boletas con QR
     Cuando paga la reserva
     Entonces el pago queda aprobado, la reserva queda confirmada y existen 2 boletas emitidas de esa reserva
     Y las 2 boletas tienen códigos distintos
-    # [NECESITA ACLARACIÓN: ¿qué formato tiene el código de una boleta (longitud y caracteres)?]
+    Y cada código tiene 16 caracteres del alfabeto "ABCDEFGHJKLMNPQRSTUVWXYZ23456789" (D-01)
 
   # Trazas: RN-08
   Escenario: CU08-E02 Una boleta por cada cupo
@@ -36,14 +36,14 @@ Característica: CU-08 Emitir y enviar boletas con QR
     Dado una reserva vigente de 2 boletas de un comprador cuya respuesta es "aprobado"
     Cuando paga la reserva
     Entonces después de confirmarse el pago el comprador recibe por la mensajería los códigos de sus 2 boletas y la imagen QR de cada una
-    # [NECESITA ACLARACIÓN: ¿se envía una sola notificación con todas las boletas o una por boleta?]
-    # [NECESITA ACLARACIÓN: ¿qué datos lleva la notificación además del código y el QR (evento, fecha, hora, lugar, localidad, monto) y cuál es su asunto?]
-    # [NECESITA ACLARACIÓN: ¿el comprador también debe ver sus boletas con QR en la pantalla de pago, o solo las recibe por la notificación?]
+    Y llega una sola notificación con las 2 boletas, con el asunto "Tus boletas: <nombre del evento>" (D-03)
+    Y su texto incluye el evento, la fecha, la hora de inicio, el lugar, la localidad, la cantidad y los 2 códigos (D-04)
+    Y la pantalla de pago no muestra las boletas ni los QR (D-05)
 
   # Trazas: RN-08, PA-09
   Escenario: CU08-E04 El QR corresponde al código
     Dado una boleta emitida
-    Cuando se lee la imagen QR que se envió al comprador
+    Cuando se lee la imagen QR que se envió al comprador, tomada de los PNG que guarda la mensajería "archivo"
     Entonces el texto leído es exactamente el código de esa boleta
 
   # Trazas: RN-06, RN-08
@@ -72,27 +72,32 @@ Característica: CU-08 Emitir y enviar boletas con QR
 
   # Trazas: RN-08, ADR-006 (decisión 2), DT-02
   Escenario: CU08-E09 La emisión sigue fallando
-    Dado un pago que la pasarela aprobó y una emisión que falla también al reintentarla
+    Dado un pago que la pasarela aprobó y una boleta para la que fallan 3 intentos de guardarla (D-06)
     Cuando se intenta confirmar el pago
     Entonces no queda el pago aprobado, ni la reserva confirmada, ni ninguna boleta, y no se envía ninguna notificación
     Y el pago se trata como el de la DT-02: al vencer la reserva queda rechazado (lo aplica CU-09)
-    # [NECESITA ACLARACIÓN: ¿cuántas veces se reintenta la emisión antes de darla por fallida?]
-    # [NECESITA ACLARACIÓN: ¿qué se le informa al comprador en ese momento, si la pasarela ya aprobó el cobro?]
+    Y el comprador ve un error que le dice que el pago no se pudo confirmar, que no pague de nuevo y que, si le cobraron, se comunique con la pasarela (D-07)
 
   # Trazas: RN-08, ADR-006 (decisión 1)
   Escenario: CU08-E10 Falla la mensajería después de confirmar
     Dado una reserva vigente de un comprador cuya respuesta es "aprobado" y una mensajería que falla al enviar
     Cuando paga la reserva
     Entonces el pago queda aprobado, la reserva queda confirmada y las boletas siguen emitidas
-    # [NECESITA ACLARACIÓN: si falla el envío o la generación del QR, ¿se reintenta, se puede reenviar después o solo se registra el fallo?]
-    # [NECESITA ACLARACIÓN: en ese caso, ¿qué ve el comprador al pagar?]
+    Y el fallo queda en el registro del backend, sin reintento ni reenvío (D-08)
+    Y el comprador ve "pago aprobado", como en un pago sin fallos (D-09)
+
+  # Trazas: RN-08, PA-09, ADR-006 (decisión 1)
+  Escenario: CU08-E14 Falla la generación del QR después de confirmar
+    Dado una reserva vigente de un comprador cuya respuesta es "aprobado" y un generador de QR que falla
+    Cuando paga la reserva
+    Entonces el pago, la reserva y las boletas quedan como en CU08-E01, no se envía la notificación y el fallo queda en el registro del backend (D-08)
 
   # Trazas: EAC-07, RN-08
   Escenario: CU08-E11 Códigos únicos, aleatorios y no consecutivos
     Dado 100 boletas emitidas
     Cuando se consultan sus códigos en el orden en que se emitieron
     Entonces hay 0 códigos repetidos y 0 pares seguidos con códigos consecutivos
-    # [NECESITA ACLARACIÓN: con el formato de código que se elija, ¿cuándo se considera que dos códigos son "consecutivos"?]
+    # Dos códigos son consecutivos si, leídos como números en base 32 con ese alfabeto, difieren en 1 (D-02)
 
   # Trazas: EAC-02, OB-03, RT-05, ADR-005
   Escenario: CU08-E12 Cambio de mensajería por configuración
@@ -100,8 +105,8 @@ Característica: CU-08 Emitir y enviar boletas con QR
     Cuando se ejecuta CU08-E03, se cambia el `.env` a `archivo`, se reinicia y se repite
     Entonces con "consola" la notificación aparece en la consola del backend y con "archivo" queda escrita en un archivo de registro
     Y las boletas se emiten igual en los dos casos y `git diff --name-only HEAD` queda vacío
-    # [NECESITA ACLARACIÓN: ¿en qué archivo escribe el adaptador "archivo" y se puede cambiar su ruta por el `.env`?]
-    # [NECESITA ACLARACIÓN: en consola y archivo, ¿cómo debe verse la imagen QR para poder comprobarla (imagen guardada aparte, texto codificado u otra forma)?]
+    Y el archivo es `notificaciones/notificaciones.log`, en la raíz del repositorio (D-10)
+    Y "consola" muestra el texto y el número de imágenes adjuntas; "archivo" además guarda cada QR como PNG en `notificaciones/adjuntos/` (D-11)
 
   # Trazas: PA-04, RT-05, ADR-005
   Escenario: CU08-E13 Mensajería mal configurada
@@ -162,8 +167,21 @@ No son preguntas sobre el comportamiento; el [ADR-006](../../docs/adr/ADR-006-pe
 - De dónde sale la aleatoriedad del código y cómo se evita repetirlo (PA-09).
 - Cómo comparte `EmitirBoletas` la transacción de `PagarReserva` (decisión 3, por decidir).
 
-## Preguntas abiertas
+## Decisiones sobre las preguntas abiertas
 
-Además de las marcas dentro de los escenarios:
+Propuestas el 08/12/2026 a pedido de Bairon Vásquez, redactadas con el agente de IA. Valen cuando Sergio Velásquez apruebe la spec.
 
-- **Reservas confirmadas sin boletas.** [NECESITA ACLARACIÓN: las reservas confirmadas antes de CU-08 no tienen boletas; ¿hay que emitírselas o basta con volver a cargar los datos de demostración?]
+- **D-01. Formato del código:** 16 caracteres de `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`, sin `I`, `O`, `0` ni `1` para no confundirlos al leerlos. Son 32 caracteres, así que hay 80 bits posibles.
+- **D-02. "Consecutivos":** dos códigos que, leídos como números en base 32 con ese alfabeto y en ese orden, difieren en 1.
+- **D-03. Una notificación por reserva confirmada**, con todas sus boletas y los QR en el mismo orden que los códigos.
+- **D-04. Contenido:** el asunto y los datos de CU08-E03. No lleva el monto.
+- **D-05. Pantalla de pago:** no cambia. RN-08 dice que el comprador recibe las boletas por notificación, y mostrarlas pediría trabajo en la API y en Angular que ningún requisito exige.
+- **D-06. Reintentos:** hasta 3 intentos por boleta, cada uno con un código nuevo.
+- **D-07. La emisión falla del todo:** se informa lo de CU08-E09. No se piden reembolsos ni se agregan estados (ADR-006, decisión 2).
+- **D-08. Falla el QR o el envío:** se registra en el backend y no se reintenta ni se reenvía.
+- **D-09. Lo que ve el comprador en ese caso:** "pago aprobado", porque el pago y las boletas sí quedaron guardados.
+- **D-10. Archivo de la mensajería:** ruta fija, sin variable nueva en el `.env`. La carpeta `notificaciones/` no se versiona.
+- **D-11. QR en los simulados:** como en CU08-E12.
+- **D-12. Reservas confirmadas antes de CU-08:** no se les emiten boletas. La demostración parte de una base nueva.
+
+**Consecuencia que se acepta (D-08 y D-09):** si falla el envío, el comprador no recibe sus boletas, la pantalla no se lo dice y el sistema no las reenvía. Se propone registrarlo como deuda técnica en [arquitectura.md](../../docs/arquitectura.md#9-riesgos-y-deuda-técnica).
