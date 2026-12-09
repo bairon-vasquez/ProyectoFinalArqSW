@@ -17,7 +17,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: dominio
 
-- [ ] T-04-01 Excepción `EventoNoPublicado`
+- [x] T-04-01 Excepción `EventoNoPublicado`
       Archivos: src/backend/nucleo/dominio/excepciones.py
       Escenarios: CU04-E06, E07
       Depende de: ninguna

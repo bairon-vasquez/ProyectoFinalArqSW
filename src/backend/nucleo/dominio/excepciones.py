@@ -105,3 +105,10 @@ class PagoNoEncontrado(ErrorDeDominio):
 
 class NotificacionInvalida(ErrorDeDominio):
     """La notificación no tiene el formato de la pasarela. La lanza el adaptador (CU10-E13)."""
+
+
+# --- CU-04 Cancelar evento (plan de CU-04: 409) ---
+
+
+class EventoNoPublicado(ErrorDeDominio):
+    """Solo se cancela un evento PUBLICADO; el mensaje dice su estado (CU04-E06, E07)."""
