@@ -54,6 +54,7 @@ CODIGO_HTTP_POR_DEFECTO = 400
 
 MENSAJE_DE_DOMINIO = "La operación no se pudo realizar."
 ERRORES_HTTP: dict[int, tuple[str, str]] = {
+    401: ("AccesoNoAutorizado", "La clave de administración falta o no es correcta."),
     404: ("RecursoNoEncontrado", "El recurso pedido no existe."),
     405: ("MetodoNoPermitido", "El método no está permitido en este recurso."),
 }

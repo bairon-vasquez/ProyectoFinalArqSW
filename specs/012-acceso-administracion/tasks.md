@@ -13,7 +13,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptador de entrada
 
-- [ ] T-12-01 Respuesta 401 `AccesoNoAutorizado`
+- [x] T-12-01 Respuesta 401 `AccesoNoAutorizado`
       Archivos: src/backend/adaptadores/entrada/api/errores.py
       Escenarios: CU12-E02, E03
       Depende de: ninguna
