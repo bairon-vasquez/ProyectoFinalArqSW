@@ -85,7 +85,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Validación
 
-- [ ] T-12-13 Validación de CU-12
+- [x] T-12-13 Validación de CU-12
       Archivos: specs/012-acceso-administracion/validacion.md
       Escenarios: CU12-E01 a E11
       Depende de: T-12-01 a T-12-12
