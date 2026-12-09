@@ -125,7 +125,7 @@ Cada concepto se llama igual en la documentación, el código, la base de datos,
 - **Cartelera** (`ConsultarCartelera`): lista de eventos publicados con su cupo.
 - **Comprador** (`Comprador`): quien compra; se identifica con documento, correo y celular, sin contraseña.
 - **Tipo de público** (`TipoPublico`): estudiante, egresado, ambos o ninguno, según el SIA.
-- **Organizador** (rol de la parte `admin/`, con acceso por `AccederAdministracion`): registra, publica y cancela eventos.
+- **Organizador** (rol de la parte `admin/`, con acceso por la clave de administración, [ADR-008](adr/ADR-008-acceso-organizador.md)): registra, publica y cancela eventos.
 - **Reserva** (`Reserva`): apartado de 1 a 4 boletas de una localidad durante 10 minutos.
 - **Reserva vigente** (`Reserva.esta_vigente(ahora)`): sin pago confirmado y todavía dentro del plazo según el Reloj.
 - **Vencimiento** (`Reserva.vence_en`, `VencerReservas`): fin de los 10 minutos; libera el cupo.

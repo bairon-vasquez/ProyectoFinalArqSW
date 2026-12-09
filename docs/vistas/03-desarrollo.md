@@ -28,8 +28,7 @@ src/
 │   │   │   ├── emitir_boletas.py                   # CU-08  ServicioEmitirBoletas
 │   │   │   ├── vencer_reservas.py                  # CU-09  ServicioVencerReservas
 │   │   │   ├── procesar_confirmacion_pago.py       # CU-10  ServicioProcesarConfirmacionPago
-│   │   │   ├── consultar_estado_reserva.py         # CU-11  ServicioConsultarEstadoReserva
-│   │   │   └── acceder_administracion.py           # CU-12  ServicioAccederAdministracion
+│   │   │   └── consultar_estado_reserva.py         # CU-11  ServicioConsultarEstadoReserva
 │   │   └── puertos/
 │   │       ├── entrada/                # PUERTOS DE ENTRADA: interfaz y DTO de cada caso de uso
 │   │       │   └── (los mismos nombres de archivo de aplicacion/: RegistrarEvento, ReservarBoletas…)
@@ -45,7 +44,7 @@ src/
 │   │   ├── entrada/
 │   │   │   └── api/                    # FastAPI + Pydantic (ADR-002)
 │   │   │       ├── aplicacion.py       # crea la aplicación FastAPI y configura CORS (CORS_ORIGEN)
-│   │   │       ├── rutas_admin.py      # CU-01 a CU-04, CU-12
+│   │   │       ├── rutas_admin.py      # CU-01 a CU-04; exige la clave de administración (CU-12, ADR-008)
 │   │   │       ├── rutas_comprador.py  # CU-05, CU-06, CU-07, CU-11
 │   │   │       ├── rutas_notificaciones_pago.py  # CU-10 (ADR-005)
 │   │   │       ├── rutas_demo.py       # adelantar el RelojControlable; solo con RELOJ=controlable (ADR-007)
@@ -98,7 +97,7 @@ flowchart LR
 
     subgraph NUC["nucleo"]
         subgraph CU["puertos de entrada"]
-            CUadm(["RegistrarEvento · EditarEvento<br/>PublicarEvento · CancelarEvento<br/>AccederAdministracion"])
+            CUadm(["RegistrarEvento · EditarEvento<br/>PublicarEvento · CancelarEvento"])
             CUcomp(["ConsultarCartelera · ReservarBoletas<br/>PagarReserva · ConsultarEstadoReserva"])
             CUsis(["EmitirBoletas · VencerReservas<br/>ProcesarConfirmacionPago"])
         end
@@ -169,7 +168,8 @@ Cada caso de uso tiene tres piezas:
 **Los llama `rutas_admin`:**
 - `RegistrarEvento`, `EditarEvento` y `PublicarEvento` (CU-01 a CU-03). Usan los repositorios y `UnidadDeTrabajo`; `RegistrarEvento` y `PublicarEvento` usan además `Reloj` para rechazar un evento ya iniciado.
 - `CancelarEvento` (CU-04). Además usa `PasarelaPago` y `ServicioMensajeria`.
-- `AccederAdministracion` (CU-12). Usa los repositorios; el mecanismo está por definir (S-03, PA-08).
+
+CU-12 (acceder a la administración) no tiene puerto de entrada ni servicio: `rutas_admin` verifica la clave de administración, que `arranque.py` lee del `.env` y le entrega ([ADR-008](../adr/ADR-008-acceso-organizador.md)). El núcleo no cambia.
 
 **Los llama `rutas_comprador`:**
 - `ConsultarCartelera` (CU-05). Usa los repositorios y `Reloj`.
