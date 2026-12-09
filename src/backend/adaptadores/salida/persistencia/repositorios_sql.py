@@ -33,7 +33,7 @@ from nucleo.dominio.comprador import Comprador
 from nucleo.dominio.evento import EstadoEvento, Evento, Localidad
 from nucleo.dominio.excepciones import CodigoRepetido, PagoPendiente
 from nucleo.dominio.pago import ESTADOS_ACTIVOS, EstadoPago, Pago
-from nucleo.dominio.reserva import Boleta, EstadoReserva, Reserva
+from nucleo.dominio.reserva import Boleta, EstadoBoleta, EstadoReserva, Reserva
 from nucleo.puertos.salida.repositorios import (
     BoletasOcupadas,
     RepositorioCompradores,
@@ -263,6 +263,29 @@ class RepositorioReservasSQL(RepositorioReservas):
         )
         modelos = self._unidad_de_trabajo.sesion.scalars(consulta)
         return [boleta_a_dominio(modelo) for modelo in modelos]
+
+    def listar_del_evento_bloqueadas(self, evento_id: int) -> list[Reserva]:
+        localidades = select(LocalidadModelo.id).where(LocalidadModelo.evento_id == evento_id)
+        consulta = (
+            select(ReservaModelo)
+            .where(ReservaModelo.localidad_id.in_(localidades))
+            .order_by(ReservaModelo.id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        modelos = self._unidad_de_trabajo.sesion.scalars(consulta)
+        return [reserva_a_dominio(modelo) for modelo in modelos]
+
+    def reembolsar_boletas(self, reserva_id: int) -> None:
+        sesion = self._unidad_de_trabajo.sesion
+        consulta = select(BoletaModelo).where(
+            BoletaModelo.reserva_id == reserva_id, BoletaModelo.estado == EstadoBoleta.EMITIDA
+        )
+        for modelo in sesion.scalars(consulta):
+            boleta = boleta_a_dominio(modelo)
+            boleta.reembolsar()
+            modelo.estado = boleta.estado
+        sesion.flush()
 
     @staticmethod
     def _del_comprador_en_el_evento(

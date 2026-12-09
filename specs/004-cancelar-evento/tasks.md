@@ -63,7 +63,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU04-E06, E07, E08, E15
       Depende de: T-04-05
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-04-09 Implementar `listar_del_evento_bloqueadas` (por identificador) y `reembolsar_boletas`
+- [x] T-04-09 Implementar `listar_del_evento_bloqueadas` (por identificador) y `reembolsar_boletas`
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py (`RepositorioReservasSQL`)
       Escenarios: CU04-E01, E10, E11, E14, E15, E20, E21
       Depende de: T-04-04, T-04-06
