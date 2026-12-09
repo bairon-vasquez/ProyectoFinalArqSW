@@ -22,7 +22,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU04-E06, E07
       Depende de: ninguna
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-04-02 `Evento.cancelar()`, solo desde `PUBLICADO`
+- [x] T-04-02 `Evento.cancelar()`, solo desde `PUBLICADO`
       Archivos: src/backend/nucleo/dominio/evento.py
       Escenarios: CU04-E01, E02, E05, E06, E07, E19
       Depende de: T-04-01
