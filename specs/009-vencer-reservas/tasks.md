@@ -52,7 +52,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Una tarea por commit, de a
       Escenarios: CU09-E01, E12
       Depende de: T-09-05
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-09-08 Parámetro `vencer_reservas` en `crear_aplicacion`
+- [x] T-09-08 Parámetro `vencer_reservas` en `crear_aplicacion`
       Archivos: src/backend/adaptadores/entrada/api/aplicacion.py
       Escenarios: CU09-E01, E12, E13
       Depende de: T-09-07
