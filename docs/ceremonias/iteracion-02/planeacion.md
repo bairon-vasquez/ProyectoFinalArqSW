@@ -6,7 +6,7 @@ Fuentes: [priorización](../../priorizacion.md), [matriz de los drivers](../../d
 
 ## Verificación del acta
 
-- **El total de horas no supera la capacidad:** **No se cumple.** La capacidad es de 9,6 h y el trabajo de la sección 5 suma 58,75 h.
+- **El total de horas no supera la capacidad:** **No se cumple.** La capacidad es de 57,6 h y el trabajo de la sección 5 suma 58,75 h: faltan 1,15 h.
 - **Cada persona tiene tareas de código:** **Sí** (sección 5).
 - **Todas las tareas tienen responsable:** **Sí.** CU-11 y CU-02 tienen responsable, pero todavía no están descompuestos en tareas.
 - **El total incluye todo el trabajo:** **Sí**, lo conocido al 09/12/2026, incluidos los entregables y las revalidaciones.
@@ -23,19 +23,18 @@ Acordado a partir del enunciado y de la [priorización](../../priorizacion.md): 
 
 ## 3. Capacidad
 
-Se toma la misma de la iteración 1: 9,6 h del equipo completo (7 h por persona, menos 3 h de reuniones y 20 % de imprevistos, ver [capacidad](../../equipo/capacidad-y-sub-issues.md)).
+57,6 h del equipo completo, 19,2 h por persona. Equivale a 27 h disponibles de cada uno, menos 3 h de reuniones y 20 % de imprevistos.
+
+El [cálculo inicial](../../equipo/capacidad-y-sub-issues.md) era de 9,6 h (7 h por persona), pero en la iteración 1 el equipo trabajó [66 h reales](../iteracion-01/retrospectiva.md). Por eso se ajustó el 09/12/2026 a seis veces esa cifra.
 
 Por persona:
 
-- **Bairon Vásquez:** 3,2 h, calculado como (7 h − 3 h) × 0,8.
-- **Sergio Velásquez:** 3,2 h, calculado como (7 h − 3 h) × 0,8.
-- **Mariana García:** 3,2 h, calculado como (7 h − 3 h) × 0,8.
-- **Total:** 9,6 h.
+- **Bairon Vásquez:** 19,2 h, calculado como (27 h − 3 h) × 0,8.
+- **Sergio Velásquez:** 19,2 h, calculado como (27 h − 3 h) × 0,8.
+- **Mariana García:** 19,2 h, calculado como (27 h − 3 h) × 0,8.
+- **Total:** 57,6 h.
 
-Frente a las 36 h de los casos de uso, según la [matriz de los drivers](../../drivers.md#54-orden-del-backlog-según-dependencias) (incluyen especificación, plan, tareas, implementación y validación):
-
-- **Realista (9,6 h redondeadas):** 10 h de capacidad, holgura de −26 h. ¿Alcanza? No.
-- **Máximo (las 7 h de cada uno solo construyendo):** 21 h de capacidad, holgura de −15 h. ¿Alcanza? No.
+Las 36 h de los casos de uso según la [matriz de los drivers](../../drivers.md#54-orden-del-backlog-según-dependencias) (incluyen especificación, plan, tareas, implementación y validación) caben en esa capacidad. Con las tareas ya detalladas y los entregables, el trabajo sube a 58,75 h (sección 5) y la supera por 1,15 h.
 
 ## 4. Ítems seleccionados
 
@@ -78,18 +77,18 @@ En total, 36 h. No se recorta ninguno: CU-11 y CU-02 siguen en la iteración. Si
 
 Estado al 09/12/2026. Las horas y el avance de cada caso de uso salen de su `tasks.md`; las de las demás tareas, de sus issues.
 
-### Sergio Velásquez: 20 h
+### Sergio Velásquez: 23 h
 
 - **CU-09**, vencer reservas: 13 tareas, 5,25 h. 10 en `main` ([tareas](../../../specs/009-vencer-reservas/tasks.md)).
 - **CU-10**, procesar la confirmación: 16 tareas, 11,75 h. Las 16 en `main` ([tareas](../../../specs/010-procesar-confirmacion/tasks.md)).
+- **CU-02**, editar un borrador (#35): 3 h. Sin tareas todavía. Pasó de Mariana García a Sergio Velásquez el 09/12/2026.
 - **E-07** (#258), vistas de procesos y física y secuencias: 1,5 h.
 - **T-07-25** (#265), cerrar el margen de sobreventa de CU-07: 1,5 h.
 
-### Mariana García: 23,75 h
+### Mariana García: 20,75 h
 
 - **CU-04**, cancelar evento: 24 tareas, 12,25 h. Ninguna en `main` todavía ([tareas](../../../specs/004-cancelar-evento/tasks.md)).
 - **CU-12**, acceso a la administración: 13 tareas, 4,75 h. Las 13 en `main` ([tareas](../../../specs/012-acceso-administracion/tasks.md)).
-- **CU-02**, editar un borrador (#35): 3 h. Sin tareas todavía.
 - **T-03-06** (#255) y **T-07-24** (#256), revalidaciones: 0,75 h.
 - **E-08** (#259), **E-10** (#261), **E-11** (#262) y **E-13** (#264), arquitectura, retrospectiva, tablero y acta de revisión: 3 h.
 
@@ -105,15 +104,15 @@ Estado al 09/12/2026. Las horas y el avance de cada caso de uso salen de su `tas
 
 ### Resumen
 
-- **Sergio Velásquez:** 20 h.
-- **Mariana García:** 23,75 h.
+- **Sergio Velásquez:** 23 h.
+- **Mariana García:** 20,75 h.
 - **Bairon Vásquez:** 14 h.
 - **Compartida:** 1 h.
 - **Total:** 58,75 h. De ellas, 49,25 h son de casos de uso, frente a las 36 h de la matriz.
 
 ## 6. Riesgos
 
-- **R-01.** **No alcanzar con el tiempo** ([visión](../../vision.md#riesgos)): 36 h frente a 9,6 h. Además, en la iteración 1 las tareas detalladas superaron las horas de la matriz (32,25 h frente a 29 h). *Mitigación:* ejecutar por prioridad y aplicar el orden de recorte.
+- **R-01.** **No alcanzar con el tiempo** ([visión](../../vision.md#riesgos)): 58,75 h de trabajo frente a 57,6 h de capacidad. Además, en la iteración 1 las tareas detalladas superaron las horas de la matriz (32,25 h frente a 29 h). *Mitigación:* ejecutar por prioridad y aplicar el orden de recorte.
 - **R-07.** **Documentación que no coincide con el código** ([visión](../../vision.md#riesgos)). *Mitigación:* actualizar la arquitectura en esta iteración y registrar la deuda técnica.
 - **Nuevo.** **CU-08 cambia el pago ya construido:** la emisión de boletas debe ir en la misma transacción que confirma el pago, con un ajuste del ADR-006 (DT-06). *Mitigación:* decidirlo en el plan de CU-08 antes de implementar.
 - **Nuevo.** **Cadena de dependencias:** CU-04 depende de CU-08 y CU-10, y CU-10 de CU-09. Un atraso en los primeros deja sin construir los demás. *Mitigación:* empezar por CU-08 y CU-09.
