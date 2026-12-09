@@ -43,7 +43,7 @@ Usamos las vistas 4+1.
 
 ### Configuración de adaptadores
 
-`arranque.py` lee `PASARELA_PAGO`, `MENSAJERIA`, `SIA`, `RELOJ` y `DATABASE_URL` del `.env` y conecta cada puerto con su adaptador. Si una variable falta o está mal, el backend no arranca. Cambiar de adaptador no requiere editar código.
+`arranque.py` lee `PASARELA_PAGO`, `MENSAJERIA`, `SIA`, `RELOJ` y `DATABASE_URL` del `.env` y conecta cada puerto con su adaptador. También lee `CLAVE_ADMINISTRACION` y se la entrega al adaptador de entrada, que la exige en las rutas de administración ([ADR-008](adr/ADR-008-acceso-organizador.md)). Si una variable falta o está mal, el backend no arranca. Cambiar de adaptador no requiere editar código.
 
 Más detalle: [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md), [ADR-007](adr/ADR-007-reloj-como-puerto.md), [ejemplo del .env](../.env.example), [README](../README.md#configuración-de-adaptadores) y [vista de desarrollo](vistas/03-desarrollo.md#3-catálogo-de-elementos).
 

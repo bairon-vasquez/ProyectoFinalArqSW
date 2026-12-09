@@ -77,7 +77,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU12-E10
       Depende de: T-12-08, T-12-10
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-12-12 Agregar la variable a la sección 6
+- [x] T-12-12 Agregar la variable a la sección 6
       Archivos: docs/arquitectura.md
       Escenarios: CU12-E11
       Depende de: T-12-04
