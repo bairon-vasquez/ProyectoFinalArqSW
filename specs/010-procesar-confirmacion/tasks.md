@@ -16,7 +16,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: dominio
 
-- [ ] T-10-01 `ResultadoReembolso` y `Pago.reembolsar()`
+- [x] T-10-01 `ResultadoReembolso` y `Pago.reembolsar()`
       Archivos: src/backend/nucleo/dominio/pago.py
       Escenarios: CU10-E05, E14
       Depende de: ninguna
