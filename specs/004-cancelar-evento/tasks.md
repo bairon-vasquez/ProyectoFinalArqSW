@@ -81,7 +81,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU04-E01, E05, E16
       Depende de: ninguna
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-04-12 `ServicioCancelarEvento`: primera transacción, sin llamadas externas (bloquea, cancela el evento, anula las reservas vigentes y anota reembolsos y avisos)
+- [x] T-04-12 `ServicioCancelarEvento`: primera transacción, sin llamadas externas (bloquea, cancela el evento, anula las reservas vigentes y anota reembolsos y avisos)
       Archivos: src/backend/nucleo/aplicacion/cancelar_evento.py
       Escenarios: CU04-E01, E02, E05, E06, E07, E08, E10, E11, E15, E19, E20, E21
       Depende de: T-04-02, T-04-03, T-04-08, T-04-09, T-04-10, T-04-11
