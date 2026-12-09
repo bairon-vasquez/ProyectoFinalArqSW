@@ -140,7 +140,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU04-E16
       Depende de: T-04-18
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-04-22 Pantalla `cancelar-evento`: lista de publicados, confirmación y resumen
+- [x] T-04-22 Pantalla `cancelar-evento`: lista de publicados, confirmación y resumen
       Archivos: src/frontend/src/app/admin/cancelar-evento/ (componente, plantilla y estilos)
       Escenarios: CU04-E16
       Depende de: T-04-21

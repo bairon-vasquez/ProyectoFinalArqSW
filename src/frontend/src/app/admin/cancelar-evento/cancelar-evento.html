@@ -1,0 +1,84 @@
+<main>
+  <h1>Eventos publicados</h1>
+
+  @if (resumen(); as resultado) {
+    <section role="status">
+      <h2>Evento {{ resultado.evento_id }}, {{ resultado.nombre }}: {{ resultado.estado }}.</h2>
+      <p>Reservas anuladas: {{ resultado.reservas_anuladas }}.</p>
+
+      <p>Reembolsos hechos: {{ resultado.reembolsos_hechos.length }}.</p>
+      @if (resultado.reembolsos_hechos.length) {
+        <ul>
+          @for (reembolso of resultado.reembolsos_hechos; track reembolso.referencia) {
+            <li>
+              Documento {{ reembolso.documento }}:
+              {{ reembolso.monto | currency: 'COP' : 'symbol-narrow' : '1.0-0' : 'es-CO' }},
+              referencia {{ reembolso.referencia }}
+            </li>
+          }
+        </ul>
+      }
+
+      <p>Reembolsos fallidos: {{ resultado.reembolsos_fallidos.length }}.</p>
+      @if (resultado.reembolsos_fallidos.length) {
+        <p>Hay que atenderlos a mano:</p>
+        <ul>
+          @for (reembolso of resultado.reembolsos_fallidos; track reembolso.referencia) {
+            <li>
+              Documento {{ reembolso.documento }}:
+              {{ reembolso.monto | currency: 'COP' : 'symbol-narrow' : '1.0-0' : 'es-CO' }},
+              referencia {{ reembolso.referencia }}
+            </li>
+          }
+        </ul>
+      }
+
+      <p>Avisos fallidos: {{ resultado.avisos_fallidos.length }}.</p>
+      @if (resultado.avisos_fallidos.length) {
+        <p>No se pudo avisar a estos documentos:</p>
+        <ul>
+          @for (documento of resultado.avisos_fallidos; track documento) {
+            <li>{{ documento }}</li>
+          }
+        </ul>
+      }
+    </section>
+  }
+
+  @if (error(); as mensaje) {
+    <p role="alert">{{ mensaje }}</p>
+  }
+
+  @if (clave() && publicados(); as lista) {
+    @for (evento of lista; track evento.id) {
+      <section>
+        <h2>Evento {{ evento.id }}: {{ evento.nombre }}</h2>
+        <p>
+          {{
+            evento.fecha + 'T' + evento.hora_inicio
+              | date: 'dd/MM/yyyy, h:mm a' : undefined : 'es-CO'
+          }}
+          · {{ evento.lugar }}
+        </p>
+        @if (porConfirmar() === evento.id) {
+          <p role="alert">
+            ¿Cancelar "{{ evento.nombre }}"? Se anulan sus reservas, se reembolsan los pagos y se
+            avisa a los compradores. No se puede deshacer.
+          </p>
+          <button type="button" [disabled]="cancelando()" (click)="confirmar(evento.id)">
+            Sí, cancelar el evento {{ evento.id }}
+          </button>
+          <button type="button" [disabled]="cancelando()" (click)="volver()">Volver</button>
+        } @else {
+          <button type="button" [disabled]="cancelando()" (click)="pedirConfirmacion(evento.id)">
+            Cancelar evento {{ evento.id }}
+          </button>
+        }
+      </section>
+    } @empty {
+      <p role="status">No hay eventos publicados.</p>
+    }
+  } @else if (clave() && !error()) {
+    <p>Cargando los eventos publicados…</p>
+  }
+</main>
