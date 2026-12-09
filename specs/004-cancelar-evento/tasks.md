@@ -114,7 +114,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU04-E06, E07, E08
       Depende de: T-04-01
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-04-18 Rutas `GET /eventos/publicados` y `POST /eventos/{evento_id}/cancelacion`, dentro del router protegido de CU-12
+- [x] T-04-18 Rutas `GET /eventos/publicados` y `POST /eventos/{evento_id}/cancelacion`, dentro del router protegido de CU-12
       Archivos: src/backend/adaptadores/entrada/api/rutas_admin.py
       Escenarios: CU04-E01, E09, E16
       Depende de: T-04-11, T-04-16, T-04-17
