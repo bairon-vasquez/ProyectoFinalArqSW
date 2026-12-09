@@ -32,7 +32,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU04-E01, E15
       Depende de: ninguna
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-04-04 `Boleta.reembolsar()`
+- [x] T-04-04 `Boleta.reembolsar()`
       Archivos: src/backend/nucleo/dominio/reserva.py
       Escenarios: CU04-E01, E14
       Depende de: ninguna

@@ -125,6 +125,12 @@ class Boleta:
     estado: EstadoBoleta = EstadoBoleta.EMITIDA
     id: int | None = None
 
+    def reembolsar(self) -> None:
+        """Pasa de EMITIDA a REEMBOLSADA cuando se devuelve su pago (CU-04, RN-10)."""
+        if self.estado is not EstadoBoleta.EMITIDA:
+            raise ValueError(f"Una boleta {self.estado.value} no se reembolsa.")
+        self.estado = EstadoBoleta.REEMBOLSADA
+
 
 def generar_codigo() -> str:
     """Código de boleta tomado de la fuente aleatoria segura del sistema (PA-09, EAC-07).
