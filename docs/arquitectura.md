@@ -55,7 +55,7 @@ Más detalle: [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md), [ADR-0
 
 ### Concurrencia del cupo
 
-En una transacción corta se bloquea la fila de la localidad (`SELECT ... FOR UPDATE`) y después se calcula el cupo. Los bloqueos siempre se toman en el mismo orden: comprador → localidad → reserva → pago. La base ayuda con `CHECK` e índices únicos.
+En una transacción corta se bloquea la fila de la localidad (`SELECT ... FOR UPDATE`) y después se calcula el cupo. Los bloqueos siempre se toman en el mismo orden: comprador → evento → localidad → reserva → pago. La base ayuda con `CHECK` e índices únicos.
 
 Más detalle: [ADR-006](adr/ADR-006-persistencia.md), [vista lógica](vistas/01-logica.md#4-reglas-de-negocio-por-entidad) y EAC-03.
 
