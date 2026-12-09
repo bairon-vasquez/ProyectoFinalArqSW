@@ -74,7 +74,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Dependencias y configuración del repositorio
 
-- [ ] T-08-12 Agregar `qrcode[png]` y `pypng` con versión fija (ADR-009)
+- [x] T-08-12 Agregar `qrcode[png]` y `pypng` con versión fija (ADR-009)
       Archivos: requirements.txt
       Escenarios: CU08-E04
       Depende de: ninguna
