@@ -92,7 +92,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores de salida: mensajería y QR
 
-- [ ] T-08-15 `MensajeriaConsola`
+- [x] T-08-15 `MensajeriaConsola`
       Archivos: src/backend/adaptadores/salida/mensajeria/mensajeria_consola.py
       Escenarios: CU08-E03, E12
       Depende de: ninguna
