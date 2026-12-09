@@ -34,7 +34,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU10-E01, E05, E13, E14, E16
       Depende de: T-10-01
       Responsable: Sergio Velásquez · Estimación: 0,25 h
-- [ ] T-10-04 Lecturas sin bloqueo de pago (por id y por referencia) y de reserva
+- [x] T-10-04 Lecturas sin bloqueo de pago (por id y por referencia) y de reserva
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU10-E01, E09, E13
       Depende de: ninguna

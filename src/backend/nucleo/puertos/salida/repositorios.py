@@ -94,6 +94,13 @@ class RepositorioReservas(ABC):
         """Guarda la reserva y la devuelve con su identificador."""
 
     @abstractmethod
+    def obtener(self, reserva_id: int) -> Reserva | None:
+        """Lee la reserva sin bloquearla, para saber qué filas bloquear después (CU-10).
+
+        None si no existe.
+        """
+
+    @abstractmethod
     def obtener_bloqueada(self, reserva_id: int) -> tuple[Reserva, Evento] | None:
         """Devuelve la reserva con su evento y bloquea la fila de la reserva (CU-07, ADR-006).
 
@@ -135,6 +142,14 @@ class RepositorioPagos(ABC):
         Si la base rechaza un segundo pago activo de la misma reserva (índice único parcial),
         el adaptador lanza PagoPendiente (ADR-006).
         """
+
+    @abstractmethod
+    def obtener(self, pago_id: int) -> Pago | None:
+        """Lee el pago sin bloquearlo (CU-10). None si no existe."""
+
+    @abstractmethod
+    def obtener_por_referencia(self, referencia: str) -> Pago | None:
+        """El pago con esa referencia de la pasarela, sin bloquearlo (CU-10). None si no hay."""
 
     @abstractmethod
     def obtener_bloqueado(self, pago_id: int) -> Pago | None:
