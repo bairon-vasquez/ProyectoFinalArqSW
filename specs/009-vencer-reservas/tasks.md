@@ -18,7 +18,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Una tarea por commit, de a
       Escenarios: CU09-E07, E08, E10, E17
       Depende de: ninguna
       Responsable: Sergio Velásquez · Estimación: 0,25 h
-- [ ] T-09-03 Métodos `listar_por_vencer` y `obtener_iniciado_bloqueado`
+- [x] T-09-03 Métodos `listar_por_vencer` y `obtener_iniciado_bloqueado`
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU09-E01, E10, E17
       Depende de: ninguna
