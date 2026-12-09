@@ -76,7 +76,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: puerto de entrada y servicio
 
-- [ ] T-04-11 Puerto de entrada `CancelarEvento` (`cancelar` y `listar_publicados`) con sus DTO y el resumen de D-12
+- [x] T-04-11 Puerto de entrada `CancelarEvento` (`cancelar` y `listar_publicados`) con sus DTO y el resumen de D-12
       Archivos: src/backend/nucleo/puertos/entrada/cancelar_evento.py
       Escenarios: CU04-E01, E05, E16
       Depende de: ninguna
