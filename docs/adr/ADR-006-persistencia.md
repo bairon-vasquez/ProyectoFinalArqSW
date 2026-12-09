@@ -115,7 +115,7 @@ Se compararon tres mecanismos:
 
 **Límite de 4 boletas por evento (RN-04).** Dos reservas simultáneas del mismo comprador en localidades distintas de un mismo evento no se serializan por el bloqueo de la localidad. Para cubrirlo, el adaptador también bloquea la fila del comprador (identificado por su documento, S-10) antes de contar sus boletas. El comprador es una entidad con fila propia, con su `RepositorioCompradores` ([vista de desarrollo](../vistas/03-desarrollo.md)).
 
-**Orden fijo de bloqueos.** Para evitar interbloqueos entre casos de uso (CU-06, CU-07, CU-10, CU-04), quien necesite varios bloqueos los toma siempre en este orden: **comprador → localidad → reserva → pago**, y varias filas del mismo tipo en orden de identificador. Si la base detecta un interbloqueo, aborta una de las transacciones y la API responde con un error; no se pierde integridad.
+**Orden fijo de bloqueos.** Para evitar interbloqueos entre casos de uso (CU-06, CU-07, CU-10, CU-04), quien necesite varios bloqueos los toma siempre en este orden: **comprador → evento → localidad → reserva → pago**, y varias filas del mismo tipo en orden de identificador. Si la base detecta un interbloqueo, aborta una de las transacciones y la API responde con un error; no se pierde integridad.
 
 ### Cómo se evita el doble pago
 
@@ -151,6 +151,16 @@ Un pago está **activo** si su estado es `INICIADO`, `PENDIENTE` o `APROBADO`. U
 Qué afecta cada decisión: la 1 deja los bloqueos de reserva y pago sin llamadas externas y hace que la caída de la mensajería no impida un pago; la 2 mantiene el riesgo de la DT-02; la 3 solo cambia el código de CU-08. Ninguna cambia el orden de bloqueos.
 
 **Pendiente para el `plan.md` de CU-08 (PA-09).** Dónde se genera la imagen QR ya está decidido (adaptador `GeneradorQRImagen`, ADR-001). Falta decidir de dónde sale la aleatoriedad del código y cómo se evita repetirlo; se decide en el plan de CU-08, o en un ADR-009 si necesita una librería nueva. No se decide aquí.
+
+### El evento en el orden de bloqueos (ajuste del 08/12/2026)
+
+**Decisión** ([spec de CU-03](../../specs/003-publicar-evento/spec.md), P-04): la fila del evento entra en el orden fijo, entre el comprador y la localidad: **comprador → evento → localidad → reserva → pago**.
+
+- La bloquea quien cambia el evento o sus localidades: publicar (CU-03) y, si se construye, editar (CU-02). Así las dos operaciones se serializan (RN-02).
+- Bloquearla al publicar es la corrección propuesta para la DT-09.
+- Reservar, pagar y confirmar no necesitan bloquearla. Si CU-04 debe hacerlo para no cruzarse con una reserva, lo define su `plan.md`, respetando este orden.
+
+Este ajuste no cambia código por sí mismo.
 
 ### Migraciones
 
