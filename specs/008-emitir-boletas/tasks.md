@@ -97,7 +97,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU08-E03, E12
       Depende de: ninguna
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-16 `MensajeriaArchivo`: registro y PNG adjuntos
+- [x] T-08-16 `MensajeriaArchivo`: registro y PNG adjuntos
       Archivos: src/backend/adaptadores/salida/mensajeria/mensajeria_archivo.py
       Escenarios: CU08-E03, E04, E12
       Depende de: T-08-14
