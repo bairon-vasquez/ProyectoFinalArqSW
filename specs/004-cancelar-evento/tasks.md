@@ -127,7 +127,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Composición
 
-- [ ] T-04-20 `crear_cancelar_evento`: unidad de trabajo, pasarela y mensajería, y su entrega a la aplicación
+- [x] T-04-20 `crear_cancelar_evento`: unidad de trabajo, pasarela y mensajería, y su entrega a la aplicación
       Archivos: src/backend/arranque.py
       Escenarios: CU04-E01, E17, E18
       Depende de: T-04-14, T-04-19, T-08-18
