@@ -76,8 +76,8 @@ No se anotaron comentarios durante la reunión. Estas son observaciones de calid
 
 - La venta de punta a punta funciona con las dos pasarelas y 60 de los 61 escenarios cumplen.
 - El esfuerzo real (66 h) superó con mucho la capacidad calculada (9,6 h); hay que priorizar la iteración 2 con ese dato.
-- Los cinco `validacion.md` quedaron sin revisión de la persona asignada.
-- La publicación simultánea del mismo borrador sigue abierta (O-02 de CU-03).
+- Los cinco `validacion.md` quedaron sin revisión al cerrar la iteración; los de CU-01 y CU-03 se revisaron el 08/12/2026.
+- La publicación simultánea del mismo borrador sigue abierta (O-02 de CU-03), registrada como deuda DT-09.
 - Las horas se anotaron por día y no por tarea, lo que impide ajustar las estimaciones con precisión.
 
 ## 7. Acuerdos

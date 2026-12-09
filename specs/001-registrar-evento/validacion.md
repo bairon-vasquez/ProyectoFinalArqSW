@@ -1,6 +1,6 @@
 # Validación CU-01: Registrar evento en borrador con sus localidades
 
-Autora: Mariana García · Revisa: Sergio Velásquez · Estado: pendiente de revisión · Ejecutada el 2026-12-04 sobre `main` en `e69f8db` (T-01-05)
+Autora: Mariana García · Revisa: Sergio Velásquez · Estado: revisada por Sergio Velásquez, 08/12/2026 · Ejecutada el 2026-12-04 sobre `main` en `e69f8db` (T-01-05)
 
 Spec: [spec.md](spec.md). Formato según la sección 7 de [estandares.md](../../docs/equipo/estandares.md): un escenario por fila, sin omitir ninguno. Un escenario sin evidencia cuenta como no validado.
 
