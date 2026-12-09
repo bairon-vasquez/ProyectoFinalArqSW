@@ -30,20 +30,25 @@ Característica: CU-10 Procesar la confirmación de la pasarela
     Cuando la pasarela rechaza el pago
     Entonces el pago queda rechazado con su motivo
     Y la reserva sigue vigente y el comprador puede volver a pagar
-    # [NECESITA ACLARACIÓN: ¿se avisa al comprador de que su pago pendiente fue rechazado?]
+    Y se le avisa que el pago fue rechazado, con el motivo, y que puede pagar de nuevo antes de que venza la reserva (P-01)
 
   Escenario: CU10-E03 Confirmación rechazada con la reserva vencida
     Dado una reserva vencida con un pago pendiente
     Cuando la pasarela rechaza el pago
     Entonces el pago queda rechazado, la reserva sigue vencida y no se reembolsa nada
-    # [NECESITA ACLARACIÓN: ¿se avisa al comprador en este caso?]
+    Y no se avisa al comprador (P-02)
 
   Escenario: CU10-E04 Confirmación tardía con cupo (RN-07, EAC-05)
     Dado una reserva vencida de 2 boletas con un pago pendiente y 10 cupos disponibles
     Cuando la pasarela confirma el pago antes de la hora de inicio
     Entonces el pago queda aprobado, la reserva confirmada y se emiten 2 boletas
     Y el cupo baja a 8
-    # [NECESITA ACLARACIÓN: si la reserva vencida tenía descuento y el comprador ya usó el descuento en otra reserva del mismo evento, ¿se confirma (quedarían dos boletas con descuento, contra RN-09) o se reembolsa?]
+
+  Escenario: CU10-E21 Confirmación tardía con el descuento ya usado (RN-09)
+    Dado una reserva vencida con descuento y un pago pendiente
+    Y el mismo comprador con otra reserva vigente o confirmada con descuento en el evento
+    Cuando la pasarela confirma el pago
+    Entonces se reembolsa y se avisa, sin emitir boletas (P-03)
 
   Escenario: CU10-E05 Confirmación tardía sin cupo suficiente (RN-07, EAC-05)
     Dado una reserva vencida de 2 boletas con un pago pendiente y 1 solo cupo disponible
@@ -52,7 +57,7 @@ Característica: CU-10 Procesar la confirmación de la pasarela
     Y se reembolsa el monto completo sobre la referencia del pago y el pago queda reembolsado
     Y se avisa al comprador
     Y el cupo sigue en 1
-    # [NECESITA ACLARACIÓN: ¿qué debe decir el aviso de reembolso? ¿Debe incluir el motivo, el monto y la referencia?]
+    Y el aviso incluye el evento, el motivo, el monto reembolsado y la referencia del pago (P-04)
 
   Escenario: CU10-E06 Confirmación desde la hora de inicio (RN-07, RN-11, EAC-05)
     Dado una reserva creada 5 minutos antes de la hora de inicio con un pago pendiente y cupo disponible
@@ -96,7 +101,8 @@ Característica: CU-10 Procesar la confirmación de la pasarela
     Dado una referencia que no corresponde a ningún pago registrado
     Cuando llega una notificación con esa referencia
     Entonces no cambia ningún pago ni reserva
-    # [NECESITA ACLARACIÓN: ¿qué se le responde a la pasarela: un error de pago no encontrado o una aceptación sin efecto? Lo mismo para una notificación con formato inválido]
+    Y la pasarela recibe un error de pago no encontrado (P-05)
+    Y una notificación con formato inválido recibe un error de validación, sin cambiar nada (P-05)
 
   Escenario: CU10-E14 La pasarela rechaza el reembolso (DT-01)
     Dado una confirmación que obliga a reembolsar y una pasarela que rechaza el reembolso
@@ -104,14 +110,33 @@ Característica: CU-10 Procesar la confirmación de la pasarela
     Entonces el fallo queda registrado y el reembolso no se reintenta
     Y el comprador recibe un aviso para que se contacte directamente con la pasarela de pago
     Y no se emiten boletas
-    # [NECESITA ACLARACIÓN: ¿en qué estado queda el pago cuando el reembolso se rechaza? La vista lógica no tiene un estado para "cobrado y sin reembolsar"]
-    # [NECESITA ACLARACIÓN: si la pasarela no responde al pedir el reembolso (no lo rechaza), ¿se trata igual que DT-01?]
+    Y el pago queda aprobado, sin pasar a reembolsado, y la reserva no se confirma (P-06)
+    Y lo mismo ocurre si la pasarela no responde al pedir el reembolso (P-07)
 
-  # [NECESITA ACLARACIÓN: si falla el envío del aviso de reembolso, ¿basta con registrarlo sin reintentar, como en CU-08 (D-08)?]
+  Escenario: CU10-E17 Falla el envío de un aviso
+    Dado una confirmación que obliga a avisar y una mensajería que falla
+    Cuando se procesa la confirmación
+    Entonces el resultado del pago y de la reserva se conserva
+    Y el fallo queda registrado y el aviso no se reintenta (P-08)
 
-  # [NECESITA ACLARACIÓN: si la emisión de boletas falla del todo al confirmar, el pago seguiría pendiente y ni CU-09 ni DT-02 lo resuelven (solo tratan pagos iniciados). ¿Qué debe pasar?]
 
-  # [NECESITA ACLARACIÓN: CU-09 (E15, P-05) pide aplicar esta regla a una respuesta tardía de un pago iniciado, que puede estar ya rechazado por falta de respuesta. El ADR-005 dice que CU-10 no hace nada si el pago no está pendiente. ¿Cuál se ajusta?]
+  Escenario: CU10-E18 La emisión de boletas falla del todo
+    Dado un pago pendiente y una emisión que falla en todos sus intentos
+    Cuando la pasarela confirma el pago
+    Entonces no se guarda nada: el pago sigue pendiente, sin boletas ni reembolso
+    Y la pasarela recibe un error, de modo que puede enviar la notificación otra vez (P-09)
+
+
+  Escenario: CU10-E19 Respuesta aprobada tardía a un pago sin confirmar (ADR-005, RN-07)
+    Dado un pago pedido antes de t0 + 10:00, que está iniciado o rechazado por "sin respuesta de la pasarela"
+    Cuando la pasarela responde "aprobado" después del vencimiento de la reserva
+    Entonces se aplica la misma regla que a una confirmación tardía: se confirma con boletas o se reembolsa y se avisa
+
+  Escenario: CU10-E20 Respuesta aprobada para un evento cancelado (CU-04, D-13)
+    Dado una reserva anulada cuyo pago estaba iniciado
+    Cuando la pasarela responde "aprobado"
+    Entonces la reserva sigue anulada y no se emiten boletas
+    Y el pago se reembolsa y se avisa al comprador
 
   Escenario: CU10-E15 Cinco casos de confirmación tardía con el reloj adelantable (EAC-04, EAC-05)
     Dado el sistema con RELOJ=controlable y pagos pendientes de compradores de prueba
@@ -129,7 +154,7 @@ Característica: CU-10 Procesar la confirmación de la pasarela
 
 ## Cómo se decide
 
-Solo se procesa una confirmación de un pago **pendiente**; la hora es la del Reloj en el momento en que llega.
+Solo se procesa una confirmación de un pago **pendiente** (única excepción: CU10-E19 y E20); la hora es la del Reloj en el momento en que llega.
 
 | Situación al llegar un "aprobado" | Resultado |
 |---|---|
@@ -137,6 +162,7 @@ Solo se procesa una confirmación de un pago **pendiente**; la hora es la del Re
 | Desde la hora de inicio (RN-07, RN-11) | Reembolso y aviso |
 | El comprador pasaría de 4 boletas (S-12) | Reembolso y aviso |
 | Reserva vencida y sin cupo suficiente (RN-07) | Reembolso y aviso |
+| Reserva vencida con un descuento que el comprador ya usó en otra (RN-09) | Reembolso y aviso |
 | Cualquier otro caso (reserva vigente, o vencida con cupo) | Reserva confirmada y boletas (CU-08) |
 
 ## Actores y precondiciones
@@ -158,6 +184,21 @@ Las pasarelas simuladas siempre aprueban el reembolso (DT-01), así que CU10-E14
 - Consultar el estado de la reserva y del pago: CU-11.
 - Validar quién envía la notificación (R-13, aceptado con simulados, S-06).
 
-## Preguntas abiertas
+## Decisiones sobre las preguntas abiertas
 
-Son las marcas `[NECESITA ACLARACIÓN]` del bloque anterior; la revisión termina cuando no quede ninguna.
+Tomadas el 08/12/2026 con Sergio Velásquez. No quedan marcas `[NECESITA ACLARACIÓN]`.
+
+| ID | Tema | Decisión | Por qué |
+|---|---|---|---|
+| P-01 | Rechazo con la reserva vigente | Se avisa al comprador | Solo vio "pendiente" y no sabe que ya puede reintentar |
+| P-02 | Rechazo con la reserva vencida | No se avisa | No hubo cobro y no hay nada que hacer con esa reserva |
+| P-03 | Descuento ya usado | Se reembolsa y se avisa | Confirmar dejaría dos boletas con descuento (RN-09); mismo trato que S-12 |
+| P-04 | Contenido del aviso de reembolso | Evento, motivo, monto y referencia | El comprador puede verificar la devolución |
+| P-05 | Pago desconocido o formato inválido | Error de pago no encontrado o de validación | Una notificación que no se puede aplicar no debe parecer procesada |
+| P-06 | Reembolso rechazado | El pago queda aprobado | No agrega estados; igual que CU-04 (D-09) |
+| P-07 | Pasarela sin respuesta al reembolsar | Igual que un rechazo (DT-01) | Igual que CU-04 (D-10) |
+| P-08 | Falla un aviso | Se registra y no se reintenta | Igual que CU-04 (D-11) y CU-08 (D-08) |
+| P-09 | Falla la emisión al confirmar | Se revierte todo y se responde error | El pago sigue pendiente y la notificación puede repetirse, sin estados ni reembolsos nuevos (ADR-006) |
+| P-10 | Respuesta aprobada tardía | Rige el ajuste del [ADR-005](../../docs/adr/ADR-005-integracion-pasarelas-mensajeria.md) del 08/12/2026 | Decisión de arquitectura ya tomada |
+
+**Límite que se acepta (P-09):** si la pasarela no vuelve a notificar, el pago queda pendiente y debe resolverse a mano.
