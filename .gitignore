@@ -23,8 +23,9 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Registros generados por el adaptador MensajeriaArchivo
+# Registros y adjuntos generados por el adaptador MensajeriaArchivo
 *.log
+notificaciones/
 
 # Documentos de trabajo del equipo
 docs/equipo/lista-tareas-iteraciones.md

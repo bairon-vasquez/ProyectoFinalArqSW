@@ -84,7 +84,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU08-E04
       Depende de: T-08-12
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-14 No versionar la carpeta `notificaciones/`
+- [x] T-08-14 No versionar la carpeta `notificaciones/`
       Archivos: .gitignore
       Escenarios: CU08-E12
       Depende de: ninguna
