@@ -20,7 +20,16 @@
     @if (resultado(); as pago) {
       @switch (pago.estado) {
         @case ('aprobado') {
-          <p>Pago aprobado. Referencia: {{ pago.referencia }}</p>
+          @if (pago.motivo) {
+            <p>No se pudo confirmar tu reserva ni reembolsar el pago. Contacta a la pasarela.</p>
+            <p>Referencia: {{ pago.referencia }}</p>
+          } @else {
+            <p>Pago aprobado. Referencia: {{ pago.referencia }}</p>
+          }
+        }
+        @case ('reembolsado') {
+          <p>Tu pago se reembolsó: {{ pago.motivo }}</p>
+          <p>Referencia: {{ pago.referencia }}</p>
         }
         @case ('rechazado') {
           <p>Pago rechazado: {{ pago.motivo }}</p>

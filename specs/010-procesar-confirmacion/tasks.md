@@ -98,7 +98,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU10-E19, E20, E22
       Depende de: T-10-12, T-10-13, **T-08-19**
       Responsable: Sergio Velásquez · Estimación: 0,25 h
-- [ ] T-10-15 Pantalla de pago: textos de reembolso y de reembolso fallido
+- [x] T-10-15 Pantalla de pago: textos de reembolso y de reembolso fallido
       Archivos: src/frontend/src/app/comprador/pagar-reserva/pagar-reserva.html
       Escenarios: CU10-E14, E19, E20, E22
       Depende de: T-10-13
