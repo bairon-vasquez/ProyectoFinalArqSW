@@ -51,7 +51,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores de salida: persistencia
 
-- [ ] T-08-08 Modelo de la boleta con `codigo` `UNIQUE`
+- [x] T-08-08 Modelo de la boleta con `codigo` `UNIQUE`
       Archivos: src/backend/adaptadores/salida/persistencia/modelos.py
       Escenarios: CU08-E01, E08, E11
       Depende de: T-08-02
