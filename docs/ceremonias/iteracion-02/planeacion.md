@@ -2,7 +2,7 @@
 
 Registra: Bairon Vásquez (líder) · Equipo LasPalomas · Estado: **aprobada** por el equipo. Completada el 09/12/2026 (E-14, #266).
 
-Fuentes: [priorización](../../priorizacion.md), [matriz de los drivers](../../drivers.md#5-matriz-de-priorización), [capacidad](../../equipo/capacidad-y-sub-issues.md), el tablero y los issues de GitHub (consultados el 04/12/2026), la [retrospectiva de la iteración 1](../iteracion-01/retrospectiva.md), los `tasks.md` y `validacion.md` de [specs/](../../../specs/) y `git log` de `main` en `0cc3d22` (04/12/2026, 20:37). La sección 5 usa además los `tasks.md` de `main` en `cdd9cea` y los issues consultados el 09/12/2026.
+Fuentes: [priorización](../../priorizacion.md), [matriz de los drivers](../../drivers.md#5-matriz-de-priorización), [capacidad](../../equipo/capacidad-y-sub-issues.md), el tablero y los issues de GitHub (consultados el 04/12/2026), la [retrospectiva de la iteración 1](../iteracion-01/retrospectiva.md), los `tasks.md` y `validacion.md` de [specs/](../../../specs/) y `git log` de `main` en `0cc3d22` (04/12/2026, 20:37). La sección 5 usa además los `tasks.md` de `main` en `997bef8` y los issues consultados el 09/12/2026.
 
 ## Verificación del acta
 
@@ -79,7 +79,7 @@ Estado al 09/12/2026. Las horas y el avance de cada caso de uso salen de su `tas
 
 ### Sergio Velásquez: 20 h
 
-- **CU-09**, vencer reservas: 13 tareas, 5,25 h. 10 en `main` ([tareas](../../../specs/009-vencer-reservas/tasks.md)).
+- **CU-09**, vencer reservas: 13 tareas, 5,25 h. Las 13 en `main` ([tareas](../../../specs/009-vencer-reservas/tasks.md)).
 - **CU-10**, procesar la confirmación: 16 tareas, 11,75 h. Las 16 en `main` ([tareas](../../../specs/010-procesar-confirmacion/tasks.md)).
 - **E-07** (#258), vistas de procesos y física y secuencias: 1,5 h.
 - **T-07-25** (#265), cerrar el margen de sobreventa de CU-07: 1,5 h.
