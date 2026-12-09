@@ -41,6 +41,14 @@ class RepositorioEventos(ABC):
         """
 
     @abstractmethod
+    def obtener_bloqueado(self, evento_id: int) -> Evento | None:
+        """Devuelve el evento y bloquea su fila y las de sus localidades, en ese orden (CU-04,
+        ADR-006). None si no existe.
+
+        Quien reserva bloquea la localidad: termina antes, o espera y ve el evento ya cancelado.
+        """
+
+    @abstractmethod
     def obtener(self, evento_id: int) -> Evento | None:
         """Devuelve el evento con sus localidades. None si no existe (CU-03)."""
 

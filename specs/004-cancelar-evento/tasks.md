@@ -40,7 +40,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: puertos de salida
 
-- [ ] T-04-05 `RepositorioEventos.obtener_bloqueado(evento_id)`: bloquea el evento y sus localidades
+- [x] T-04-05 `RepositorioEventos.obtener_bloqueado(evento_id)`: bloquea el evento y sus localidades
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU04-E06, E07, E08, E15
       Depende de: ninguna
