@@ -39,7 +39,7 @@ Este catálogo se deja en tabla porque el enunciado pide la columna "Se especifi
 | CU-09 | Vencer reservas sin pago confirmado | Sistema, por el reloj | **Sí** | RN-05, RN-03: libera el cupo a los 10 minutos | [009](../specs/009-vencer-reservas/spec.md) |
 | CU-10 | Procesar la confirmación de la pasarela | Pasarela de pago | **Sí** | RN-06, RN-07, RN-11, S-11, S-12. Incluye la confirmación tardía y el reembolso automático | sin especificar |
 | CU-11 | Consultar el estado de la reserva y del pago | Comprador | No | RN-06: quien tiene un pago pendiente necesita verlo | sin especificar |
-| CU-12 | Acceder a la parte de administración | Organizador | No | S-03 y [ADR-008](adr/ADR-008-acceso-organizador.md): una clave de administración única en el `.env`; no hay organizador que cargar | sin especificar |
+| CU-12 | Acceder a la parte de administración | Organizador | No | S-03 y [ADR-008](adr/ADR-008-acceso-organizador.md): una clave de administración única en el `.env`; no hay organizador que cargar | [012](../specs/012-acceso-administracion/spec.md) |
 
 ### 1.3 Casos de uso primarios
 
