@@ -70,7 +70,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Una tarea por commit, de a
 
 ## Aviso al comprador (espera a CU-08)
 
-- [ ] T-09-11 Enviar el aviso después de confirmar; su fallo se registra
+- [x] T-09-11 Enviar el aviso después de confirmar; su fallo se registra
       Archivos: src/backend/nucleo/aplicacion/vencer_reservas.py
       Escenarios: CU09-E10, E14, E17
       Depende de: T-09-06, T-08-04
