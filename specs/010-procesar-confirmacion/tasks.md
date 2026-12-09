@@ -88,7 +88,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU10-E01, E04, E16, E18
       Depende de: T-10-06 a T-10-11, **T-08-18**
       Responsable: Sergio Velásquez · Estimación: 0,75 h
-- [ ] T-10-13 `ServicioPagarReserva` entrega a CU-10 el aprobado de una reserva vencida o anulada, o desde la hora de inicio; actualiza la spec de CU-07
+- [x] T-10-13 `ServicioPagarReserva` entrega a CU-10 el aprobado de una reserva vencida o anulada, o desde la hora de inicio; actualiza la spec de CU-07
       Archivos: src/backend/nucleo/aplicacion/pagar_reserva.py, specs/007-pagar-reserva/spec.md
       Escenarios: CU10-E19, E20, E22
       Depende de: T-10-05, **T-08-07**
