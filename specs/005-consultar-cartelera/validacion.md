@@ -1,6 +1,6 @@
 # Validación CU-05: Consultar cartelera
 
-Revisa: Mariana García (gerente de calidad y proceso) · Estado: pendiente de revisión · Ejecutada el 2026-12-04 sobre `main` en `3b807cc` (T-05-10)
+Revisa: Mariana García (gerente de calidad y proceso) · Estado: revisada por Mariana García, 08/12/2026 · Ejecutada el 2026-12-04 sobre `main` en `3b807cc` (T-05-10)
 
 Spec: [spec.md](spec.md). Formato según la sección 7 de [estandares.md](../../docs/equipo/estandares.md): un escenario por fila, sin omitir ninguno. Un escenario sin evidencia cuenta como no validado.
 
