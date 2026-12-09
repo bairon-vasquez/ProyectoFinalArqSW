@@ -42,6 +42,7 @@ src/
 │   │           └── generador_qr.py     # GeneradorQR
 │   ├── adaptadores/
 │   │   ├── entrada/
+│   │   │   ├── tarea_vencimiento.py    # tarea periódica de CU-09 (ADR-007)
 │   │   │   └── api/                    # FastAPI + Pydantic (ADR-002)
 │   │   │       ├── aplicacion.py       # crea la aplicación FastAPI y configura CORS (CORS_ORIGEN)
 │   │   │       ├── rutas_admin.py      # CU-01 a CU-04; exige la clave de administración (CU-12, ADR-008)

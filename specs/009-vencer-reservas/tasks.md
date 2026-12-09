@@ -62,7 +62,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Una tarea por commit, de a
       Escenarios: CU09-E01, E12, E13
       Depende de: T-09-04, T-09-06, T-09-08
       Responsable: Sergio Velásquez · Estimación: 0,25 h
-- [ ] T-09-10 Agregar la tarea periódica al árbol de la vista de desarrollo
+- [x] T-09-10 Agregar la tarea periódica al árbol de la vista de desarrollo
       Archivos: docs/vistas/03-desarrollo.md
       Escenarios: CU09-E01
       Depende de: T-09-07
