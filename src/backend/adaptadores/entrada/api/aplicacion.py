@@ -10,6 +10,7 @@ from adaptadores.entrada.api.errores import registrar_errores
 from adaptadores.entrada.api.rutas_admin import (
     crear_router_protegido,
     crear_rutas_admin,
+    crear_rutas_cancelacion,
     crear_rutas_publicacion,
 )
 from adaptadores.entrada.api.rutas_comprador import (
@@ -21,6 +22,7 @@ from adaptadores.entrada.api.rutas_demo import crear_rutas_demo
 from adaptadores.entrada.api.rutas_notificaciones_pago import crear_rutas_notificaciones_pago
 from adaptadores.entrada.tarea_vencimiento import ciclo_de_vida
 from adaptadores.salida.reloj.reloj_controlable import RelojControlable
+from nucleo.puertos.entrada.cancelar_evento import CancelarEvento
 from nucleo.puertos.entrada.consultar_cartelera import ConsultarCartelera
 from nucleo.puertos.entrada.pagar_reserva import PagarReserva
 from nucleo.puertos.entrada.procesar_confirmacion_pago import ProcesarConfirmacionPago
@@ -43,15 +45,16 @@ def crear_aplicacion(
     clave_administracion: str | None = None,
     procesar_confirmacion: ProcesarConfirmacionPago | None = None,
     pasarela_pago: PasarelaPago | None = None,
+    cancelar_evento: CancelarEvento | None = None,
 ) -> FastAPI:
     """Crea la API y permite las llamadas del navegador solo desde cors_origen.
 
     Las rutas de demostración solo se registran si se entrega reloj_demo (ADR-007), y las de la
-    cartelera, el pago, la reserva, el registro y la publicación de eventos si se entrega el
-    servicio que implementa su puerto. Las de administración exigen clave_administracion en la
-    cabecera (ADR-008): sin ella la aplicación no se crea. Con vencer_reservas, la tarea
-    periódica corre mientras la aplicación esté arriba. La ruta de notificaciones necesita
-    procesar_confirmacion y la pasarela_pago que las interpreta.
+    cartelera, el pago, la reserva y el registro, la publicación y la cancelación de eventos si se
+    entrega el servicio que implementa su puerto. Las de administración exigen
+    clave_administracion en la cabecera (ADR-008): sin ella la aplicación no se crea. Con
+    vencer_reservas, la tarea periódica corre mientras la aplicación esté arriba. La ruta de
+    notificaciones necesita procesar_confirmacion y la pasarela_pago que las interpreta.
     """
     aplicacion = FastAPI(
         title="Boletería de eventos culturales",
@@ -66,6 +69,8 @@ def crear_aplicacion(
         administracion.append(crear_rutas_admin(registrar_evento))
     if publicar_evento is not None:
         administracion.append(crear_rutas_publicacion(publicar_evento))
+    if cancelar_evento is not None:
+        administracion.append(crear_rutas_cancelacion(cancelar_evento))
     if administracion:
         if not clave_administracion:
             raise ValueError("Las rutas de administración necesitan clave_administracion.")

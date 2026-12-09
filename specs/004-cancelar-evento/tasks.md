@@ -119,7 +119,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU04-E01, E09, E16
       Depende de: T-04-11, T-04-16, T-04-17
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-04-19 Parámetro `cancelar_evento` en `crear_aplicacion`, entre las rutas protegidas
+- [x] T-04-19 Parámetro `cancelar_evento` en `crear_aplicacion`, entre las rutas protegidas
       Archivos: src/backend/adaptadores/entrada/api/aplicacion.py
       Escenarios: CU04-E09
       Depende de: T-04-18
