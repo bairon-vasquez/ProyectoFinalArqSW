@@ -3,11 +3,15 @@
 No lee el entorno ni crea servicios: arranque.py le entrega lo que necesita.
 """
 
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from adaptadores.entrada.api.errores import registrar_errores
-from adaptadores.entrada.api.rutas_admin import crear_rutas_admin, crear_rutas_publicacion
+from adaptadores.entrada.api.rutas_admin import (
+    crear_router_protegido,
+    crear_rutas_admin,
+    crear_rutas_publicacion,
+)
 from adaptadores.entrada.api.rutas_comprador import (
     crear_rutas_cartelera,
     crear_rutas_comprador,
@@ -30,22 +34,29 @@ def crear_aplicacion(
     registrar_evento: RegistrarEvento | None = None,
     consultar_cartelera: ConsultarCartelera | None = None,
     publicar_evento: PublicarEvento | None = None,
+    clave_administracion: str | None = None,
 ) -> FastAPI:
     """Crea la API y permite las llamadas del navegador solo desde cors_origen.
 
     Las rutas de demostración solo se registran si se entrega reloj_demo (ADR-007), y las de la
     cartelera, el pago, la reserva, el registro y la publicación de eventos si se entrega el
-    servicio que implementa su puerto.
+    servicio que implementa su puerto. Las de administración exigen clave_administracion en la
+    cabecera (ADR-008): sin ella la aplicación no se crea.
     """
     aplicacion = FastAPI(title="Boletería de eventos culturales")
     registrar_errores(aplicacion)
     aplicacion.add_middleware(
         CORSMiddleware, allow_origins=[cors_origen], allow_methods=["*"], allow_headers=["*"]
     )
+    administracion: list[APIRouter] = []
     if registrar_evento is not None:
-        aplicacion.include_router(crear_rutas_admin(registrar_evento))
+        administracion.append(crear_rutas_admin(registrar_evento))
     if publicar_evento is not None:
-        aplicacion.include_router(crear_rutas_publicacion(publicar_evento))
+        administracion.append(crear_rutas_publicacion(publicar_evento))
+    if administracion:
+        if not clave_administracion:
+            raise ValueError("Las rutas de administración necesitan clave_administracion.")
+        aplicacion.include_router(crear_router_protegido(clave_administracion, *administracion))
     if consultar_cartelera is not None:
         aplicacion.include_router(crear_rutas_cartelera(consultar_cartelera))
     if reservar_boletas is not None:

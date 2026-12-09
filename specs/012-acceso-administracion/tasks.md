@@ -23,7 +23,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU12-E02, E03, E04, E05
       Depende de: T-12-01
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-12-03 `crear_aplicacion` recibe la clave e incluye las rutas de administración en el router protegido
+- [x] T-12-03 `crear_aplicacion` recibe la clave e incluye las rutas de administración en el router protegido
       Archivos: src/backend/adaptadores/entrada/api/aplicacion.py
       Escenarios: CU12-E01, E02, E05, E06
       Depende de: T-12-02
