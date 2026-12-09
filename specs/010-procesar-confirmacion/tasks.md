@@ -83,7 +83,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Composición y CU-07
 
-- [ ] T-10-12 `crear_procesar_confirmacion`: un servicio por solicitud, con la misma unidad de trabajo que `EmitirBoletas`
+- [x] T-10-12 `crear_procesar_confirmacion`: un servicio por solicitud, con la misma unidad de trabajo que `EmitirBoletas`
       Archivos: src/backend/arranque.py
       Escenarios: CU10-E01, E04, E16, E18
       Depende de: T-10-06 a T-10-11, **T-08-18**
