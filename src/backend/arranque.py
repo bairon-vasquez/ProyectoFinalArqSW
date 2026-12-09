@@ -33,6 +33,7 @@ from nucleo.aplicacion.pagar_reserva import ServicioPagarReserva
 from nucleo.aplicacion.publicar_evento import ServicioPublicarEvento
 from nucleo.aplicacion.registrar_evento import ServicioRegistrarEvento
 from nucleo.aplicacion.reservar_boletas import ServicioReservarBoletas
+from nucleo.aplicacion.vencer_reservas import ServicioVencerReservas
 from nucleo.puertos.entrada.consultar_cartelera import ConsultarCartelera, EventoEnCartelera
 from nucleo.puertos.entrada.pagar_reserva import (
     PagarReserva,
@@ -54,6 +55,7 @@ from nucleo.puertos.entrada.reservar_boletas import (
     ReservarBoletas,
     SolicitudReserva,
 )
+from nucleo.puertos.entrada.vencer_reservas import ResultadoVencimiento, VencerReservas
 from nucleo.puertos.salida.consulta_sia import ConsultaSIA
 from nucleo.puertos.salida.pasarela_pago import PasarelaPago
 from nucleo.puertos.salida.reloj import Reloj
@@ -317,6 +319,29 @@ def crear_consultar_cartelera(configuracion: Configuracion, reloj: Reloj) -> Con
     return ConsultarCarteleraPorSolicitud(crear_servicio)
 
 
+class VencerReservasPorCiclo(VencerReservas):
+    """Usa un servicio nuevo en cada ciclo: la unidad de trabajo usa una sesión por instancia."""
+
+    def __init__(self, crear_servicio: Callable[[], VencerReservas]) -> None:
+        self._crear_servicio = crear_servicio
+
+    def vencer(self) -> ResultadoVencimiento:
+        return self._crear_servicio().vencer()
+
+
+def crear_vencer_reservas(configuracion: Configuracion, reloj: Reloj) -> VencerReservas:
+    """El motor y el reloj se comparten; la unidad de trabajo y sus repositorios no."""
+    sesiones = crear_fabrica_sesiones(crear_motor(configuracion.url_base_datos))
+
+    def crear_servicio() -> VencerReservas:
+        unidad = UnidadDeTrabajoSQLAlchemy(sesiones)
+        return ServicioVencerReservas(
+            unidad, RepositorioReservasSQL(unidad), RepositorioPagosSQL(unidad), reloj
+        )
+
+    return VencerReservasPorCiclo(crear_servicio)
+
+
 def crear_app() -> FastAPI:
     """Punto de arranque de la API: uvicorn arranque:crear_app --factory --app-dir src/backend."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(message)s")
@@ -331,4 +356,5 @@ def crear_app() -> FastAPI:
         registrar_evento=crear_registrar_evento(configuracion, reloj),
         consultar_cartelera=crear_consultar_cartelera(configuracion, reloj),
         publicar_evento=crear_publicar_evento(configuracion, reloj),
+        vencer_reservas=crear_vencer_reservas(configuracion, reloj),
     )

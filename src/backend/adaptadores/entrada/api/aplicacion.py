@@ -14,12 +14,14 @@ from adaptadores.entrada.api.rutas_comprador import (
     crear_rutas_reserva,
 )
 from adaptadores.entrada.api.rutas_demo import crear_rutas_demo
+from adaptadores.entrada.tarea_vencimiento import ciclo_de_vida
 from adaptadores.salida.reloj.reloj_controlable import RelojControlable
 from nucleo.puertos.entrada.consultar_cartelera import ConsultarCartelera
 from nucleo.puertos.entrada.pagar_reserva import PagarReserva
 from nucleo.puertos.entrada.publicar_evento import PublicarEvento
 from nucleo.puertos.entrada.registrar_evento import RegistrarEvento
 from nucleo.puertos.entrada.reservar_boletas import ReservarBoletas
+from nucleo.puertos.entrada.vencer_reservas import VencerReservas
 
 
 def crear_aplicacion(
@@ -30,14 +32,19 @@ def crear_aplicacion(
     registrar_evento: RegistrarEvento | None = None,
     consultar_cartelera: ConsultarCartelera | None = None,
     publicar_evento: PublicarEvento | None = None,
+    vencer_reservas: VencerReservas | None = None,
 ) -> FastAPI:
     """Crea la API y permite las llamadas del navegador solo desde cors_origen.
 
     Las rutas de demostración solo se registran si se entrega reloj_demo (ADR-007), y las de la
     cartelera, el pago, la reserva, el registro y la publicación de eventos si se entrega el
-    servicio que implementa su puerto.
+    servicio que implementa su puerto. Con vencer_reservas, la tarea periódica corre mientras
+    la aplicación esté arriba.
     """
-    aplicacion = FastAPI(title="Boletería de eventos culturales")
+    aplicacion = FastAPI(
+        title="Boletería de eventos culturales",
+        lifespan=None if vencer_reservas is None else ciclo_de_vida(vencer_reservas),
+    )
     registrar_errores(aplicacion)
     aplicacion.add_middleware(
         CORSMiddleware, allow_origins=[cors_origen], allow_methods=["*"], allow_headers=["*"]
