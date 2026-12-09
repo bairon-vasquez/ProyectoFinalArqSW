@@ -2,9 +2,11 @@
 entrega los servicios que los implementan.
 """
 
+import secrets
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Path, status
+from fastapi import APIRouter, HTTPException, Path, Security, status
+from fastapi.security import APIKeyHeader
 
 from adaptadores.entrada.api.esquemas import (
     ENTERO_MAXIMO,
@@ -15,6 +17,15 @@ from adaptadores.entrada.api.esquemas import (
 )
 from nucleo.puertos.entrada.publicar_evento import PublicarEvento, SolicitudPublicarEvento
 from nucleo.puertos.entrada.registrar_evento import RegistrarEvento
+
+CABECERA_CLAVE = "X-Clave-Administracion"
+
+ERRORES_DE_ACCESO: dict[int | str, dict[str, Any]] = {
+    401: {
+        "model": EsquemaError,
+        "description": "La clave de administración falta o no es correcta.",
+    },
+}
 
 # Errores del registro para el contrato OpenAPI (plan de CU-01); los traduce errores.py.
 ERRORES_DEL_REGISTRO: dict[int | str, dict[str, Any]] = {
@@ -36,6 +47,22 @@ ERRORES_DE_LA_PUBLICACION: dict[int | str, dict[str, Any]] = {
 ERRORES_DE_LA_LISTA: dict[int | str, dict[str, Any]] = {
     422: {"model": EsquemaError, "description": "Falta estado=borrador o tiene otro valor."},
 }
+
+
+def crear_router_protegido(clave: str, *routers: APIRouter) -> APIRouter:
+    """Agrupa los routers de administración y exige la clave en todas sus rutas (ADR-008)."""
+    cabecera = APIKeyHeader(name=CABECERA_CLAVE, auto_error=False)
+    esperada = clave.encode()
+
+    def exigir_clave(recibida: Annotated[str | None, Security(cabecera)]) -> None:
+        # compare_digest no termina antes por el primer carácter distinto.
+        if recibida is None or not secrets.compare_digest(recibida.encode(), esperada):
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED)
+
+    protegido = APIRouter(dependencies=[Security(exigir_clave)], responses=ERRORES_DE_ACCESO)
+    for router in routers:
+        protegido.include_router(router)
+    return protegido
 
 
 def crear_rutas_admin(registrar_evento: RegistrarEvento) -> APIRouter:

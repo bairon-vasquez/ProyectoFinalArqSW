@@ -18,7 +18,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU12-E02, E03
       Depende de: ninguna
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-12-02 Router de administración que exige la clave, con comparación en tiempo constante
+- [x] T-12-02 Router de administración que exige la clave, con comparación en tiempo constante
       Archivos: src/backend/adaptadores/entrada/api/rutas_admin.py
       Escenarios: CU12-E02, E03, E04, E05
       Depende de: T-12-01
