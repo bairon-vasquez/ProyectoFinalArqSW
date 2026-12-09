@@ -77,11 +77,10 @@ En total, 36 h. No se recorta ninguno: CU-11 y CU-02 siguen en la iteración. Si
 
 Estado al 09/12/2026. Las horas y el avance de cada caso de uso salen de su `tasks.md`; las de las demás tareas, de sus issues.
 
-### Sergio Velásquez: 23 h
+### Sergio Velásquez: 20 h
 
 - **CU-09**, vencer reservas: 13 tareas, 5,25 h. 10 en `main` ([tareas](../../../specs/009-vencer-reservas/tasks.md)).
 - **CU-10**, procesar la confirmación: 16 tareas, 11,75 h. Las 16 en `main` ([tareas](../../../specs/010-procesar-confirmacion/tasks.md)).
-- **CU-02**, editar un borrador (#35): 3 h. Sin tareas todavía. Pasó de Mariana García a Sergio Velásquez el 09/12/2026.
 - **E-07** (#258), vistas de procesos y física y secuencias: 1,5 h.
 - **T-07-25** (#265), cerrar el margen de sobreventa de CU-07: 1,5 h.
 
@@ -92,10 +91,11 @@ Estado al 09/12/2026. Las horas y el avance de cada caso de uso salen de su `tas
 - **T-03-06** (#255) y **T-07-24** (#256), revalidaciones: 0,75 h.
 - **E-08** (#259), **E-10** (#261), **E-11** (#262) y **E-13** (#264), arquitectura, retrospectiva, tablero y acta de revisión: 3 h.
 
-### Bairon Vásquez: 14 h
+### Bairon Vásquez: 17 h
 
 - **CU-08**, emitir y enviar boletas: 22 tareas, 9,25 h. Las 22 en `main` ([tareas](../../../specs/008-emitir-boletas/tasks.md)).
 - **CU-11**, consultar el estado (#34): 3 h. Sin tareas todavía.
+- **CU-02**, editar un borrador (#35): 3 h. Sin tareas todavía. Pasó de Mariana García a Bairon Vásquez el 09/12/2026.
 - **E-09** (#260), **E-12** (#263) y **E-14** (#266), README y demo, etiqueta v1.0 y esta acta: 1,75 h.
 
 ### Compartida
@@ -104,9 +104,9 @@ Estado al 09/12/2026. Las horas y el avance de cada caso de uso salen de su `tas
 
 ### Resumen
 
-- **Sergio Velásquez:** 23 h.
+- **Sergio Velásquez:** 20 h.
 - **Mariana García:** 20,75 h.
-- **Bairon Vásquez:** 14 h.
+- **Bairon Vásquez:** 17 h.
 - **Compartida:** 1 h.
 - **Total:** 58,75 h. De ellas, 49,25 h son de casos de uso, frente a las 36 h de la matriz.
 
