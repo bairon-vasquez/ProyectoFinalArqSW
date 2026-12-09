@@ -102,7 +102,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU08-E03, E04, E12
       Depende de: T-08-14
       Responsable: Bairon Vásquez · Estimación: 0,5 h
-- [ ] T-08-17 `GeneradorQRImagen`
+- [x] T-08-17 `GeneradorQRImagen`
       Archivos: src/backend/adaptadores/salida/qr/generador_qr_imagen.py
       Escenarios: CU08-E04, E14
       Depende de: T-08-12
