@@ -163,6 +163,16 @@ sequenceDiagram
     end
 ```
 
+### Respuesta aprobada que llega después del vencimiento (ajuste del 08/12/2026)
+
+La pasarela puede responder `APROBADO` a `iniciar_pago` cuando la reserva ya venció. **Decisión (Sergio Velásquez, 08/12/2026):** esa respuesta se trata como una **confirmación tardía** (RN-07), haya corrido o no `VencerReservas`.
+
+- Se confirma la reserva y se emiten las boletas si todavía hay cupo y se cumplen las demás condiciones de la confirmación tardía (S-11, S-12). Si no hay cupo, si llega desde la hora de inicio o si falla otra condición, se reembolsa y se avisa.
+- **La regla la aplica CU-10** (`ProcesarConfirmacionPago`), la misma que usa para las notificaciones. CU-07 no la repite: al recibir la respuesta comprueba la vigencia con la hora del Reloj y, si la reserva venció, se la entrega a CU-10. Por eso **CU-07 pasa a depender de CU-10**.
+- **Excepción a la idempotencia:** CU-10 procesa este caso aunque el pago no esté `PENDIENTE`, solo si está `INICIADO` o `RECHAZADO` con el motivo "sin respuesta de la pasarela" (DT-02). Las notificaciones repetidas siguen sin hacer nada.
+
+La forma de la llamada entre CU-07 y CU-10 se fija en el `plan.md` de CU-10, sin puertos de salida nuevos. Mientras CU-10 no esté implementado, CU-07 sigue confirmando una aprobación tardía sin revisar el cupo.
+
 ### Reembolso
 
 El núcleo pide el reembolso con `PasarelaPago.reembolsar(referencia, monto)` sobre la referencia del pago aprobado, que es "el mismo medio de pago" (RN-10, S-09). Lo hacen:
