@@ -18,14 +18,17 @@ from adaptadores.entrada.api.rutas_comprador import (
     crear_rutas_reserva,
 )
 from adaptadores.entrada.api.rutas_demo import crear_rutas_demo
+from adaptadores.entrada.api.rutas_notificaciones_pago import crear_rutas_notificaciones_pago
 from adaptadores.entrada.tarea_vencimiento import ciclo_de_vida
 from adaptadores.salida.reloj.reloj_controlable import RelojControlable
 from nucleo.puertos.entrada.consultar_cartelera import ConsultarCartelera
 from nucleo.puertos.entrada.pagar_reserva import PagarReserva
+from nucleo.puertos.entrada.procesar_confirmacion_pago import ProcesarConfirmacionPago
 from nucleo.puertos.entrada.publicar_evento import PublicarEvento
 from nucleo.puertos.entrada.registrar_evento import RegistrarEvento
 from nucleo.puertos.entrada.reservar_boletas import ReservarBoletas
 from nucleo.puertos.entrada.vencer_reservas import VencerReservas
+from nucleo.puertos.salida.pasarela_pago import PasarelaPago
 
 
 def crear_aplicacion(
@@ -38,6 +41,8 @@ def crear_aplicacion(
     publicar_evento: PublicarEvento | None = None,
     vencer_reservas: VencerReservas | None = None,
     clave_administracion: str | None = None,
+    procesar_confirmacion: ProcesarConfirmacionPago | None = None,
+    pasarela_pago: PasarelaPago | None = None,
 ) -> FastAPI:
     """Crea la API y permite las llamadas del navegador solo desde cors_origen.
 
@@ -45,7 +50,8 @@ def crear_aplicacion(
     cartelera, el pago, la reserva, el registro y la publicación de eventos si se entrega el
     servicio que implementa su puerto. Las de administración exigen clave_administracion en la
     cabecera (ADR-008): sin ella la aplicación no se crea. Con vencer_reservas, la tarea
-    periódica corre mientras la aplicación esté arriba.
+    periódica corre mientras la aplicación esté arriba. La ruta de notificaciones necesita
+    procesar_confirmacion y la pasarela_pago que las interpreta.
     """
     aplicacion = FastAPI(
         title="Boletería de eventos culturales",
@@ -70,6 +76,10 @@ def crear_aplicacion(
         aplicacion.include_router(crear_rutas_reserva(reservar_boletas))
     if pagar_reserva is not None:
         aplicacion.include_router(crear_rutas_comprador(pagar_reserva))
+    if procesar_confirmacion is not None and pasarela_pago is not None:
+        aplicacion.include_router(
+            crear_rutas_notificaciones_pago(pasarela_pago, procesar_confirmacion)
+        )
     if reloj_demo is not None:
         aplicacion.include_router(crear_rutas_demo(reloj_demo))
     return aplicacion

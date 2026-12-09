@@ -132,6 +132,11 @@ Característica: CU-10 Procesar la confirmación de la pasarela
     Cuando la pasarela responde "aprobado" después del vencimiento de la reserva
     Entonces se aplica la misma regla que a una confirmación tardía: se confirma con boletas o se reembolsa y se avisa
 
+  Escenario: CU10-E22 Respuesta aprobada desde la hora de inicio (ADR-005, RN-07, RN-11)
+    Dado un pago pedido antes de la hora de inicio, que sigue iniciado, con la reserva dentro de sus 10 minutos
+    Cuando la pasarela responde "aprobado" a la hora de inicio o después
+    Entonces se reembolsa y se avisa, sin emitir boletas
+
   Escenario: CU10-E20 Respuesta aprobada para un evento cancelado (CU-04, D-13)
     Dado una reserva anulada cuyo pago estaba iniciado
     Cuando la pasarela responde "aprobado"
@@ -154,7 +159,7 @@ Característica: CU-10 Procesar la confirmación de la pasarela
 
 ## Cómo se decide
 
-Solo se procesa una confirmación de un pago **pendiente** (única excepción: CU10-E19 y E20); la hora es la del Reloj en el momento en que llega.
+Solo se procesa una confirmación de un pago **pendiente** (única excepción: CU10-E19, E20 y E22); la hora es la del Reloj en el momento en que llega.
 
 | Situación al llegar un "aprobado" | Resultado |
 |---|---|

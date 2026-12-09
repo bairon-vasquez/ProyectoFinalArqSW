@@ -10,6 +10,7 @@ from nucleo.dominio.evento import EstadoEvento
 from nucleo.dominio.pago import EstadoPago
 from nucleo.puertos.entrada.consultar_cartelera import EventoEnCartelera
 from nucleo.puertos.entrada.pagar_reserva import ResultadoPagarReserva, SolicitudPagarReserva
+from nucleo.puertos.entrada.procesar_confirmacion_pago import ResultadoConfirmacion
 from nucleo.puertos.entrada.publicar_evento import EventoPublicado
 from nucleo.puertos.entrada.registrar_evento import (
     DatosLocalidad,
@@ -180,3 +181,19 @@ class EsquemaEventoEnCartelera(BaseModel):
     @classmethod
     def desde_dto(cls, evento: EventoEnCartelera) -> Self:
         return cls.model_validate(asdict(evento))
+
+
+# --- CU-10 Procesar la confirmación de la pasarela ---
+
+
+class EsquemaResultadoConfirmacion(BaseModel):
+    """Cómo quedó el pago. La notificación entra en el formato de cada pasarela, sin esquema."""
+
+    reserva_id: int
+    estado: EstadoPago
+    referencia: str
+    motivo: str | None = None
+
+    @classmethod
+    def desde_dto(cls, resultado: ResultadoConfirmacion) -> Self:
+        return cls.model_validate(asdict(resultado))

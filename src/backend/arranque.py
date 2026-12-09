@@ -34,15 +34,21 @@ from adaptadores.salida.sia.sia_simulado import SIASimulado
 from nucleo.aplicacion.consultar_cartelera import ServicioConsultarCartelera
 from nucleo.aplicacion.emitir_boletas import ServicioEmitirBoletas
 from nucleo.aplicacion.pagar_reserva import ServicioPagarReserva
+from nucleo.aplicacion.procesar_confirmacion_pago import ServicioProcesarConfirmacionPago
 from nucleo.aplicacion.publicar_evento import ServicioPublicarEvento
 from nucleo.aplicacion.registrar_evento import ServicioRegistrarEvento
 from nucleo.aplicacion.reservar_boletas import ServicioReservarBoletas
 from nucleo.aplicacion.vencer_reservas import ServicioVencerReservas
+from nucleo.dominio.pago import ResultadoPago
 from nucleo.puertos.entrada.consultar_cartelera import ConsultarCartelera, EventoEnCartelera
 from nucleo.puertos.entrada.pagar_reserva import (
     PagarReserva,
     ResultadoPagarReserva,
     SolicitudPagarReserva,
+)
+from nucleo.puertos.entrada.procesar_confirmacion_pago import (
+    ProcesarConfirmacionPago,
+    ResultadoConfirmacion,
 )
 from nucleo.puertos.entrada.publicar_evento import (
     EventoPublicado,
@@ -333,6 +339,7 @@ def crear_pagar_reserva(configuracion: Configuracion, reloj: Reloj) -> PagarRese
     pasarela = crear_pasarela_pago(configuracion)
     mensajeria = crear_servicio_mensajeria(configuracion)
     generador_qr = crear_generador_qr()
+    confirmacion = crear_procesar_confirmacion(configuracion, reloj, pasarela)
 
     def crear_servicio() -> PagarReserva:
         unidad = UnidadDeTrabajoSQLAlchemy(sesiones)
@@ -341,10 +348,56 @@ def crear_pagar_reserva(configuracion: Configuracion, reloj: Reloj) -> PagarRese
             unidad, reservas, RepositorioCompradoresSQL(unidad), generador_qr, mensajeria
         )
         return ServicioPagarReserva(
-            unidad, reservas, RepositorioPagosSQL(unidad), pasarela, reloj, boletas
+            unidad, reservas, RepositorioPagosSQL(unidad), pasarela, reloj, boletas, confirmacion
         )
 
     return PagarReservaPorSolicitud(crear_servicio)
+
+
+class ProcesarConfirmacionPorSolicitud(ProcesarConfirmacionPago):
+    """Usa un servicio nuevo en cada llamada, por la misma razón que ReservarBoletasPorSolicitud."""
+
+    def __init__(self, crear_servicio: Callable[[], ProcesarConfirmacionPago]) -> None:
+        self._crear_servicio = crear_servicio
+
+    def procesar_notificacion(self, resultado: ResultadoPago) -> ResultadoConfirmacion:
+        return self._crear_servicio().procesar_notificacion(resultado)
+
+    def procesar_aprobacion_tardia(self, pago_id: int, referencia: str) -> ResultadoConfirmacion:
+        return self._crear_servicio().procesar_aprobacion_tardia(pago_id, referencia)
+
+
+def crear_procesar_confirmacion(
+    configuracion: Configuracion, reloj: Reloj, pasarela: PasarelaPago
+) -> ProcesarConfirmacionPago:
+    """El motor, la pasarela, el reloj, la mensajería y el generador de QR se comparten; la
+    unidad de trabajo y sus repositorios no.
+
+    La confirmación y la emisión de una solicitud reciben la misma unidad de trabajo, para que las
+    boletas entren en la transacción que confirma el pago (ADR-006).
+    """
+    sesiones = crear_fabrica_sesiones(crear_motor(configuracion.url_base_datos))
+    mensajeria = crear_servicio_mensajeria(configuracion)
+    generador_qr = crear_generador_qr()
+
+    def crear_servicio() -> ProcesarConfirmacionPago:
+        unidad = UnidadDeTrabajoSQLAlchemy(sesiones)
+        reservas = RepositorioReservasSQL(unidad)
+        compradores = RepositorioCompradoresSQL(unidad)
+        boletas = ServicioEmitirBoletas(unidad, reservas, compradores, generador_qr, mensajeria)
+        return ServicioProcesarConfirmacionPago(
+            unidad,
+            RepositorioEventosSQL(unidad),
+            compradores,
+            reservas,
+            RepositorioPagosSQL(unidad),
+            pasarela,
+            mensajeria,
+            reloj,
+            boletas,
+        )
+
+    return ProcesarConfirmacionPorSolicitud(crear_servicio)
 
 
 class ConsultarCarteleraPorSolicitud(ConsultarCartelera):
@@ -399,6 +452,8 @@ def crear_app() -> FastAPI:
     configuracion = cargar_configuracion()
     reloj = crear_reloj(configuracion.reloj)
     reloj_demo = reloj if isinstance(reloj, RelojControlable) else None
+    pasarela = crear_pasarela_pago(configuracion)
+    confirmacion = crear_procesar_confirmacion(configuracion, reloj, pasarela)
     return crear_aplicacion(
         configuracion.cors_origen,
         reloj_demo,
@@ -409,4 +464,6 @@ def crear_app() -> FastAPI:
         publicar_evento=crear_publicar_evento(configuracion, reloj),
         vencer_reservas=crear_vencer_reservas(configuracion, reloj),
         clave_administracion=configuracion.clave_administracion,
+        procesar_confirmacion=confirmacion,
+        pasarela_pago=pasarela,
     )

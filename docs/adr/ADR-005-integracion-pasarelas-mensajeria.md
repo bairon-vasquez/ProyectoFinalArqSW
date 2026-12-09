@@ -173,6 +173,8 @@ La pasarela puede responder `APROBADO` a `iniciar_pago` cuando la reserva ya ven
 
 La forma de la llamada entre CU-07 y CU-10 se fija en el `plan.md` de CU-10, sin puertos de salida nuevos. Mientras CU-10 no esté implementado, CU-07 sigue confirmando una aprobación tardía sin revisar el cupo.
 
+**Ampliación: respuesta aprobada desde la hora de inicio (Sergio Velásquez, 08/12/2026).** Un `APROBADO` de `iniciar_pago` que llega a la hora de inicio del evento o después se trata igual, aunque la reserva siga dentro de sus 10 minutos: CU-07 se lo entrega a CU-10, que reembolsa y avisa (RN-07, RN-11). Así la regla es la misma que para una notificación. La excepción a la idempotencia no cambia.
+
 ### Reembolso
 
 El núcleo pide el reembolso con `PasarelaPago.reembolsar(referencia, monto)` sobre la referencia del pago aprobado, que es "el mismo medio de pago" (RN-10, S-09). Lo hacen:

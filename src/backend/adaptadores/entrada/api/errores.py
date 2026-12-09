@@ -23,6 +23,8 @@ from nucleo.dominio.excepciones import (
     EventoNoEncontrado,
     LimiteBoletasExcedido,
     LocalidadNoEncontrada,
+    NotificacionInvalida,
+    PagoNoEncontrado,
     PagoPendiente,
     ReservaNoEncontrada,
     ReservaVencida,
@@ -52,6 +54,9 @@ CODIGOS_HTTP: dict[type[ErrorDeDominio], int] = {
     ReservaYaPagada: 409,
     # CU-08 Emitir boletas: el pago no se confirmó (D-07).
     EmisionFallida: 500,
+    # CU-10 Procesar la confirmación de la pasarela (P-05).
+    PagoNoEncontrado: 404,
+    NotificacionInvalida: 422,
 }
 CODIGO_HTTP_POR_DEFECTO = 400
 

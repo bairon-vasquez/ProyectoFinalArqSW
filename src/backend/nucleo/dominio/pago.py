@@ -55,6 +55,14 @@ class ResultadoPago:
             raise ValueError(f"Una pasarela no responde el estado {self.estado.name}")
 
 
+@dataclass(frozen=True)
+class ResultadoReembolso:
+    """Respuesta de la pasarela a un reembolso: lo aprueba o lo rechaza con un motivo (DT-01)."""
+
+    aprobado: bool
+    motivo: str | None = None
+
+
 @dataclass
 class Pago:
     """Intento de pago de una reserva, con su resultado en la pasarela."""
@@ -75,3 +83,9 @@ class Pago:
         if self.estado is not EstadoPago.INICIADO:
             raise ValueError(f"Un pago {self.estado.name} sí tuvo respuesta.")
         self.estado, self.motivo = EstadoPago.RECHAZADO, MOTIVO_SIN_RESPUESTA
+
+    def reembolsar(self) -> None:
+        """Marca como devuelto un pago APROBADO, cuando la pasarela acepta el reembolso."""
+        if self.estado is not EstadoPago.APROBADO:
+            raise ValueError(f"Un pago {self.estado.name} no se puede reembolsar.")
+        self.estado = EstadoPago.REEMBOLSADO
