@@ -339,6 +339,7 @@ def crear_pagar_reserva(configuracion: Configuracion, reloj: Reloj) -> PagarRese
     pasarela = crear_pasarela_pago(configuracion)
     mensajeria = crear_servicio_mensajeria(configuracion)
     generador_qr = crear_generador_qr()
+    confirmacion = crear_procesar_confirmacion(configuracion, reloj, pasarela)
 
     def crear_servicio() -> PagarReserva:
         unidad = UnidadDeTrabajoSQLAlchemy(sesiones)
@@ -347,7 +348,7 @@ def crear_pagar_reserva(configuracion: Configuracion, reloj: Reloj) -> PagarRese
             unidad, reservas, RepositorioCompradoresSQL(unidad), generador_qr, mensajeria
         )
         return ServicioPagarReserva(
-            unidad, reservas, RepositorioPagosSQL(unidad), pasarela, reloj, boletas
+            unidad, reservas, RepositorioPagosSQL(unidad), pasarela, reloj, boletas, confirmacion
         )
 
     return PagarReservaPorSolicitud(crear_servicio)

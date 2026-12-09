@@ -93,7 +93,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU10-E19, E20, E22
       Depende de: T-10-05, **T-08-07**
       Responsable: Sergio Velásquez · Estimación: 1 h
-- [ ] T-10-14 `crear_pagar_reserva` entrega CU-10 a CU-07
+- [x] T-10-14 `crear_pagar_reserva` entrega CU-10 a CU-07
       Archivos: src/backend/arranque.py
       Escenarios: CU10-E19, E20, E22
       Depende de: T-10-12, T-10-13, **T-08-19**
