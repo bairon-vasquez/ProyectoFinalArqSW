@@ -8,7 +8,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Una tarea por commit, de a
 
 ## Núcleo
 
-- [ ] T-09-01 `Reserva.vencer(ahora)` y `Reserva.cumplio_su_plazo(ahora)`
+- [x] T-09-01 `Reserva.vencer(ahora)` y `Reserva.cumplio_su_plazo(ahora)`
       Archivos: src/backend/nucleo/dominio/reserva.py
       Escenarios: CU09-E01, E02, E06, E11, E17
       Depende de: ninguna

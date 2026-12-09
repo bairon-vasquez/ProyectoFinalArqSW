@@ -85,6 +85,15 @@ class Reserva:
         """Vigente si no se ha confirmado ni anulado y no ha llegado `vence_en` (RN-05)."""
         return self.estado is EstadoReserva.VIGENTE and ahora < self.vence_en
 
+    def cumplio_su_plazo(self, ahora: datetime) -> bool:
+        """Si ya llegó `vence_en`, sea cual sea el estado. Límite inclusivo (P-06 de CU-06)."""
+        return ahora >= self.vence_en
+
+    def vencer(self, ahora: datetime) -> None:
+        """Pasa de VIGENTE a VENCIDA si cumplió su plazo (CU-09, RN-05). En otro caso no cambia."""
+        if self.estado is EstadoReserva.VIGENTE and self.cumplio_su_plazo(ahora):
+            self.estado = EstadoReserva.VENCIDA
+
     def confirmar(self) -> None:
         """Pasa a CONFIRMADA al aprobarse su pago (CU-07), también desde VENCIDA en la
         confirmación tardía con cupo (CU-10, RN-07). Lanza ReservaYaPagada si ya lo estaba."""
