@@ -1,29 +1,29 @@
 # Acta de planeación de la iteración 2
 
-Registra: Bairon Vásquez (líder) · Equipo LasPalomas · Estado: **borrador**. La reunión no se ha realizado: los datos que faltan están marcados "por completar al cierre" y las decisiones son propuestas hasta que el equipo las apruebe.
+Registra: Bairon Vásquez (líder) · Equipo LasPalomas · Estado: **aprobada** por el equipo. Completada el 09/12/2026 (E-14, #266).
 
-Fuentes: [priorización](../../priorizacion.md), [matriz de los drivers](../../drivers.md#5-matriz-de-priorización), [capacidad](../../equipo/capacidad-y-sub-issues.md), el tablero y los issues de GitHub (consultados el 04/12/2026), la [retrospectiva de la iteración 1](../iteracion-01/retrospectiva.md), los `tasks.md` y `validacion.md` de [specs/](../../../specs/) y `git log` de `main` en `0cc3d22` (04/12/2026, 20:37).
+Fuentes: [priorización](../../priorizacion.md), [matriz de los drivers](../../drivers.md#5-matriz-de-priorización), [capacidad](../../equipo/capacidad-y-sub-issues.md), el tablero y los issues de GitHub (consultados el 04/12/2026), la [retrospectiva de la iteración 1](../iteracion-01/retrospectiva.md), los `tasks.md` y `validacion.md` de [specs/](../../../specs/) y `git log` de `main` en `0cc3d22` (04/12/2026, 20:37). La sección 5 usa además los `tasks.md` de `main` en `cdd9cea` y los issues consultados el 09/12/2026.
 
 ## Verificación del acta
 
-- **El total de horas no supera la capacidad:** **No se cumple.** La capacidad es de 9,6 h y los casos de uso de la iteración 2 suman **36 h** (sección 3).
-- **Cada persona tiene tareas de código:** **Por completar al cierre.** Cada persona tiene casos de uso asignados (sección 5), pero todavía no están descompuestos en tareas.
-- **Todas las tareas tienen responsable:** **Por completar al cierre.** Los siete casos de uso tienen responsable en sus issues; sus tareas no existen todavía.
-- **El total incluye todo el trabajo:** **No.** Las 36 h no incluyen lo que quede pendiente de la iteración 1 (sección 4), que no está estimado en conjunto.
+- **El total de horas no supera la capacidad:** **No se cumple.** La capacidad es de 9,6 h y el trabajo de la sección 5 suma 58,75 h.
+- **Cada persona tiene tareas de código:** **Sí** (sección 5).
+- **Todas las tareas tienen responsable:** **Sí.** CU-11 y CU-02 tienen responsable, pero todavía no están descompuestos en tareas.
+- **El total incluye todo el trabajo:** **Sí**, lo conocido al 09/12/2026, incluidos los entregables y las revalidaciones.
 
 ## 1. Datos de la reunión
 
-- **Fecha:** por completar al cierre.
-- **Asistentes:** por completar al cierre.
+- **Fecha:** 05/12/2026.
+- **Asistentes:** Bairon Vásquez, Sergio Velásquez y Mariana García.
 - **Iteración:** la 2, del 05/12 al 11/12/2026 (versión v1.0).
 
 ## 2. Objetivo
 
-Propuesto a partir del enunciado y de la [priorización](../../priorizacion.md): completar la venta de punta a punta con la emisión y el envío de las boletas (CU-08), cubrir el vencimiento, la confirmación tardía y la cancelación (CU-09, CU-10 y CU-04), cerrar lo que quede de la iteración 1 y entregar la v1.0 un día antes de la sustentación. Lo que no se construya queda en el tablero y como deuda técnica en la [arquitectura](../../arquitectura.md#9-riesgos-y-deuda-técnica) (DT-05).
+Acordado a partir del enunciado y de la [priorización](../../priorizacion.md): completar la venta de punta a punta con la emisión y el envío de las boletas (CU-08), cubrir el vencimiento, la confirmación tardía y la cancelación (CU-09, CU-10 y CU-04), cerrar lo que quede de la iteración 1 y entregar la v1.0 un día antes de la sustentación. Lo que no se construya queda en el tablero y como deuda técnica en la [arquitectura](../../arquitectura.md#9-riesgos-y-deuda-técnica) (DT-05).
 
 ## 3. Capacidad
 
-Se toma la misma de la iteración 1: 9,6 h del equipo completo (7 h por persona, menos 3 h de reuniones y 20 % de imprevistos, ver [capacidad](../../equipo/capacidad-y-sub-issues.md)). Las horas que cada integrante declare para esta iteración están por completar al cierre.
+Se toma la misma de la iteración 1: 9,6 h del equipo completo (7 h por persona, menos 3 h de reuniones y 20 % de imprevistos, ver [capacidad](../../equipo/capacidad-y-sub-issues.md)).
 
 Por persona:
 
@@ -51,7 +51,7 @@ Corte, con `main` en `c837ac6` (04/12/2026, 23:39):
 - `requirements.txt` fija `opentelemetry-api==1.46.1`.
 - La repetición de eventos al ejecutar dos veces `cargar_datos.py` se corrigió (PR #178). El issue #94 está cerrado.
 
-Asuntos de la iteración 1 que siguen abiertos:
+Asuntos de la iteración 1 que seguían abiertos en ese corte (el 08/12/2026 se revisaron las cinco validaciones, se revalidó el aforo fuera de rango y las horas reales ya están en la retrospectiva):
 
 - **CU03-E06 no validado:** depende de CU-04. El issue #45 sigue abierto.
 - **Aforo fuera de rango en CU-01:** el error 500 se corrigió en el código (PR #178), pero la [validación de CU-01](../../../specs/001-registrar-evento/validacion.md) (O-01) no se ha repetido.
@@ -62,7 +62,7 @@ Asuntos de la iteración 1 que siguen abiertos:
 
 ### 4.2. Casos de uso de la iteración 2
 
-Selección propuesta, en el orden de la [priorización](../../priorizacion.md) (DP-02). Las horas son las de la matriz de los drivers y la prioridad es la del tablero. Ninguno tiene todavía especificación, plan ni tareas.
+Selección aprobada, en el orden de la [priorización](../../priorizacion.md) (DP-02). Las horas son las de la matriz de los drivers y la prioridad es la del tablero. Al planear, ninguno tenía especificación, plan ni tareas.
 
 - **CU-08, Emitir y enviar boletas con QR** (#29): 6 h. Prioridad: hacer ya. Depende de CU-07.
 - **CU-09, Vencer reservas sin pago confirmado** (#30): 4 h. Prioridad: atender primero. Depende de CU-06.
@@ -72,34 +72,44 @@ Selección propuesta, en el orden de la [priorización](../../priorizacion.md) (
 - **CU-11, Consultar el estado de la reserva y del pago** (#34): 3 h. Prioridad: si sobra tiempo. Depende de CU-07.
 - **CU-02, Editar evento en borrador** (#35): 3 h. Prioridad: si sobra tiempo. Depende de CU-01. La matriz de los drivers lo deja fuera, aunque el tablero lo tiene en la iteración 2.
 
-En total, 36 h. Si no alcanza, el orden de recorte propuesto (DP-04) es sacar primero CU-04, luego CU-10 y luego CU-09. Los tres son casos de uso primarios.
+En total, 36 h. No se recorta ninguno: CU-11 y CU-02 siguen en la iteración. Si el tiempo no alcanza, el orden de recorte (DP-04) es sacar primero CU-04, luego CU-10 y luego CU-09. Los tres son casos de uso primarios.
 
 ## 5. Tareas por persona
 
-Las tareas están por completar al cierre: no hay `tasks.md` de estos casos de uso. El reparto es el de los responsables de cada issue.
+Estado al 09/12/2026. Las horas y el avance de cada caso de uso salen de su `tasks.md`; las de las demás tareas, de sus issues.
 
-### Sergio Velásquez: 12 h
+### Sergio Velásquez: 20 h
 
-- **CU-09** (4 h): Vencer reservas sin pago confirmado.
-- **CU-10** (8 h): Procesar la confirmación de la pasarela.
+- **CU-09**, vencer reservas: 13 tareas, 5,25 h. 10 en `main` ([tareas](../../../specs/009-vencer-reservas/tasks.md)).
+- **CU-10**, procesar la confirmación: 16 tareas, 11,75 h. Las 16 en `main` ([tareas](../../../specs/010-procesar-confirmacion/tasks.md)).
+- **E-07** (#258), vistas de procesos y física y secuencias: 1,5 h.
+- **T-07-25** (#265), cerrar el margen de sobreventa de CU-07: 1,5 h.
 
-### Mariana García: 15 h
+### Mariana García: 23,75 h
 
-- **CU-04** (8 h): Cancelar evento.
-- **CU-12** (4 h): Acceder a la parte de administración.
-- **CU-02** (3 h): Editar evento en borrador.
+- **CU-04**, cancelar evento: 24 tareas, 12,25 h. Ninguna en `main` todavía ([tareas](../../../specs/004-cancelar-evento/tasks.md)).
+- **CU-12**, acceso a la administración: 13 tareas, 4,75 h. Las 13 en `main` ([tareas](../../../specs/012-acceso-administracion/tasks.md)).
+- **CU-02**, editar un borrador (#35): 3 h. Sin tareas todavía.
+- **T-03-06** (#255) y **T-07-24** (#256), revalidaciones: 0,75 h.
+- **E-08** (#259), **E-10** (#261), **E-11** (#262) y **E-13** (#264), arquitectura, retrospectiva, tablero y acta de revisión: 3 h.
 
-### Bairon Vásquez: 9 h
+### Bairon Vásquez: 14 h
 
-- **CU-08** (6 h): Emitir y enviar boletas con QR.
-- **CU-11** (3 h): Consultar el estado de la reserva y del pago.
+- **CU-08**, emitir y enviar boletas: 22 tareas, 9,25 h. Las 22 en `main` ([tareas](../../../specs/008-emitir-boletas/tasks.md)).
+- **CU-11**, consultar el estado (#34): 3 h. Sin tareas todavía.
+- **E-09** (#260), **E-12** (#263) y **E-14** (#266), README y demo, etiqueta v1.0 y esta acta: 1,75 h.
+
+### Compartida
+
+- **T-03-07** (#257), bloquear el evento al publicar: 1 h, Sergio Velásquez y Mariana García. Solo si sobra tiempo.
 
 ### Resumen
 
-- **Sergio Velásquez:** 12 h.
-- **Mariana García:** 15 h.
-- **Bairon Vásquez:** 9 h.
-- **Total:** 36 h, sin los asuntos abiertos de la iteración 1.
+- **Sergio Velásquez:** 20 h.
+- **Mariana García:** 23,75 h.
+- **Bairon Vásquez:** 14 h.
+- **Compartida:** 1 h.
+- **Total:** 58,75 h. De ellas, 49,25 h son de casos de uso, frente a las 36 h de la matriz.
 
 ## 6. Riesgos
 
@@ -114,21 +124,12 @@ Los riesgos "Nuevo" no tienen ID en [visión](../../vision.md) todavía.
 
 ## 7. Acuerdos
 
-Propuestos, por aprobar en la reunión. Este borrador no registra acuerdos tomados.
+Aprobados por el equipo.
 
-1. Completar la lista de tareas de prioridad B con lo que no quede en `main` al cierre y asignarle horas. *Responsable: Mariana García.*
-2. Confirmar las horas disponibles de cada integrante y decidir qué casos de uso se recortan. *Responsable: Equipo.*
-3. Escribir la especificación, el plan y las tareas de cada caso de uso seleccionado, y volver a estimar CU-08 y CU-09 (DP-03). *Responsable: los autores de cada caso de uso, con Mariana García.*
-4. Decidir cómo se corrige CU03-E04 y qué se hace con los hallazgos de CU-07. *Responsable: Mariana García, con Sergio Velásquez.*
-5. Crear la etiqueta v0.1. *Responsable: por completar al cierre.*
+1. No queda ninguna tarea de prioridad B por integrar de la iteración 1 (sección 4.1).
+2. Los siete casos de uso siguen en la iteración 2, con el orden de recorte de DP-04 si el tiempo no alcanza. *Responsable: Equipo.*
+3. Escribir la especificación, el plan y las tareas de cada caso de uso, y volver a estimar CU-08 y CU-09 (DP-03). *Responsable: los autores de cada caso de uso, con Mariana García.*
+4. Decidir cómo se corrige CU03-E04 y qué se hace con los hallazgos de CU-07. *Responsable: Mariana García, con Sergio Velásquez.* Hecho: PR #179 a #181.
+5. Crear la etiqueta v0.1. *Responsable: Bairon Vásquez.* Hecha el 04/12/2026.
 6. Anotar las horas reales e incluir la línea USO_IA en todos los pull requests. *Responsable: cada integrante.*
 7. Integrar durante la semana y no solo al cierre. *Responsable: Equipo.*
-
-## Puntos de esta acta por completar al cierre
-
-1. Fecha, hora y asistentes de la reunión.
-2. Lista final de tareas de prioridad B, con lo que no haya quedado en `main`.
-3. Horas disponibles de cada integrante.
-4. Casos de uso confirmados o recortados.
-5. Tareas de cada caso de uso, con responsable y estimación.
-6. Responsable de la etiqueta v0.1.
