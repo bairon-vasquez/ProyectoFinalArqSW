@@ -39,7 +39,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU10-E01, E09, E13
       Depende de: ninguna
       Responsable: Sergio Velásquez · Estimación: 0,25 h
-- [ ] T-10-05 Puerto de entrada `ProcesarConfirmacionPago` y su DTO
+- [x] T-10-05 Puerto de entrada `ProcesarConfirmacionPago` y su DTO
       Archivos: src/backend/nucleo/puertos/entrada/procesar_confirmacion_pago.py
       Escenarios: CU10-E01, E19, E20, E22
       Depende de: ninguna
