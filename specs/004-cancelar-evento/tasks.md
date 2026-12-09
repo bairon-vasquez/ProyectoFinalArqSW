@@ -135,7 +135,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Frontend
 
-- [ ] T-04-21 Cliente de la API: listar publicados y cancelar, con la clave
+- [x] T-04-21 Cliente de la API: listar publicados y cancelar, con la clave
       Archivos: src/frontend/src/app/api/eventos-api.ts
       Escenarios: CU04-E16
       Depende de: T-04-18
