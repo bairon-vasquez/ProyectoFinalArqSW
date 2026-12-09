@@ -81,7 +81,7 @@ Ninguna hace fallar un escenario. No se corrigió código en esta fase.
 
 | ID | Observación |
 |---|---|
-| O-01 | Un aforo mayor que el entero de PostgreSQL (se probó 3000000000) responde **500** `ErrorInterno` en lugar de un error de validación (`NumericValueOutOfRange`). No se guarda nada ni se muestran detalles internos. Ningún escenario de la spec cubre este valor |
+| O-01 | Un aforo mayor que el entero de PostgreSQL (se probó 3000000000) responde **500** `ErrorInterno` en lugar de un error de validación (`NumericValueOutOfRange`). No se guarda nada ni se muestran detalles internos. Ningún escenario de la spec cubre este valor. **Atendida:** ver la [revalidación del 08/12/2026](#revalidación-de-o-01-08122026) |
 | O-02 | Los errores de formato muestran la ruta técnica del campo (`body.localidades.0.precio`, `body.hora_inicio`) y no dicen la regla. Es el comportamiento del plan (formato → 422 en la API), pero en E07 con 12500.5 el organizador no lee que el precio debe ser un entero positivo |
 | O-03 | TEC-07 (#24) sigue abierto: no se carga ningún organizador (ver la precondición) |
 | O-04 | T-01-01 está integrada (`d864375`) pero sin marcar en `tasks.md` |
@@ -250,3 +250,21 @@ Comprador 2000000005 | sin.respuesta@example.com | 3000000015
 [20:22:24] sin cambios: true
 [20:22:24] errores de JavaScript: 0
 ```
+
+## Revalidación de O-01 (08/12/2026)
+
+Ejecutada el 2026-12-08 sobre `main` en `9ace695`, después de la corrección del PR #178. **O-01 queda atendida:** un número fuera del rango del entero de PostgreSQL responde 422 y no 500. Los escenarios E01 a E10 no se repitieron.
+
+**Entorno:** clon temporal fuera del repositorio y PostgreSQL 17.12 con el `docker-compose.yml` del repositorio, en un proyecto y un volumen nuevos (`o01`, puerto 15432), borrados al terminar. Python 3.12.5 con el entorno virtual del proyecto (FastAPI 0.165.1, SQLAlchemy 2.1.9, Pydantic 2.14.4). Base migrada con `alembic upgrade head` y backend en el puerto 18000. Se probó contra la API, no en la pantalla.
+
+Cada solicitud es un `POST /eventos` con "Evento de prueba" (20/06/2027, 19:00, "Sala 1") y una localidad "General". Las filas se contaron en `evento` y `localidad` antes y después.
+
+| Caso | Aforo | Precio | Respuesta (2026-12-08, 19:31) | Filas antes → después |
+|---|---|---|---|---|
+| El valor de O-01 | 3000000000 | 30000 | **422** `SolicitudInvalida`, "La solicitud no es válida. Revise: body.localidades.0.aforo." | 0\|0 → 0\|0 |
+| Uno más que el máximo | 2147483648 | 30000 | **422**, el mismo mensaje | 0\|0 → 0\|0 |
+| Precio fuera de rango | 100 | 3000000000 | **422** `SolicitudInvalida`, "La solicitud no es válida. Revise: body.localidades.0.precio." | 0\|0 → 0\|0 |
+| El máximo admitido | 2147483647 | 30000 | **201**, evento 1 en borrador | 0\|0 → 1\|1 |
+
+En el registro del backend de la corrida: 0 trazas y 0 respuestas 500. El mensaje señala el campo, pero no dice cuál es el rango (misma limitación de O-02).
+

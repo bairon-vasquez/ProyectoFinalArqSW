@@ -41,6 +41,6 @@ El seguimiento diario no tiene hora fija ni cuenta como reunión.
 
 - Bairon Vásquez (líder y soporte). Firma: Bairon Vasquez · 27/11/2026
 - Sergio Velásquez (gerente de desarrollo). Firma: Sergio Velásquez · 04/12/2026
-- Mariana García (planeación y calidad). Firma: ______ · 27/11/2026
+- Mariana García (planeación y calidad). Firma: Mariana García · 27/11/2026
 
 Cada integrante escribe su propia firma con un commit desde su cuenta.

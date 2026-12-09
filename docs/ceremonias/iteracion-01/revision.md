@@ -1,6 +1,6 @@
 # Acta de revisión de la iteración 1
 
-Registra: Bairon Vásquez (líder) · Equipo LasPalomas · Iteración 1, del 28/11 al 04/12/2026 (etiqueta v0.1) · Estado: **aprobado** por el equipo. Mariana García completa la presentación de la demostración y los comentarios. Horas reales agregadas por Mariana García el 05/12/2026.
+Registra: Bairon Vásquez (líder) · Equipo LasPalomas · Iteración 1, del 28/11 al 04/12/2026 (etiqueta v0.1) · Estado: **aprobado** por el equipo. Mariana García completó el 08/12/2026 la sección de la demostración y las observaciones. Horas reales agregadas por Mariana García el 05/12/2026.
 
 Fuentes: la [planeación](planeacion.md), la [retrospectiva](retrospectiva.md), los `validacion.md` de [specs/](../../../specs/), el [guion de la demostración](../../demo.md), y `git log` de `main` y los issues de GitHub consultados el 04/12/2026, con `main` en `b0a5476`.
 
@@ -37,7 +37,7 @@ De 61 escenarios, 60 cumplen y 1 no está validado. Los cinco documentos siguen 
 - **Núcleo, evento, cartelera, reserva y pago con las dos pasarelas:** cumplido, con CU03-E06 sin validar.
 - **ADR-001 aceptado:** cumplido.
 - **Vistas y secuencias:** parcial. Faltan las vistas de procesos y física.
-- **Demostración:** el [guion](../../demo.md) está escrito y probado. Su presentación en la revisión la completa Mariana García.
+- **Demostración:** el [guion](../../demo.md) está escrito y probado. De su presentación en la reunión no quedó registro (sección 4.2).
 - **Retrospectiva:** escrita y aprobada. Las horas reales quedaron integradas con el PR #183 y se resumen en la sección 4.1.
 - **Acta de planeación de la iteración 2:** escrita, en borrador.
 - **Etiqueta v0.1:** cumplido.
@@ -55,6 +55,10 @@ Los tres integrantes trabajaron en el mismo horario, cada uno en tareas distinta
 
 El equipo usó cerca de 1,6 veces las horas estimadas y 6,9 veces la capacidad calculada. Las estimadas y la capacidad salen de [capacidad](../../equipo/capacidad-y-sub-issues.md).
 
+### 4.2. Demostración
+
+El [guion](../../demo.md) muestra el objetivo OB-03: comprar con `PASARELA_PAGO=simulada_a`, cambiar a `simulada_b` editando solo el `.env`, reiniciar y comprar de nuevo, sin tocar código. Se probó el 04/12/2026 en un clon limpio. Durante la reunión no se anotó cómo se presentó ni su resultado, así que esta acta no lo afirma.
+
 ## 5. Qué quedó abierto
 
 - **CU-03 y su validación** (#25, #45): falta CU03-E06.
@@ -62,13 +66,19 @@ El equipo usó cerca de 1,6 veces las horas estimadas y 6,9 veces la capacidad c
 - **Datos de demostración** (TEC-07, #24): no se carga un organizador. Depende de una decisión sobre el ADR-008.
 - **Retrospectiva** (#99): las horas reales ya están integradas (PR #183); el issue sigue abierto.
 - **Publicación simultánea:** varias solicitudes sobre el mismo borrador se responden como aceptadas (observación O-02 de CU-03).
-- **Aforo fuera de rango:** el error 500 se corrigió, pero la validación de CU-01 no se ha repetido.
+- **Aforo fuera de rango:** el error 500 se corrigió, pero al cierre de la iteración la validación de CU-01 no se había repetido. Se [revalidó el 08/12/2026](../../../specs/001-registrar-evento/validacion.md#revalidación-de-o-01-08122026) y responde 422.
 
 **Aprobado:** CU03-E06 (#25, #45), la configuración de adaptadores (#19) y el organizador de los datos de demostración (#24) pasan a la iteración 2.
 
 ## 6. Comentarios de la revisión
 
-Los completa Mariana García.
+No se anotaron comentarios durante la reunión. Estas son observaciones de calidad de Mariana García, escritas el 08/12/2026 a partir de las validaciones y la retrospectiva:
+
+- La venta de punta a punta funciona con las dos pasarelas y 60 de los 61 escenarios cumplen.
+- El esfuerzo real (66 h) superó con mucho la capacidad calculada (9,6 h); hay que priorizar la iteración 2 con ese dato.
+- Los cinco `validacion.md` quedaron sin revisión al cerrar la iteración; los de CU-01 y CU-03 se revisaron el 08/12/2026.
+- La publicación simultánea del mismo borrador sigue abierta (O-02 de CU-03), registrada como deuda DT-09.
+- Las horas se anotaron por día y no por tarea, lo que impide ajustar las estimaciones con precisión.
 
 ## 7. Acuerdos
 
@@ -77,10 +87,3 @@ Aprobados por el equipo.
 1. CU03-E06 (#25, #45), #19 y #24 pasan a la iteración 2 y se mueven en el tablero. *Responsable: Equipo.*
 2. Revisar los cinco `validacion.md`. *Responsable: el revisor que indica cada documento.*
 3. Anotar las horas reales. *Responsable: cada integrante.* Avance al 05/12: registradas por día (sección 4.1 y [retrospectiva](retrospectiva.md)); las reuniones sumaron 2 h por persona; falta el detalle por tarea.
-
-## Puntos de esta acta por completar
-
-Los completa Mariana García:
-
-1. Presentación de la demostración.
-2. Comentarios de la revisión.
