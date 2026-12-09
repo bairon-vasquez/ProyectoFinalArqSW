@@ -38,7 +38,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU08-E01, E03
       Depende de: T-08-02
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-06 `ServicioEmitirBoletas`: una boleta por cupo con hasta 3 intentos, y envío que nunca lanza
+- [x] T-08-06 `ServicioEmitirBoletas`: una boleta por cupo con hasta 3 intentos, y envío que nunca lanza
       Archivos: src/backend/nucleo/aplicacion/emitir_boletas.py
       Escenarios: CU08-E01 a E04, E08 a E11, E14
       Depende de: T-08-04, T-08-05
