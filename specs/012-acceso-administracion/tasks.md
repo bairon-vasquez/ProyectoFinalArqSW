@@ -39,7 +39,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Frontend
 
-- [ ] T-12-05 Servicio que guarda y olvida la clave mientras dure la pestaña
+- [x] T-12-05 Servicio que guarda y olvida la clave mientras dure la pestaña
       Archivos: src/frontend/src/app/api/clave-administracion.ts
       Escenarios: CU12-E08, E09
       Depende de: ninguna
