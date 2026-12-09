@@ -91,7 +91,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU04-E01, E12, E14, E17, E19
       Depende de: T-04-12, T-10-01, T-10-03
       Responsable: Mariana García · Estimación: 1 h
-- [ ] T-04-14 `ServicioCancelarEvento`: un aviso por comprador después de los reembolsos; el fallo se registra y no se reintenta
+- [x] T-04-14 `ServicioCancelarEvento`: un aviso por comprador después de los reembolsos; el fallo se registra y no se reintenta
       Archivos: src/backend/nucleo/aplicacion/cancelar_evento.py
       Escenarios: CU04-E01, E10, E11, E12, E13, E18, E21
       Depende de: T-04-13, T-08-04

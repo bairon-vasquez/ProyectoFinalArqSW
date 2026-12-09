@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from nucleo.dominio.comprador import Comprador
 from nucleo.dominio.evento import Evento
 from nucleo.dominio.excepciones import EventoNoEncontrado, PasarelaNoDisponible
+from nucleo.dominio.notificacion import Notificacion
 from nucleo.dominio.pago import EstadoPago, Pago
 from nucleo.dominio.reserva import EstadoReserva, Reserva
 from nucleo.puertos.entrada.cancelar_evento import (
@@ -25,6 +26,7 @@ from nucleo.puertos.salida.repositorios import (
     RepositorioReservas,
     UnidadDeTrabajo,
 )
+from nucleo.puertos.salida.servicio_mensajeria import ServicioMensajeria
 
 SIN_CONFIRMAR = frozenset({EstadoPago.INICIADO, EstadoPago.PENDIENTE})
 
@@ -65,6 +67,7 @@ class ServicioCancelarEvento(CancelarEvento):
         reservas: RepositorioReservas,
         pagos: RepositorioPagos,
         pasarela: PasarelaPago,
+        mensajeria: ServicioMensajeria,
         reloj: Reloj,
     ) -> None:
         self._unidad_de_trabajo = unidad_de_trabajo
@@ -73,11 +76,13 @@ class ServicioCancelarEvento(CancelarEvento):
         self._reservas = reservas
         self._pagos = pagos
         self._pasarela = pasarela
+        self._mensajeria = mensajeria
         self._reloj = reloj
 
     def cancelar(self, solicitud: SolicitudCancelarEvento) -> ResumenCancelacion:
         cancelacion = self._cancelar_en_la_base(solicitud.evento_id)
         hechos, fallidos = self._reembolsar_todos(cancelacion.por_reembolsar)
+        sin_avisar = self._avisar_a_todos(cancelacion, hechos, fallidos)
         return ResumenCancelacion(
             evento_id=solicitud.evento_id,
             nombre=cancelacion.evento.nombre,
@@ -85,7 +90,7 @@ class ServicioCancelarEvento(CancelarEvento):
             reservas_anuladas=cancelacion.reservas_anuladas,
             reembolsos_hechos=hechos,
             reembolsos_fallidos=fallidos,
-            avisos_fallidos=(),
+            avisos_fallidos=sin_avisar,
         )
 
     def listar_publicados(self) -> tuple[EventoPublicado, ...]:
@@ -162,6 +167,30 @@ class ServicioCancelarEvento(CancelarEvento):
             self._reservas.reembolsar_boletas(pendiente.reserva_id)
             self._unidad_de_trabajo.confirmar()
 
+    def _avisar_a_todos(
+        self,
+        cancelacion: _Cancelacion,
+        hechos: tuple[Reembolso, ...],
+        fallidos: tuple[Reembolso, ...],
+    ) -> tuple[str, ...]:
+        """Un aviso por comprador (D-06). Devuelve los documentos cuyo aviso falló; el envío no
+        se reintenta (D-11)."""
+        sin_avisar: list[str] = []
+        for documento, comprador in cancelacion.afectados.items():
+            aviso = _aviso_de_cancelacion(
+                comprador,
+                cancelacion.evento,
+                [r for r in hechos if r.documento == documento],
+                [r for r in fallidos if r.documento == documento],
+                documento in cancelacion.con_pago_sin_confirmar,
+            )
+            try:
+                self._mensajeria.enviar(aviso)
+            except Exception:  # D-11: la cancelación ya está guardada
+                registro.exception("No se envió el aviso de cancelación a %s.", documento)
+                sin_avisar.append(documento)
+        return tuple(sin_avisar)
+
     def _comprador(self, documento: str) -> Comprador:
         comprador = self._compradores.obtener(documento)
         if comprador is None:
@@ -174,6 +203,35 @@ def _por_reembolsar(reserva: Reserva, pago: Pago) -> _PorReembolsar:
         raise ValueError(f"El pago aprobado {pago.id} no tiene referencia.")
     return _PorReembolsar(
         _id(reserva.id), _id(pago.id), reserva.documento, pago.referencia, pago.monto
+    )
+
+
+def _aviso_de_cancelacion(
+    comprador: Comprador,
+    evento: Evento,
+    hechos: list[Reembolso],
+    fallidos: list[Reembolso],
+    con_pago_sin_confirmar: bool,
+) -> Notificacion:
+    """Evento, fecha y cancelación; el monto y la referencia de cada reembolso (D-05, D-07)."""
+    lineas = [
+        f"El evento {evento.nombre} del {evento.fecha:%d/%m/%Y} fue cancelado.",
+    ]
+    lineas += [
+        f"Te reembolsamos ${r.monto} COP. Referencia del pago: {r.referencia}." for r in hechos
+    ]
+    lineas += [
+        f"No pudimos reembolsar ${r.monto} COP (referencia {r.referencia}). "
+        "Comunícate directamente con la pasarela de pago."
+        for r in fallidos
+    ]
+    if con_pago_sin_confirmar:
+        lineas.append("Tienes un pago sin confirmar: si te cobraron, se te reembolsará.")
+    return Notificacion(
+        comprador.correo,
+        comprador.celular,
+        f"Evento cancelado: {evento.nombre}",
+        "\n".join(lineas),
     )
 
 
