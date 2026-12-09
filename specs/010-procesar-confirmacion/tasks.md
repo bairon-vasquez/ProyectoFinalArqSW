@@ -52,7 +52,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores de salida
 
-- [ ] T-10-07 Pasarelas simuladas: interpretar la notificación y reembolsar (la clase base atiende a las dos)
+- [x] T-10-07 Pasarelas simuladas: interpretar la notificación y reembolsar (la clase base atiende a las dos)
       Archivos: src/backend/adaptadores/salida/pasarelas/pasarela_simulada_a.py
       Escenarios: CU10-E05, E13, E16
       Depende de: T-10-02, T-10-03
