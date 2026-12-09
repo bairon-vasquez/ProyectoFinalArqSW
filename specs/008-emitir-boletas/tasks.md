@@ -61,7 +61,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU08-E01, E08
       Depende de: T-08-08
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-10 Mapeo entre `Boleta` y su modelo
+- [x] T-08-10 Mapeo entre `Boleta` y su modelo
       Archivos: src/backend/adaptadores/salida/persistencia/mapeadores.py
       Escenarios: CU08-E01
       Depende de: T-08-08
