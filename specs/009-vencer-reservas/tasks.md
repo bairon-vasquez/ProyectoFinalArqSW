@@ -83,7 +83,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Una tarea por commit, de a
 
 ## Validación
 
-- [ ] T-09-13 Validar los escenarios y llenar `validacion.md`
+- [x] T-09-13 Validar los escenarios y llenar `validacion.md`
       Archivos: specs/009-vencer-reservas/validacion.md
       Escenarios: CU09-E01 a E17
       Depende de: T-09-09, T-09-12
