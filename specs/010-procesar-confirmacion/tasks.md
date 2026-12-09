@@ -21,7 +21,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU10-E05, E14
       Depende de: ninguna
       Responsable: Sergio Velásquez · Estimación: 0,25 h
-- [ ] T-10-02 Excepciones `PagoNoEncontrado` y `NotificacionInvalida`
+- [x] T-10-02 Excepciones `PagoNoEncontrado` y `NotificacionInvalida`
       Archivos: src/backend/nucleo/dominio/excepciones.py
       Escenarios: CU10-E13
       Depende de: ninguna

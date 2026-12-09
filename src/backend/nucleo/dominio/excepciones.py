@@ -94,3 +94,14 @@ class CodigoRepetido(ErrorDeDominio):
 
 class EmisionFallida(ErrorDeDominio):
     """Una boleta no se pudo guardar en 3 intentos: el pago no se confirma (CU08-E09, D-07)."""
+
+
+# --- CU-10 Procesar la confirmación de la pasarela (plan de CU-10) ---
+
+
+class PagoNoEncontrado(ErrorDeDominio):
+    """La notificación trae una referencia que no es de ningún pago (CU10-E13, P-05)."""
+
+
+class NotificacionInvalida(ErrorDeDominio):
+    """La notificación no tiene el formato de la pasarela. La lanza el adaptador (CU10-E13)."""
