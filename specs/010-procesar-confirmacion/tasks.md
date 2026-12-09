@@ -44,7 +44,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU10-E01, E19, E20, E22
       Depende de: ninguna
       Responsable: Sergio Velásquez · Estimación: 0,25 h
-- [ ] T-10-06 `ServicioProcesarConfirmacionPago`: notificación, regla de aprobación, reembolso y avisos
+- [x] T-10-06 `ServicioProcesarConfirmacionPago`: notificación, regla de aprobación, reembolso y avisos
       Archivos: src/backend/nucleo/aplicacion/procesar_confirmacion_pago.py
       Escenarios: CU10-E01 a E14, E17 a E22
       Depende de: T-10-01 a T-10-05
