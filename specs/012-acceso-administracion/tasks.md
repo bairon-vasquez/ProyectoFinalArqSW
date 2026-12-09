@@ -54,7 +54,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU12-E08, E09
       Depende de: T-12-05
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-12-08 Las rutas de administración pasan a ser hijas del contenedor
+- [x] T-12-08 Las rutas de administración pasan a ser hijas del contenedor
       Archivos: src/frontend/src/app/admin/admin.routes.ts
       Escenarios: CU12-E08
       Depende de: T-12-07
