@@ -105,6 +105,11 @@ class RepositorioReservas(ABC):
         """Guarda el nuevo estado de la reserva (por ejemplo, CONFIRMADA)."""
 
     @abstractmethod
+    def listar_por_vencer(self, ahora: datetime) -> list[int]:
+        """Identificadores, sin bloqueo, de las reservas que cumplieron su plazo y están VIGENTE,
+        o ANULADA con un pago INICIADO (CU-09; D-14 de CU-04)."""
+
+    @abstractmethod
     def agregar_boleta(self, boleta: Boleta) -> Boleta:
         """Guarda la boleta y la devuelve con su identificador (CU-08).
 
@@ -134,6 +139,10 @@ class RepositorioPagos(ABC):
     @abstractmethod
     def obtener_bloqueado(self, pago_id: int) -> Pago | None:
         """Devuelve el pago y bloquea su fila. None si no existe."""
+
+    @abstractmethod
+    def obtener_iniciado_bloqueado(self, reserva_id: int) -> Pago | None:
+        """El pago INICIADO de la reserva, con su fila bloqueada. None si no tiene."""
 
     @abstractmethod
     def actualizar(self, pago: Pago) -> None:

@@ -31,6 +31,7 @@ extend-select = ["TID251"]
 "alembic".msg = "D1: nucleo/ no importa alembic."
 "psycopg".msg = "D1: nucleo/ no importa psycopg."
 "qrcode".msg = "D1: nucleo/ no importa librerías de QR."
+"png".msg = "D1: nucleo/ no importa librerías de QR."
 # D2
 "datetime.datetime.now".msg = "D2: nucleo/ no lee la hora del sistema; usa el puerto Reloj."
 "datetime.datetime.utcnow".msg = "D2: nucleo/ no lee la hora del sistema; usa el puerto Reloj."
@@ -56,6 +57,7 @@ forbidden_modules = [
     "alembic",
     "psycopg",
     "qrcode",
+    "png",
 ]
 
 [[tool.importlinter.contracts]]

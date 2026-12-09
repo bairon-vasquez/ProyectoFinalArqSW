@@ -74,17 +74,17 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Dependencias y configuración del repositorio
 
-- [ ] T-08-12 Agregar `qrcode[png]` y `pypng` con versión fija (ADR-009)
+- [x] T-08-12 Agregar `qrcode[png]` y `pypng` con versión fija (ADR-009)
       Archivos: requirements.txt
       Escenarios: CU08-E04
       Depende de: ninguna
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-13 Prohibir `png` en el núcleo (D1, en Ruff e import-linter)
+- [x] T-08-13 Prohibir `png` en el núcleo (D1, en Ruff e import-linter)
       Archivos: pyproject.toml
       Escenarios: CU08-E04
       Depende de: T-08-12
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-14 No versionar la carpeta `notificaciones/`
+- [x] T-08-14 No versionar la carpeta `notificaciones/`
       Archivos: .gitignore
       Escenarios: CU08-E12
       Depende de: ninguna
@@ -92,17 +92,17 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores de salida: mensajería y QR
 
-- [ ] T-08-15 `MensajeriaConsola`
+- [x] T-08-15 `MensajeriaConsola`
       Archivos: src/backend/adaptadores/salida/mensajeria/mensajeria_consola.py
       Escenarios: CU08-E03, E12
       Depende de: ninguna
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-16 `MensajeriaArchivo`: registro y PNG adjuntos
+- [x] T-08-16 `MensajeriaArchivo`: registro y PNG adjuntos
       Archivos: src/backend/adaptadores/salida/mensajeria/mensajeria_archivo.py
       Escenarios: CU08-E03, E04, E12
       Depende de: T-08-14
       Responsable: Bairon Vásquez · Estimación: 0,5 h
-- [ ] T-08-17 `GeneradorQRImagen`
+- [x] T-08-17 `GeneradorQRImagen`
       Archivos: src/backend/adaptadores/salida/qr/generador_qr_imagen.py
       Escenarios: CU08-E04, E14
       Depende de: T-08-12

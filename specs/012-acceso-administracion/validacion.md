@@ -8,6 +8,8 @@ Spec: [spec.md](spec.md). Formato de [prompts/5-validar.md](../../prompts/5-vali
 
 **Repetición tras integrar `main` (`c59c2fd`, con el PR #233 de CU-08):** E01 a E03, E05 a E09 y E11 dieron los mismos resultados (20:36:06 a 20:37:03), y `ruff`, `mypy` (56 archivos) e `lint-imports` pasan. La integración no cambió el frontend. Las horas de las tablas son de la primera corrida.
 
+**Segunda integración de `main` (con CU-09, PR #234 y #236):** hubo conflictos en `aplicacion.py` y `arranque.py`, resueltos conservando la clave de administración y la tarea de vencimiento. Se repitieron las mismas pruebas con los mismos resultados (20:46:18 a 20:47:28); `ruff`, `mypy` (64 archivos) e `lint-imports` pasan.
+
 ## Entorno
 
 - Windows 11, Python 3.12.5 (el `.venv` del repositorio), Node 24.22.1 (el [ADR-003](../../docs/adr/ADR-003-frontend.md) fija Node 22) y Microsoft Edge sin ventana, manejado con Playwright desde fuera del repositorio.

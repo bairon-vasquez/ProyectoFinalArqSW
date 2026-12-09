@@ -32,7 +32,7 @@ from adaptadores.salida.persistencia.unidad_trabajo import UnidadDeTrabajoSQLAlc
 from nucleo.dominio.comprador import Comprador
 from nucleo.dominio.evento import EstadoEvento, Evento, Localidad
 from nucleo.dominio.excepciones import CodigoRepetido, PagoPendiente
-from nucleo.dominio.pago import ESTADOS_ACTIVOS, Pago
+from nucleo.dominio.pago import ESTADOS_ACTIVOS, EstadoPago, Pago
 from nucleo.dominio.reserva import Boleta, EstadoReserva, Reserva
 from nucleo.puertos.salida.repositorios import (
     BoletasOcupadas,
@@ -201,6 +201,23 @@ class RepositorioReservasSQL(RepositorioReservas):
         sesion.get_one(ReservaModelo, reserva.id).estado = reserva.estado
         sesion.flush()
 
+    def listar_por_vencer(self, ahora: datetime) -> list[int]:
+        tiene_pago_iniciado = exists().where(
+            PagoModelo.reserva_id == ReservaModelo.id, PagoModelo.estado == EstadoPago.INICIADO
+        )
+        consulta = (
+            select(ReservaModelo.id)
+            .where(
+                ReservaModelo.vence_en <= ahora,
+                or_(
+                    ReservaModelo.estado == EstadoReserva.VIGENTE,
+                    and_(ReservaModelo.estado == EstadoReserva.ANULADA, tiene_pago_iniciado),
+                ),
+            )
+            .order_by(ReservaModelo.id)
+        )
+        return list(self._unidad_de_trabajo.sesion.scalars(consulta))
+
     def agregar_boleta(self, boleta: Boleta) -> Boleta:
         modelo = boleta_a_modelo(boleta)
         sesion = self._unidad_de_trabajo.sesion
@@ -266,6 +283,15 @@ class RepositorioPagosSQL(RepositorioPagos):
 
     def obtener_bloqueado(self, pago_id: int) -> Pago | None:
         consulta = select(PagoModelo).where(PagoModelo.id == pago_id)
+        bloqueado = self._unidad_de_trabajo.sesion.scalars(
+            consulta.with_for_update().execution_options(populate_existing=True)
+        ).one_or_none()
+        return None if bloqueado is None else pago_a_dominio(bloqueado)
+
+    def obtener_iniciado_bloqueado(self, reserva_id: int) -> Pago | None:
+        consulta = select(PagoModelo).where(
+            PagoModelo.reserva_id == reserva_id, PagoModelo.estado == EstadoPago.INICIADO
+        )
         bloqueado = self._unidad_de_trabajo.sesion.scalars(
             consulta.with_for_update().execution_options(populate_existing=True)
         ).one_or_none()

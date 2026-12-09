@@ -108,6 +108,13 @@ Característica: CU-09 Vencer reservas sin pago confirmado
     Entonces el pago queda rechazado con el motivo que dio la pasarela
     Y en ningún caso la reserva vuelve a estar vigente
 
+  Escenario: CU09-E17 Pago iniciado sin respuesta de una reserva anulada (CU-04, D-14)
+    Dado una reserva anulada porque se canceló su evento, con un pago iniciado sin respuesta
+    Cuando el reloj llega al vencimiento de la reserva y corre la tarea periódica
+    Entonces el pago queda rechazado con el motivo "sin respuesta de la pasarela"
+    Y la reserva sigue anulada
+    Y se avisa al comprador como en CU09-E10
+
   Escenario: CU09-E11 La tarea no repite lo que ya hizo
     Dado una reserva ya vencida por la tarea periódica
     Cuando la tarea vuelve a correr
@@ -151,6 +158,10 @@ El cupo no es un contador que se devuelva: es aforo − boletas pagadas − bole
 - Resolver la confirmación tardía y reembolsar: CU-10.
 - Anular las reservas de un evento cancelado: CU-04.
 - Consultar el estado de la reserva: CU-11.
+
+## Decisión tomada en CU-04
+
+La [D-14 de CU-04](../004-cancelar-evento/spec.md) extiende la DT-02 a las reservas anuladas, para que ningún pago quede iniciado para siempre (CU09-E17).
 
 ## Decisiones propuestas
 
