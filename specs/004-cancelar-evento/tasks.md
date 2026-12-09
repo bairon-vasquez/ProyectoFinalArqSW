@@ -68,7 +68,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU04-E01, E10, E11, E14, E15, E20, E21
       Depende de: T-04-04, T-04-06
       Responsable: Mariana García · Estimación: 0,75 h
-- [ ] T-04-10 Implementar `obtener_activo_bloqueado`
+- [x] T-04-10 Implementar `obtener_activo_bloqueado`
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py (`RepositorioPagosSQL`)
       Escenarios: CU04-E01, E10, E11, E12, E14
       Depende de: T-04-07

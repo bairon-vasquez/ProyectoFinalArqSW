@@ -353,6 +353,15 @@ class RepositorioPagosSQL(RepositorioPagos):
         ).one_or_none()
         return None if bloqueado is None else pago_a_dominio(bloqueado)
 
+    def obtener_activo_bloqueado(self, reserva_id: int) -> Pago | None:
+        consulta = select(PagoModelo).where(
+            PagoModelo.reserva_id == reserva_id, PagoModelo.estado.in_(ESTADOS_ACTIVOS)
+        )
+        bloqueado = self._unidad_de_trabajo.sesion.scalars(
+            consulta.with_for_update().execution_options(populate_existing=True)
+        ).one_or_none()
+        return None if bloqueado is None else pago_a_dominio(bloqueado)
+
     def actualizar(self, pago: Pago) -> None:
         sesion = self._unidad_de_trabajo.sesion
         modelo = sesion.get_one(PagoModelo, pago.id)
