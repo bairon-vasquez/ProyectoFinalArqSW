@@ -58,7 +58,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores: persistencia
 
-- [ ] T-04-08 Implementar `obtener_bloqueado` con `FOR UPDATE` en el evento y sus localidades
+- [x] T-04-08 Implementar `obtener_bloqueado` con `FOR UPDATE` en el evento y sus localidades
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py (`RepositorioEventosSQL`)
       Escenarios: CU04-E06, E07, E08, E15
       Depende de: T-04-05

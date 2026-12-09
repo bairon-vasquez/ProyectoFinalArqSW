@@ -70,6 +70,26 @@ class RepositorioEventosSQL(RepositorioEventos):
         evento = evento_a_dominio(sesion.get_one(EventoModelo, bloqueada.evento_id))
         return evento, next(loc for loc in evento.localidades if loc.id == localidad_id)
 
+    def obtener_bloqueado(self, evento_id: int) -> Evento | None:
+        sesion = self._unidad_de_trabajo.sesion
+        bloqueado = sesion.scalars(
+            select(EventoModelo)
+            .where(EventoModelo.id == evento_id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        ).one_or_none()
+        if bloqueado is None:
+            return None
+        # En orden de identificador, para que dos transacciones no se crucen.
+        sesion.scalars(
+            select(LocalidadModelo)
+            .where(LocalidadModelo.evento_id == evento_id)
+            .order_by(LocalidadModelo.id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        ).all()
+        return evento_a_dominio(bloqueado)
+
     def obtener(self, evento_id: int) -> Evento | None:
         modelo = self._unidad_de_trabajo.sesion.get(EventoModelo, evento_id)
         return None if modelo is None else evento_a_dominio(modelo)
