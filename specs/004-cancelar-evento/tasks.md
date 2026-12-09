@@ -104,7 +104,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores: API
 
-- [ ] T-04-16 Esquema del resumen de la cancelación y de la lista de publicados
+- [x] T-04-16 Esquema del resumen de la cancelación y de la lista de publicados
       Archivos: src/backend/adaptadores/entrada/api/esquemas.py
       Escenarios: CU04-E01, E16
       Depende de: T-04-11
