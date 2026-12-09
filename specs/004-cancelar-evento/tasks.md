@@ -104,22 +104,22 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores: API
 
-- [ ] T-04-16 Esquema del resumen de la cancelación y de la lista de publicados
+- [x] T-04-16 Esquema del resumen de la cancelación y de la lista de publicados
       Archivos: src/backend/adaptadores/entrada/api/esquemas.py
       Escenarios: CU04-E01, E16
       Depende de: T-04-11
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-04-17 `EventoNoPublicado` responde 409, con el estado en el mensaje
+- [x] T-04-17 `EventoNoPublicado` responde 409, con el estado en el mensaje
       Archivos: src/backend/adaptadores/entrada/api/errores.py
       Escenarios: CU04-E06, E07, E08
       Depende de: T-04-01
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-04-18 Rutas `GET /eventos/publicados` y `POST /eventos/{evento_id}/cancelacion`, dentro del router protegido de CU-12
+- [x] T-04-18 Rutas `GET /eventos/publicados` y `POST /eventos/{evento_id}/cancelacion`, dentro del router protegido de CU-12
       Archivos: src/backend/adaptadores/entrada/api/rutas_admin.py
       Escenarios: CU04-E01, E09, E16
       Depende de: T-04-11, T-04-16, T-04-17
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-04-19 Parámetro `cancelar_evento` en `crear_aplicacion`, entre las rutas protegidas
+- [x] T-04-19 Parámetro `cancelar_evento` en `crear_aplicacion`, entre las rutas protegidas
       Archivos: src/backend/adaptadores/entrada/api/aplicacion.py
       Escenarios: CU04-E09
       Depende de: T-04-18
@@ -127,7 +127,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Composición
 
-- [ ] T-04-20 `crear_cancelar_evento`: unidad de trabajo, pasarela y mensajería, y su entrega a la aplicación
+- [x] T-04-20 `crear_cancelar_evento`: unidad de trabajo, pasarela y mensajería, y su entrega a la aplicación
       Archivos: src/backend/arranque.py
       Escenarios: CU04-E01, E17, E18
       Depende de: T-04-14, T-04-19, T-08-18
@@ -135,17 +135,17 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Frontend
 
-- [ ] T-04-21 Cliente de la API: listar publicados y cancelar, con la clave
+- [x] T-04-21 Cliente de la API: listar publicados y cancelar, con la clave
       Archivos: src/frontend/src/app/api/eventos-api.ts
       Escenarios: CU04-E16
       Depende de: T-04-18
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-04-22 Pantalla `cancelar-evento`: lista de publicados, confirmación y resumen
+- [x] T-04-22 Pantalla `cancelar-evento`: lista de publicados, confirmación y resumen
       Archivos: src/frontend/src/app/admin/cancelar-evento/ (componente, plantilla y estilos)
       Escenarios: CU04-E16
       Depende de: T-04-21
       Responsable: Mariana García · Estimación: 1,5 h
-- [ ] T-04-23 Ruta de la pantalla dentro de la administración
+- [x] T-04-23 Ruta de la pantalla dentro de la administración
       Archivos: src/frontend/src/app/admin/admin.routes.ts
       Escenarios: CU04-E16
       Depende de: T-04-22

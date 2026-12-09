@@ -21,6 +21,7 @@ from nucleo.dominio.excepciones import (
     EventoNoDisponible,
     EventoNoEnBorrador,
     EventoNoEncontrado,
+    EventoNoPublicado,
     LimiteBoletasExcedido,
     LocalidadNoEncontrada,
     NotificacionInvalida,
@@ -57,6 +58,8 @@ CODIGOS_HTTP: dict[type[ErrorDeDominio], int] = {
     # CU-10 Procesar la confirmación de la pasarela (P-05).
     PagoNoEncontrado: 404,
     NotificacionInvalida: 422,
+    # CU-04 Cancelar evento (EventoNoEncontrado y EventoNoDisponible ya están arriba).
+    EventoNoPublicado: 409,
 }
 CODIGO_HTTP_POR_DEFECTO = 400
 

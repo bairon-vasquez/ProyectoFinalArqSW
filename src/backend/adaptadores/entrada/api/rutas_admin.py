@@ -13,8 +13,10 @@ from adaptadores.entrada.api.esquemas import (
     EsquemaError,
     EsquemaEventoPublicado,
     EsquemaEventoRegistrado,
+    EsquemaResumenCancelacion,
     EsquemaSolicitudEvento,
 )
+from nucleo.puertos.entrada.cancelar_evento import CancelarEvento, SolicitudCancelarEvento
 from nucleo.puertos.entrada.publicar_evento import PublicarEvento, SolicitudPublicarEvento
 from nucleo.puertos.entrada.registrar_evento import RegistrarEvento
 
@@ -46,6 +48,13 @@ ERRORES_DE_LA_PUBLICACION: dict[int | str, dict[str, Any]] = {
 }
 ERRORES_DE_LA_LISTA: dict[int | str, dict[str, Any]] = {
     422: {"model": EsquemaError, "description": "Falta estado=borrador o tiene otro valor."},
+}
+
+# Errores de la cancelación para el contrato OpenAPI (plan de CU-04); los traduce errores.py.
+ERRORES_DE_LA_CANCELACION: dict[int | str, dict[str, Any]] = {
+    404: {"model": EsquemaError, "description": "El evento no existe."},
+    409: {"model": EsquemaError, "description": "El evento no está publicado."},
+    422: {"model": EsquemaError, "description": "El identificador del evento no es válido."},
 }
 
 
@@ -94,5 +103,26 @@ def crear_rutas_publicacion(publicar_evento: PublicarEvento) -> APIRouter:
         """Publica un evento en borrador (CU-03)."""
         evento = publicar_evento.publicar(SolicitudPublicarEvento(evento_id))
         return EsquemaEventoPublicado.desde_dto(evento)
+
+    return rutas
+
+
+def crear_rutas_cancelacion(cancelar_evento: CancelarEvento) -> APIRouter:
+    rutas = APIRouter(tags=["administración"])
+
+    @rutas.get("/eventos/publicados")
+    def listar_publicados() -> list[EsquemaEventoPublicado]:
+        """Lista los eventos publicados, incluidos los ya iniciados, para elegir cuál cancelar
+        (CU-04)."""
+        publicados = cancelar_evento.listar_publicados()
+        return [EsquemaEventoPublicado.desde_dto(evento) for evento in publicados]
+
+    @rutas.post("/eventos/{evento_id}/cancelacion", responses=ERRORES_DE_LA_CANCELACION)
+    def cancelar(
+        evento_id: Annotated[int, Path(ge=1, le=ENTERO_MAXIMO)],
+    ) -> EsquemaResumenCancelacion:
+        """Cancela un evento publicado, anula sus reservas, reembolsa y avisa (CU-04)."""
+        resumen = cancelar_evento.cancelar(SolicitudCancelarEvento(evento_id))
+        return EsquemaResumenCancelacion.desde_dto(resumen)
 
     return rutas
