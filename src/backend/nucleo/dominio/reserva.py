@@ -1,8 +1,8 @@
-"""Reserva de boletas (vista lógica; RN-04, RN-05, RN-09; plan de CU-06).
-
-Boleta y EstadoBoleta llegan con CU-08 (emitir boletas).
+"""Reserva de boletas y sus boletas emitidas (vista lógica; RN-04, RN-05, RN-08, RN-09; planes de
+CU-06 y CU-08).
 """
 
+import secrets
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from enum import Enum
@@ -23,6 +23,11 @@ PORCENTAJE_DESCUENTO: dict[TipoPublico, int] = {
     TipoPublico.NINGUNO: 0,
 }
 """Descuento por tipo de público (RN-09): si es ambos, el mayor (50 %)."""
+
+ALFABETO_CODIGO = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+"""Sin I, O, 0 ni 1, para no confundirlos al leer el código (D-01 de CU-08)."""
+
+LONGITUD_CODIGO = 16
 
 
 class EstadoReserva(Enum):
@@ -88,6 +93,29 @@ class Reserva:
         if self.estado is EstadoReserva.ANULADA:
             raise ValueError("Una reserva anulada no se confirma.")
         self.estado = EstadoReserva.CONFIRMADA
+
+
+class EstadoBoleta(Enum):
+    EMITIDA = "emitida"
+    REEMBOLSADA = "reembolsada"
+
+
+@dataclass
+class Boleta:
+    """Comprobante de un cupo pagado, con un código único, aleatorio y no consecutivo (RN-08)."""
+
+    reserva_id: int
+    codigo: str
+    estado: EstadoBoleta = EstadoBoleta.EMITIDA
+    id: int | None = None
+
+
+def generar_codigo() -> str:
+    """Código de boleta tomado de la fuente aleatoria segura del sistema (PA-09, EAC-07).
+
+    No garantiza que sea único: de eso se encarga la base de datos (ADR-006).
+    """
+    return "".join(secrets.choice(ALFABETO_CODIGO) for _ in range(LONGITUD_CODIGO))
 
 
 def calcular_monto(precio: int, cantidad: int, porcentaje_descuento: int) -> int:

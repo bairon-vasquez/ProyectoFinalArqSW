@@ -83,3 +83,14 @@ class ReservaYaPagada(ErrorDeDominio):
 class PasarelaNoDisponible(ErrorDeDominio):
     """La pasarela no respondió o falló al cobrar (P-02 de CU-07). La lanza el adaptador; el
     pago queda RECHAZADO y el comprador puede reintentar mientras la reserva esté vigente."""
+
+
+# --- CU-08 Emitir boletas (plan de CU-08) ---
+
+
+class CodigoRepetido(ErrorDeDominio):
+    """El código de la boleta ya existe. El servicio reintenta con otro (CU08-E08, D-06)."""
+
+
+class EmisionFallida(ErrorDeDominio):
+    """Una boleta no se pudo guardar en 3 intentos: el pago no se confirma (CU08-E09, D-07)."""

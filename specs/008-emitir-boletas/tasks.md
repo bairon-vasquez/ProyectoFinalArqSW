@@ -15,12 +15,12 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: dominio
 
-- [ ] T-08-02 `Boleta`, `EstadoBoleta` y `generar_codigo()`
+- [x] T-08-02 `Boleta`, `EstadoBoleta` y `generar_codigo()`
       Archivos: src/backend/nucleo/dominio/reserva.py
       Escenarios: CU08-E01, E08, E11
       Depende de: ninguna
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-03 Excepciones `CodigoRepetido` y `EmisionFallida`
+- [x] T-08-03 Excepciones `CodigoRepetido` y `EmisionFallida`
       Archivos: src/backend/nucleo/dominio/excepciones.py
       Escenarios: CU08-E08, E09
       Depende de: ninguna
