@@ -13,7 +13,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Una tarea por commit, de a
       Escenarios: CU09-E01, E02, E06, E11, E17
       Depende de: ninguna
       Responsable: Sergio Velásquez · Estimación: 0,25 h
-- [ ] T-09-02 `Pago.rechazar_sin_respuesta()`
+- [x] T-09-02 `Pago.rechazar_sin_respuesta()`
       Archivos: src/backend/nucleo/dominio/pago.py
       Escenarios: CU09-E07, E08, E10, E17
       Depende de: ninguna

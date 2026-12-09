@@ -26,6 +26,10 @@ ESTADOS_DE_LA_PASARELA = frozenset(
 """Los únicos resultados que responde una pasarela (ADR-005)."""
 
 
+MOTIVO_SIN_RESPUESTA = "sin respuesta de la pasarela"
+"""Motivo del pago que sigue INICIADO cuando su reserva cumple el plazo (DT-02)."""
+
+
 @dataclass(frozen=True)
 class SolicitudPago:
     """Lo que el núcleo pide cobrar a la pasarela.
@@ -65,3 +69,9 @@ class Pago:
     def esta_activo(self) -> bool:
         """Un pago iniciado, pendiente o aprobado está activo (RN-06)."""
         return self.estado in ESTADOS_ACTIVOS
+
+    def rechazar_sin_respuesta(self) -> None:
+        """Rechaza un pago INICIADO que nunca recibió resultado (DT-02)."""
+        if self.estado is not EstadoPago.INICIADO:
+            raise ValueError(f"Un pago {self.estado.name} sí tuvo respuesta.")
+        self.estado, self.motivo = EstadoPago.RECHAZADO, MOTIVO_SIN_RESPUESTA
