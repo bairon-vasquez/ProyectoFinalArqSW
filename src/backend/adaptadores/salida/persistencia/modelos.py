@@ -12,6 +12,7 @@ from sqlalchemy import (
     Enum,
     ForeignKey,
     Index,
+    String,
     UniqueConstraint,
     text,
 )
@@ -20,7 +21,13 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 from nucleo.dominio.comprador import TipoPublico
 from nucleo.dominio.evento import EstadoEvento
 from nucleo.dominio.pago import EstadoPago
-from nucleo.dominio.reserva import MAXIMO_BOLETAS, MINIMO_BOLETAS, EstadoReserva
+from nucleo.dominio.reserva import (
+    LONGITUD_CODIGO,
+    MAXIMO_BOLETAS,
+    MINIMO_BOLETAS,
+    EstadoBoleta,
+    EstadoReserva,
+)
 
 
 class Base(DeclarativeBase):
@@ -123,3 +130,19 @@ class PagoModelo(Base):
     )
     referencia: Mapped[str | None] = mapped_column(unique=True)
     motivo: Mapped[str | None]
+
+
+class BoletaModelo(Base):
+    """Fila de una boleta emitida (CU-08)."""
+
+    __tablename__ = "boleta"
+    # La base impide que se repita un código (RN-08, EAC-07, ADR-006).
+    __table_args__ = (UniqueConstraint("codigo", name="uq_boleta_codigo"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    reserva_id: Mapped[int] = mapped_column(ForeignKey("reserva.id"))
+    codigo: Mapped[str] = mapped_column(String(LONGITUD_CODIGO))
+    # Se guarda el nombre del estado: EMITIDA o REEMBOLSADA.
+    estado: Mapped[EstadoBoleta] = mapped_column(
+        Enum(EstadoBoleta, name="ck_boleta_estado", native_enum=False, create_constraint=True)
+    )

@@ -28,17 +28,17 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: puertos y aplicación
 
-- [ ] T-08-04 Métodos `agregar_boleta`, `listar_boletas` y `RepositorioCompradores.obtener`
+- [x] T-08-04 Métodos `agregar_boleta`, `listar_boletas` y `RepositorioCompradores.obtener`
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU08-E01, E03, E08
       Depende de: T-08-02, T-08-03
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-05 Puerto de entrada `EmitirBoletas` con `emitir` y `enviar`
+- [x] T-08-05 Puerto de entrada `EmitirBoletas` con `emitir` y `enviar`
       Archivos: src/backend/nucleo/puertos/entrada/emitir_boletas.py
       Escenarios: CU08-E01, E03
       Depende de: T-08-02
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-06 `ServicioEmitirBoletas`: una boleta por cupo con hasta 3 intentos, y envío que nunca lanza
+- [x] T-08-06 `ServicioEmitirBoletas`: una boleta por cupo con hasta 3 intentos, y envío que nunca lanza
       Archivos: src/backend/nucleo/aplicacion/emitir_boletas.py
       Escenarios: CU08-E01 a E04, E08 a E11, E14
       Depende de: T-08-04, T-08-05
@@ -51,22 +51,22 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores de salida: persistencia
 
-- [ ] T-08-08 Modelo de la boleta con `codigo` `UNIQUE`
+- [x] T-08-08 Modelo de la boleta con `codigo` `UNIQUE`
       Archivos: src/backend/adaptadores/salida/persistencia/modelos.py
       Escenarios: CU08-E01, E08, E11
       Depende de: T-08-02
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-09 Migración `0004_boleta`
+- [x] T-08-09 Migración `0004_boleta`
       Archivos: src/backend/adaptadores/salida/persistencia/migraciones/versiones/0004_boleta.py
       Escenarios: CU08-E01, E08
       Depende de: T-08-08
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-10 Mapeo entre `Boleta` y su modelo
+- [x] T-08-10 Mapeo entre `Boleta` y su modelo
       Archivos: src/backend/adaptadores/salida/persistencia/mapeadores.py
       Escenarios: CU08-E01
       Depende de: T-08-08
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-11 Repositorios: guardar la boleta en un punto de guardado, listarlas y leer al comprador
+- [x] T-08-11 Repositorios: guardar la boleta en un punto de guardado, listarlas y leer al comprador
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py
       Escenarios: CU08-E01, E02, E03, E08, E09
       Depende de: T-08-04, T-08-09, T-08-10
