@@ -4,6 +4,8 @@ Autor: Sergio Velásquez · Estado: pendiente de revisión · **Parcial** · Eje
 
 Spec: [spec.md](spec.md). **Resumen:** de 17 escenarios, **11 cumplen**, **3 no cumplen** (E10, E14 y E17: falta el aviso, que espera a CU-08) y **3 quedan sin validar** (E09, E15 y E16: dependen de CU-10).
 
+**Repetida tras integrar `main`** (CU-08 hasta T-08-11, migración `0004` como única cabeza): mismos resultados.
+
 ## Entorno
 
 PostgreSQL 17 y el backend en contenedores temporales con Python 3.12 y `requirements.txt`, `alembic upgrade head` (una sola cabeza, `0003`), `RELOJ=controlable`, `PASARELA_PAGO=simulada_a`. Los pagos `INICIADO` y la reserva `ANULADA` se prepararon con SQL, porque el sistema no puede producirlos a voluntad (CU-04 no existe). La tarea corrió con su intervalo real de 30 segundos.
@@ -41,7 +43,7 @@ PostgreSQL 17 y el backend en contenedores temporales con Python 3.12 y `require
 
 ## Pendiente
 
-Repetir E10, E14 y E17 cuando CU-08 entregue `RepositorioCompradores.obtener` y la mensajería (T-09-11 y T-09-12). Los pagos que se rechacen antes de eso no recibirán aviso.
+Repetir E10, E14 y E17 cuando CU-08 entregue la mensajería conectada (T-08-18); `RepositorioCompradores.obtener` ya está en `main` (T-09-11 y T-09-12). Los pagos que se rechacen antes de eso no recibirán aviso.
 
 ## Registro de la corrida
 
