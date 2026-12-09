@@ -86,7 +86,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU04-E01, E02, E05, E06, E07, E08, E10, E11, E15, E19, E20, E21
       Depende de: T-04-02, T-04-03, T-04-08, T-04-09, T-04-10, T-04-11
       Responsable: Mariana García · Estimación: 1 h
-- [ ] T-04-13 `ServicioCancelarEvento`: un reembolso por pago aprobado de una reserva confirmada, fuera de la transacción; el rechazo o la falta de respuesta se registran
+- [x] T-04-13 `ServicioCancelarEvento`: un reembolso por pago aprobado de una reserva confirmada, fuera de la transacción; el rechazo o la falta de respuesta se registran
       Archivos: src/backend/nucleo/aplicacion/cancelar_evento.py
       Escenarios: CU04-E01, E12, E14, E17, E19
       Depende de: T-04-12, T-10-01, T-10-03

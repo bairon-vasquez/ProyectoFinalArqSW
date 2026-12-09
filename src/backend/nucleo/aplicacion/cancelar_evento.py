@@ -1,19 +1,22 @@
 """Servicio ServicioCancelarEvento (CU-04; plan de CU-04, Reglas del servicio)."""
 
+import logging
 from dataclasses import dataclass, field
 
 from nucleo.dominio.comprador import Comprador
 from nucleo.dominio.evento import Evento
-from nucleo.dominio.excepciones import EventoNoEncontrado
+from nucleo.dominio.excepciones import EventoNoEncontrado, PasarelaNoDisponible
 from nucleo.dominio.pago import EstadoPago, Pago
 from nucleo.dominio.reserva import EstadoReserva, Reserva
 from nucleo.puertos.entrada.cancelar_evento import (
     CancelarEvento,
+    Reembolso,
     ResumenCancelacion,
     SolicitudCancelarEvento,
 )
 from nucleo.puertos.entrada.publicar_evento import EventoPublicado
 from nucleo.puertos.entrada.registrar_evento import LocalidadRegistrada
+from nucleo.puertos.salida.pasarela_pago import PasarelaPago
 from nucleo.puertos.salida.reloj import Reloj
 from nucleo.puertos.salida.repositorios import (
     RepositorioCompradores,
@@ -24,6 +27,8 @@ from nucleo.puertos.salida.repositorios import (
 )
 
 SIN_CONFIRMAR = frozenset({EstadoPago.INICIADO, EstadoPago.PENDIENTE})
+
+registro = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -59,6 +64,7 @@ class ServicioCancelarEvento(CancelarEvento):
         compradores: RepositorioCompradores,
         reservas: RepositorioReservas,
         pagos: RepositorioPagos,
+        pasarela: PasarelaPago,
         reloj: Reloj,
     ) -> None:
         self._unidad_de_trabajo = unidad_de_trabajo
@@ -66,17 +72,19 @@ class ServicioCancelarEvento(CancelarEvento):
         self._compradores = compradores
         self._reservas = reservas
         self._pagos = pagos
+        self._pasarela = pasarela
         self._reloj = reloj
 
     def cancelar(self, solicitud: SolicitudCancelarEvento) -> ResumenCancelacion:
         cancelacion = self._cancelar_en_la_base(solicitud.evento_id)
+        hechos, fallidos = self._reembolsar_todos(cancelacion.por_reembolsar)
         return ResumenCancelacion(
             evento_id=solicitud.evento_id,
             nombre=cancelacion.evento.nombre,
             estado=cancelacion.evento.estado,
             reservas_anuladas=cancelacion.reservas_anuladas,
-            reembolsos_hechos=(),
-            reembolsos_fallidos=(),
+            reembolsos_hechos=hechos,
+            reembolsos_fallidos=fallidos,
             avisos_fallidos=(),
         )
 
@@ -115,6 +123,44 @@ class ServicioCancelarEvento(CancelarEvento):
             cancelacion.con_pago_sin_confirmar.add(reserva.documento)
         if vigente or confirmada or sin_confirmar:
             cancelacion.afectados[reserva.documento] = self._comprador(reserva.documento)
+
+    def _reembolsar_todos(
+        self, pendientes: list[_PorReembolsar]
+    ) -> tuple[tuple[Reembolso, ...], tuple[Reembolso, ...]]:
+        """Los hechos y los fallidos. Un fallo no detiene a los demás ni se reintenta (D-09,
+        D-10, DT-01)."""
+        hechos: list[Reembolso] = []
+        fallidos: list[Reembolso] = []
+        for pendiente in pendientes:
+            reembolso = Reembolso(pendiente.documento, pendiente.monto, pendiente.referencia)
+            if self._pedir_reembolso(pendiente.referencia, pendiente.monto):
+                self._marcar_reembolsado(pendiente)
+                hechos.append(reembolso)
+            else:
+                fallidos.append(reembolso)
+        return tuple(hechos), tuple(fallidos)
+
+    def _pedir_reembolso(self, referencia: str, monto: int) -> bool:
+        try:
+            resultado = self._pasarela.reembolsar(referencia, monto)
+        except PasarelaNoDisponible:
+            registro.exception("La pasarela no respondió al reembolso de %s.", referencia)
+            return False
+        if not resultado.aprobado:
+            registro.error("Reembolso de %s rechazado: %s", referencia, resultado.motivo)
+        return resultado.aprobado
+
+    def _marcar_reembolsado(self, pendiente: _PorReembolsar) -> None:
+        """Transacción corta por pago: bloquea la reserva y luego el pago (ADR-006)."""
+        with self._unidad_de_trabajo:
+            self._reservas.obtener_bloqueada(pendiente.reserva_id)
+            pago = self._pagos.obtener_bloqueado(pendiente.pago_id)
+            if pago is None:
+                raise ValueError(f"No existe el pago {pendiente.pago_id}.")
+            pago.reembolsar()
+            self._pagos.actualizar(pago)
+            self._reservas.reembolsar_boletas(pendiente.reserva_id)
+            self._unidad_de_trabajo.confirmar()
 
     def _comprador(self, documento: str) -> Comprador:
         comprador = self._compradores.obtener(documento)
