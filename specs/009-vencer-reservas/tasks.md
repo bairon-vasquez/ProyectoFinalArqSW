@@ -75,7 +75,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Una tarea por commit, de a
       Escenarios: CU09-E10, E14, E17
       Depende de: T-09-06, T-08-04
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-09-12 Entregar compradores y mensajería al servicio
+- [x] T-09-12 Entregar compradores y mensajería al servicio
       Archivos: src/backend/arranque.py
       Escenarios: CU09-E10, E14, E17
       Depende de: T-09-11, T-08-11, T-08-18
