@@ -44,7 +44,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU12-E08, E09
       Depende de: ninguna
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-12-06 `EventosApi` envía la cabecera y olvida la clave ante un 401
+- [x] T-12-06 `EventosApi` envía la cabecera y olvida la clave ante un 401
       Archivos: src/frontend/src/app/api/eventos-api.ts
       Escenarios: CU12-E08, E09
       Depende de: T-12-05
