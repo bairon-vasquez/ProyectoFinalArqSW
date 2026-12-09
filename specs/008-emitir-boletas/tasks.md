@@ -66,7 +66,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU08-E01
       Depende de: T-08-08
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-11 Repositorios: guardar la boleta en un punto de guardado, listarlas y leer al comprador
+- [x] T-08-11 Repositorios: guardar la boleta en un punto de guardado, listarlas y leer al comprador
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py
       Escenarios: CU08-E01, E02, E03, E08, E09
       Depende de: T-08-04, T-08-09, T-08-10

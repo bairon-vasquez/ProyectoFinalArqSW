@@ -10,6 +10,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import selectinload
 
 from adaptadores.salida.persistencia.mapeadores import (
+    boleta_a_dominio,
+    boleta_a_modelo,
     comprador_a_dominio,
     evento_a_dominio,
     evento_a_modelo,
@@ -19,6 +21,7 @@ from adaptadores.salida.persistencia.mapeadores import (
     reserva_a_modelo,
 )
 from adaptadores.salida.persistencia.modelos import (
+    BoletaModelo,
     CompradorModelo,
     EventoModelo,
     LocalidadModelo,
@@ -28,9 +31,9 @@ from adaptadores.salida.persistencia.modelos import (
 from adaptadores.salida.persistencia.unidad_trabajo import UnidadDeTrabajoSQLAlchemy
 from nucleo.dominio.comprador import Comprador
 from nucleo.dominio.evento import EstadoEvento, Evento, Localidad
-from nucleo.dominio.excepciones import PagoPendiente
+from nucleo.dominio.excepciones import CodigoRepetido, PagoPendiente
 from nucleo.dominio.pago import ESTADOS_ACTIVOS, Pago
-from nucleo.dominio.reserva import EstadoReserva, Reserva
+from nucleo.dominio.reserva import Boleta, EstadoReserva, Reserva
 from nucleo.puertos.salida.repositorios import (
     BoletasOcupadas,
     RepositorioCompradores,
@@ -40,6 +43,7 @@ from nucleo.puertos.salida.repositorios import (
 )
 
 INDICE_PAGO_ACTIVO = "uq_pago_activo_por_reserva"  # el de modelos.py y la migración 0003
+RESTRICCION_CODIGO_BOLETA = "uq_boleta_codigo"  # la de modelos.py y la migración 0004
 
 
 class RepositorioEventosSQL(RepositorioEventos):
@@ -120,6 +124,10 @@ class RepositorioCompradoresSQL(RepositorioCompradores):
         ).one()
         return comprador_a_dominio(bloqueado)
 
+    def obtener(self, documento: str) -> Comprador | None:
+        modelo = self._unidad_de_trabajo.sesion.get(CompradorModelo, documento)
+        return None if modelo is None else comprador_a_dominio(modelo)
+
 
 def _esta_vigente(ahora: datetime) -> ColumnElement[bool]:
     """Misma regla que Reserva.esta_vigente, con la hora recibida y no la de la base (ADR-007)."""
@@ -192,6 +200,28 @@ class RepositorioReservasSQL(RepositorioReservas):
         sesion = self._unidad_de_trabajo.sesion
         sesion.get_one(ReservaModelo, reserva.id).estado = reserva.estado
         sesion.flush()
+
+    def agregar_boleta(self, boleta: Boleta) -> Boleta:
+        modelo = boleta_a_modelo(boleta)
+        sesion = self._unidad_de_trabajo.sesion
+        try:
+            # Punto de guardado: un código repetido solo revierte esta boleta (D-06).
+            with sesion.begin_nested():
+                sesion.add(modelo)
+        except IntegrityError as error:
+            if _restriccion_violada(error) != RESTRICCION_CODIGO_BOLETA:
+                raise
+            raise CodigoRepetido("El código de la boleta ya existe.") from error
+        return boleta_a_dominio(modelo)
+
+    def listar_boletas(self, reserva_id: int) -> list[Boleta]:
+        consulta = (
+            select(BoletaModelo)
+            .where(BoletaModelo.reserva_id == reserva_id)
+            .order_by(BoletaModelo.id)
+        )
+        modelos = self._unidad_de_trabajo.sesion.scalars(consulta)
+        return [boleta_a_dominio(modelo) for modelo in modelos]
 
     @staticmethod
     def _del_comprador_en_el_evento(
