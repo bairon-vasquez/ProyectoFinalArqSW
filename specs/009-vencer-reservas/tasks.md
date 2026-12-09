@@ -70,12 +70,12 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Una tarea por commit, de a
 
 ## Aviso al comprador (espera a CU-08)
 
-- [ ] T-09-11 Enviar el aviso después de confirmar; su fallo se registra
+- [x] T-09-11 Enviar el aviso después de confirmar; su fallo se registra
       Archivos: src/backend/nucleo/aplicacion/vencer_reservas.py
       Escenarios: CU09-E10, E14, E17
       Depende de: T-09-06, T-08-04
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-09-12 Entregar compradores y mensajería al servicio
+- [x] T-09-12 Entregar compradores y mensajería al servicio
       Archivos: src/backend/arranque.py
       Escenarios: CU09-E10, E14, E17
       Depende de: T-09-11, T-08-11, T-08-18
@@ -83,7 +83,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Una tarea por commit, de a
 
 ## Validación
 
-- [ ] T-09-13 Validar los escenarios y llenar `validacion.md`
+- [x] T-09-13 Validar los escenarios y llenar `validacion.md`
       Archivos: specs/009-vencer-reservas/validacion.md
       Escenarios: CU09-E01 a E17
       Depende de: T-09-09, T-09-12
