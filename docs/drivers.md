@@ -31,7 +31,7 @@ Este catálogo se deja en tabla porque el enunciado pide la columna "Se especifi
 | CU-01 | Registrar evento en borrador con sus localidades | Organizador | No | RN-01, RN-02. Base de todos los demás | [001](../specs/001-registrar-evento/spec.md) |
 | CU-02 | Editar evento en borrador | Organizador | No | RN-02 y S-08: las localidades solo se bloquean al publicar | sin especificar |
 | CU-03 | Publicar evento | Organizador | No | RN-02: sin publicar no hay cartelera ni reservas | [003](../specs/003-publicar-evento/spec.md) |
-| CU-04 | Cancelar evento | Organizador | **Sí** | RN-10, S-11. Anula reservas, reembolsa y avisa | sin especificar |
+| CU-04 | Cancelar evento | Organizador | **Sí** | RN-10, S-11. Anula reservas, reembolsa y avisa | [004](../specs/004-cancelar-evento/spec.md) |
 | CU-05 | Consultar cartelera | Comprador | No | RN-02: solo eventos publicados y no cancelados, con cupo por localidad (RN-03) | [005](../specs/005-consultar-cartelera/spec.md) |
 | CU-06 | Reservar boletas | Comprador (usa el SIA) | **Sí** | RN-03, RN-04, RN-05, RN-09, RN-11, S-05, S-10. Identifica al comprador, calcula la tarifa y aparta el cupo | [006](../specs/006-reservar-boletas/spec.md) |
 | CU-07 | Pagar reserva | Comprador (usa la pasarela) | **Sí** | RN-06, RN-11. Aprobado, rechazado o pendiente | [007](../specs/007-pagar-reserva/spec.md) |
