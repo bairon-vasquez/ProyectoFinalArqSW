@@ -26,7 +26,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Una tarea por commit, de a
 
 ## Adaptadores: persistencia
 
-- [ ] T-09-04 Implementar los dos métodos nuevos
+- [x] T-09-04 Implementar los dos métodos nuevos
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py
       Escenarios: CU09-E01, E10, E11, E17
       Depende de: T-09-03
