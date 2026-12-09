@@ -434,13 +434,20 @@ class VencerReservasPorCiclo(VencerReservas):
 
 
 def crear_vencer_reservas(configuracion: Configuracion, reloj: Reloj) -> VencerReservas:
-    """El motor y el reloj se comparten; la unidad de trabajo y sus repositorios no."""
+    """El motor, el reloj y la mensajería se comparten; la unidad de trabajo y sus repositorios
+    no."""
     sesiones = crear_fabrica_sesiones(crear_motor(configuracion.url_base_datos))
+    mensajeria = crear_servicio_mensajeria(configuracion)
 
     def crear_servicio() -> VencerReservas:
         unidad = UnidadDeTrabajoSQLAlchemy(sesiones)
         return ServicioVencerReservas(
-            unidad, RepositorioReservasSQL(unidad), RepositorioPagosSQL(unidad), reloj
+            unidad,
+            RepositorioReservasSQL(unidad),
+            RepositorioPagosSQL(unidad),
+            RepositorioCompradoresSQL(unidad),
+            mensajeria,
+            reloj,
         )
 
     return VencerReservasPorCiclo(crear_servicio)
