@@ -121,6 +121,8 @@ Característica: CU-07 Pagar reserva
 | **Rechazado** | Guarda el pago rechazado con su motivo; la reserva sigue vigente | Pago rechazado y que puede intentar de nuevo dentro del plazo |
 | **Pendiente** | Guarda el pago pendiente; la reserva sigue vigente y su plazo sigue corriendo | Pago pendiente: debe esperar la respuesta de la pasarela antes de pagar de nuevo |
 
+**Reserva anulada (09/12/2026, CU-04).** Si la reserva fue anulada porque se canceló el evento, el pago se rechaza con "El evento fue cancelado." (error de evento no disponible, 409), sin llamar a la pasarela ni registrar un pago, y no con el aviso de que la reserva venció ([spec de CU-04](../004-cancelar-evento/spec.md), E03 y D-08).
+
 **Aprobado que llega tarde (08/12/2026, CU-10).** Si al llegar la respuesta "aprobado" la reserva ya venció o fue anulada, o ya es la hora de inicio del evento, CU-07 no confirma la reserva: se la entrega a CU-10 ([ADR-005](../../docs/adr/ADR-005-integracion-pasarelas-mensajeria.md); [spec de CU-10](../010-procesar-confirmacion/spec.md), E19, E20 y E22). Según lo que haga CU-10, el comprador ve:
 
 | Qué hizo CU-10 | Qué ve el comprador |

@@ -4,6 +4,7 @@ from datetime import datetime
 
 from nucleo.dominio.evento import Evento
 from nucleo.dominio.excepciones import (
+    EventoNoDisponible,
     PagoPendiente,
     PasarelaNoDisponible,
     ReservaNoEncontrada,
@@ -103,6 +104,8 @@ class ServicioPagarReserva(PagarReserva):
     def _validar(self, reserva: Reserva, evento: Evento, ahora: datetime) -> None:
         if reserva.estado is EstadoReserva.CONFIRMADA:
             raise ReservaYaPagada("La reserva ya está pagada.")
+        if reserva.estado is EstadoReserva.ANULADA:  # D-08 de CU-04
+            raise EventoNoDisponible("El evento fue cancelado.")
         if not reserva.esta_vigente(ahora):
             raise ReservaVencida("La reserva venció: pasaron sus 10 minutos.")
         if not evento.venta_abierta(ahora):

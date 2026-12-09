@@ -96,7 +96,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU04-E01, E10, E11, E12, E13, E18, E21
       Depende de: T-04-13, T-08-04
       Responsable: Mariana García · Estimación: 0,75 h
-- [ ] T-04-15 Pagar una reserva anulada lanza `EventoNoDisponible("El evento fue cancelado.")`, antes de evaluar el plazo; actualiza la spec de CU-07
+- [x] T-04-15 Pagar una reserva anulada lanza `EventoNoDisponible("El evento fue cancelado.")`, antes de evaluar el plazo; actualiza la spec de CU-07
       Archivos: src/backend/nucleo/aplicacion/pagar_reserva.py, specs/007-pagar-reserva/spec.md
       Escenarios: CU04-E03
       Depende de: T-04-03, T-10-13
