@@ -208,7 +208,7 @@ CU-12 (acceder a la administración) no tiene puerto de entrada ni servicio: `ru
 
 ## 4. Regla de dependencia verificable
 
-- **D1.** Nada en `nucleo/` importa `adaptadores/`, `fastapi`, `pydantic`, `sqlalchemy`, `alembic`, `psycopg` ni librerías de proveedores o de QR (`qrcode`). *Comando 1.*
+- **D1.** Nada en `nucleo/` importa `adaptadores/`, `fastapi`, `pydantic`, `sqlalchemy`, `alembic`, `psycopg` ni librerías de proveedores o de QR (`qrcode`, `png`). *Comando 1.*
 - **D2.** Nada en `nucleo/` lee la hora del sistema (`datetime.now`, `datetime.utcnow`, `date.today`, `time.time`): la hora llega por el puerto `Reloj`. *Comando 1.*
 - **D3.** `nucleo/dominio/` no importa `aplicacion/` ni `puertos/`. *Comando 2.*
 - **D4.** `nucleo/puertos/` no importa `aplicacion/`. *Comando 3.*
@@ -221,7 +221,7 @@ Los cinco comandos deben salir vacíos:
 
 ```bash
 # 1. D1 y D2: imports prohibidos y lectura de la hora en el núcleo
-grep -rnE "^\s*(from|import)\s+[A-Za-z0-9_.]*(adaptadores|fastapi|pydantic|sqlalchemy|alembic|psycopg|qrcode)\b|datetime\.(now|utcnow)|date\.today|time\.time\(" src/backend/nucleo
+grep -rnE "^\s*(from|import)\s+[A-Za-z0-9_.]*(adaptadores|fastapi|pydantic|sqlalchemy|alembic|psycopg|qrcode|png)\b|datetime\.(now|utcnow)|date\.today|time\.time\(" src/backend/nucleo
 
 # 2. D3: el dominio no depende de la aplicación ni de los puertos
 grep -rnE "^\s*(from|import)\s+[A-Za-z0-9_.]*(aplicacion|puertos)\b" src/backend/nucleo/dominio
@@ -236,7 +236,7 @@ grep -rnE "^\s*(from|import)\s+[A-Za-z0-9_.]*adaptadores\.entrada\b" src/backend
 grep -rnE "^\s*(from|import)\s+[A-Za-z0-9_.]*aplicacion\b" src/backend/adaptadores
 ```
 
-Si se integra un proveedor con su propia librería, su nombre se agrega al comando 1 en el mismo pull request. Este comando cubre más que el de la [lista de verificación](../equipo/checklist-revision.md): suma `alembic`, `psycopg`, `qrcode` y las otras formas de leer la hora.
+Si se integra un proveedor con su propia librería, su nombre se agrega al comando 1 en el mismo pull request. Este comando cubre más que el de la [lista de verificación](../equipo/checklist-revision.md): suma `alembic`, `psycopg`, `qrcode`, `png` y las otras formas de leer la hora.
 
 ## 5. Justificación
 

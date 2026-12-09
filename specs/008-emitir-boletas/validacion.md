@@ -74,6 +74,8 @@ No se corrigió código ni documentos en esta fase.
 |---|---|---|---|
 | H-01 | La [vista de desarrollo](../../docs/vistas/03-desarrollo.md#4-regla-de-dependencia-verificable) pide agregar al comando 1 el nombre de una librería nueva en el mismo pull request, y el ADR-009 cuenta con que ese comando busque `qrcode` y `png` | El comando 1 y la regla D1 solo nombran `qrcode`. T-08-13 solo cambió `pyproject.toml`, así que Ruff e import-linter sí lo cubren | `docs/vistas/03-desarrollo.md`, sección 4 |
 
+**Revisión posterior (08/12/2026):** H-01 corregido. La regla D1 y el comando 1 ya incluyen `png`. El comando da 0 líneas y encuentra un `import png` de prueba en el núcleo.
+
 ## Observaciones
 
 - **Pantallas:** lo que ve el comprador (E03, E09 y E10) se comprobó con las respuestas de la API y leyendo la plantilla; no se abrió Angular. El frontend no cambió en CU-08.
