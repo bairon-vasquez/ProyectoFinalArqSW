@@ -67,7 +67,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Configuración y documentos
 
-- [ ] T-12-10 Agregar `CLAVE_ADMINISTRACION` con el marcador `<clave>`
+- [x] T-12-10 Agregar `CLAVE_ADMINISTRACION` con el marcador `<clave>`
       Archivos: .env.example
       Escenarios: CU12-E10, E11
       Depende de: T-12-04
