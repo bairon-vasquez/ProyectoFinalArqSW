@@ -12,6 +12,8 @@ from pathlib import Path
 from fastapi import FastAPI
 
 from adaptadores.entrada.api.aplicacion import crear_aplicacion
+from adaptadores.salida.mensajeria.mensajeria_archivo import MensajeriaArchivo
+from adaptadores.salida.mensajeria.mensajeria_consola import MensajeriaConsola
 from adaptadores.salida.pasarelas.pasarela_simulada_a import PasarelaSimuladaA
 from adaptadores.salida.pasarelas.pasarela_simulada_b import PasarelaSimuladaB
 from adaptadores.salida.persistencia.repositorios_sql import (
@@ -25,10 +27,12 @@ from adaptadores.salida.persistencia.unidad_trabajo import (
     crear_fabrica_sesiones,
     crear_motor,
 )
+from adaptadores.salida.qr.generador_qr_imagen import GeneradorQRImagen
 from adaptadores.salida.reloj.reloj_controlable import RelojControlable
 from adaptadores.salida.reloj.reloj_sistema import RelojSistema
 from adaptadores.salida.sia.sia_simulado import SIASimulado
 from nucleo.aplicacion.consultar_cartelera import ServicioConsultarCartelera
+from nucleo.aplicacion.emitir_boletas import ServicioEmitirBoletas
 from nucleo.aplicacion.pagar_reserva import ServicioPagarReserva
 from nucleo.aplicacion.publicar_evento import ServicioPublicarEvento
 from nucleo.aplicacion.registrar_evento import ServicioRegistrarEvento
@@ -57,6 +61,7 @@ from nucleo.puertos.entrada.reservar_boletas import (
 )
 from nucleo.puertos.entrada.vencer_reservas import ResultadoVencimiento, VencerReservas
 from nucleo.puertos.salida.consulta_sia import ConsultaSIA
+from nucleo.puertos.salida.generador_qr import GeneradorQR
 from nucleo.puertos.salida.pasarela_pago import PasarelaPago
 from nucleo.puertos.salida.reloj import Reloj
 from nucleo.puertos.salida.repositorios import (
@@ -90,10 +95,16 @@ PASARELAS: dict[str, type[PasarelaPago]] = {
     "simulada_b": PasarelaSimuladaB,
 }
 
+# Igual que las pasarelas (EAC-02).
+MENSAJERIAS: dict[str, type[ServicioMensajeria]] = {
+    "consola": MensajeriaConsola,
+    "archivo": MensajeriaArchivo,
+}
+
 # DATABASE_URL y CORS_ORIGEN no tienen lista: solo se exige que existan.
 VALORES_VALIDOS: dict[str, tuple[str, ...]] = {
     "PASARELA_PAGO": tuple(PASARELAS),
-    "MENSAJERIA": ("consola", "archivo"),
+    "MENSAJERIA": tuple(MENSAJERIAS),
     "SIA": ("simulado",),
     "RELOJ": ("sistema", "controlable"),
 }
@@ -189,9 +200,12 @@ def crear_pasarela_pago(configuracion: Configuracion) -> PasarelaPago:
 
 
 def crear_servicio_mensajeria(configuracion: Configuracion) -> ServicioMensajeria:
-    raise NotImplementedError(
-        "MensajeriaConsola y MensajeriaArchivo llegan con CU-08; aún sin tarea"
-    )
+    return MENSAJERIAS[configuracion.mensajeria]()
+
+
+def crear_generador_qr() -> GeneradorQR:
+    """Tiene un solo adaptador, así que no se elige en el .env."""
+    return GeneradorQRImagen()
 
 
 def crear_consulta_sia(configuracion: Configuracion) -> ConsultaSIA:
@@ -309,15 +323,25 @@ class PagarReservaPorSolicitud(PagarReserva):
 
 
 def crear_pagar_reserva(configuracion: Configuracion, reloj: Reloj) -> PagarReserva:
-    """El motor, la pasarela y el reloj se comparten; la unidad de trabajo y sus repositorios
-    no."""
+    """El motor, la pasarela, el reloj, la mensajería y el generador de QR se comparten; la
+    unidad de trabajo y sus repositorios no.
+
+    El pago y la emisión de una solicitud reciben la misma unidad de trabajo, para que las boletas
+    entren en la transacción que confirma el pago (ADR-006).
+    """
     sesiones = crear_fabrica_sesiones(crear_motor(configuracion.url_base_datos))
     pasarela = crear_pasarela_pago(configuracion)
+    mensajeria = crear_servicio_mensajeria(configuracion)
+    generador_qr = crear_generador_qr()
 
     def crear_servicio() -> PagarReserva:
         unidad = UnidadDeTrabajoSQLAlchemy(sesiones)
+        reservas = RepositorioReservasSQL(unidad)
+        boletas = ServicioEmitirBoletas(
+            unidad, reservas, RepositorioCompradoresSQL(unidad), generador_qr, mensajeria
+        )
         return ServicioPagarReserva(
-            unidad, RepositorioReservasSQL(unidad), RepositorioPagosSQL(unidad), pasarela, reloj
+            unidad, reservas, RepositorioPagosSQL(unidad), pasarela, reloj, boletas
         )
 
     return PagarReservaPorSolicitud(crear_servicio)

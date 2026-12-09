@@ -43,7 +43,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU08-E01 a E04, E08 a E11, E14
       Depende de: T-08-04, T-08-05
       Responsable: Bairon Vásquez · Estimación: 1,25 h
-- [ ] T-08-07 `ServicioPagarReserva` llama a `emitir` en la transacción 2 y a `enviar` después de confirmar
+- [x] T-08-07 `ServicioPagarReserva` llama a `emitir` en la transacción 2 y a `enviar` después de confirmar
       Archivos: src/backend/nucleo/aplicacion/pagar_reserva.py
       Escenarios: CU08-E01, E05, E06, E07, E09, E10
       Depende de: T-08-05
@@ -110,17 +110,17 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Composición y API
 
-- [ ] T-08-18 **Cierra TEC-02 (#19):** conectar los adaptadores de mensajería (registro `MENSAJERIAS`) y de QR
+- [x] T-08-18 **Cierra TEC-02 (#19):** conectar los adaptadores de mensajería (registro `MENSAJERIAS`) y de QR
       Archivos: src/backend/arranque.py
       Escenarios: CU08-E12, E13
       Depende de: T-08-15, T-08-16, T-08-17
       Responsable: Bairon Vásquez · Estimación: 0,5 h
-- [ ] T-08-19 Armar `ServicioEmitirBoletas` con la misma unidad de trabajo del pago
+- [x] T-08-19 Armar `ServicioEmitirBoletas` con la misma unidad de trabajo del pago
       Archivos: src/backend/arranque.py
       Escenarios: CU08-E01, E03, E09, E10
       Depende de: T-08-06, T-08-07, T-08-11, T-08-18
       Responsable: Bairon Vásquez · Estimación: 0,5 h
-- [ ] T-08-20 `EmisionFallida` responde 500 con su mensaje
+- [x] T-08-20 `EmisionFallida` responde 500 con su mensaje
       Archivos: src/backend/adaptadores/entrada/api/errores.py
       Escenarios: CU08-E09
       Depende de: T-08-03
@@ -128,17 +128,17 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Documentos y validación
 
-- [ ] T-08-21 Cerrar la DT-06
+- [x] T-08-21 Cerrar la DT-06
       Archivos: docs/arquitectura.md
       Escenarios: CU08-E01
       Depende de: T-08-19
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-22 Actualizar la P-01 de CU-07: el pago aprobado ya emite boletas
+- [x] T-08-22 Actualizar la P-01 de CU-07: el pago aprobado ya emite boletas
       Archivos: specs/007-pagar-reserva/spec.md
       Escenarios: CU08-E01
       Depende de: T-08-19
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-23 Validación de CU-08
+- [x] T-08-23 Validación de CU-08
       Archivos: specs/008-emitir-boletas/validacion.md
       Escenarios: CU08-E01 a E14
       Depende de: T-08-02 a T-08-22

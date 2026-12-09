@@ -13,6 +13,7 @@ from nucleo.dominio.excepciones import (
 )
 from nucleo.dominio.pago import EstadoPago, Pago, SolicitudPago
 from nucleo.dominio.reserva import EstadoReserva, Reserva
+from nucleo.puertos.entrada.emitir_boletas import EmitirBoletas
 from nucleo.puertos.entrada.pagar_reserva import (
     PagarReserva,
     ResultadoPagarReserva,
@@ -40,12 +41,14 @@ class ServicioPagarReserva(PagarReserva):
         pagos: RepositorioPagos,
         pasarela: PasarelaPago,
         reloj: Reloj,
+        boletas: EmitirBoletas,
     ) -> None:
         self._unidad_de_trabajo = unidad_de_trabajo
         self._reservas = reservas
         self._pagos = pagos
         self._pasarela = pasarela
         self._reloj = reloj
+        self._boletas = boletas
 
     def pagar(self, solicitud: SolicitudPagarReserva) -> ResultadoPagarReserva:
         ahora = self._reloj.ahora()  # una sola vez: el plazo se evalúa al momento de la solicitud
@@ -57,6 +60,8 @@ class ServicioPagarReserva(PagarReserva):
             self._guardar_resultado(pago, EstadoPago.RECHAZADO, None, MOTIVO_ERROR_PASARELA)
             raise
         self._guardar_resultado(pago, resultado.estado, resultado.referencia, resultado.motivo)
+        if resultado.estado is EstadoPago.APROBADO:
+            self._boletas.enviar(self._id(reserva.id))  # después de confirmar (ADR-006)
         return ResultadoPagarReserva(
             reserva_id=self._id(reserva.id),
             estado=resultado.estado,
@@ -93,8 +98,9 @@ class ServicioPagarReserva(PagarReserva):
         referencia: str | None,
         motivo: str | None,
     ) -> None:
-        """Transacción 2: guarda el resultado; si es APROBADO, confirma la reserva en la misma
-        transacción. Bloquea la reserva antes que el pago (orden del ADR-006)."""
+        """Transacción 2: guarda el resultado; si es APROBADO, confirma la reserva y emite sus
+        boletas en la misma transacción. Bloquea la reserva antes que el pago
+        (orden del ADR-006)."""
         with self._unidad_de_trabajo:
             reserva = (
                 self._bloquear_reserva(pago.reserva_id) if estado is EstadoPago.APROBADO else None
@@ -107,6 +113,7 @@ class ServicioPagarReserva(PagarReserva):
             if reserva is not None:
                 reserva.confirmar()
                 self._reservas.actualizar(reserva)
+                self._boletas.emitir(reserva)
             self._unidad_de_trabajo.confirmar()
 
     def _bloquear_reserva(self, reserva_id: int) -> Reserva:
