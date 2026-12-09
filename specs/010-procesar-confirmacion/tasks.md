@@ -106,7 +106,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Validación
 
-- [ ] T-10-16 Validación de CU-10, incluidos CU09-E09, E15, E16 y la D-13 de CU-04
+- [x] T-10-16 Validación de CU-10, incluidos CU09-E09, E15, E16 y la D-13 de CU-04
       Archivos: specs/010-procesar-confirmacion/validacion.md
       Escenarios: CU10-E01 a E22
       Depende de: T-10-01 a T-10-15
