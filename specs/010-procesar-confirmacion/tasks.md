@@ -29,7 +29,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: puertos y aplicación
 
-- [ ] T-10-03 `PasarelaPago`: `interpretar_notificacion` y `reembolsar`
+- [x] T-10-03 `PasarelaPago`: `interpretar_notificacion` y `reembolsar`
       Archivos: src/backend/nucleo/puertos/salida/pasarela_pago.py
       Escenarios: CU10-E01, E05, E13, E14, E16
       Depende de: T-10-01
