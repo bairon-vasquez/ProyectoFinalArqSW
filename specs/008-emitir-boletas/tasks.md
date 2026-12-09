@@ -128,7 +128,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Documentos y validación
 
-- [ ] T-08-21 Cerrar la DT-06
+- [x] T-08-21 Cerrar la DT-06
       Archivos: docs/arquitectura.md
       Escenarios: CU08-E01
       Depende de: T-08-19
