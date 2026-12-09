@@ -135,6 +135,16 @@ class RepositorioReservas(ABC):
     def listar_boletas(self, reserva_id: int) -> list[Boleta]:
         """Boletas de la reserva, en orden de emisión (CU-08)."""
 
+    @abstractmethod
+    def listar_del_evento_bloqueadas(self, evento_id: int) -> list[Reserva]:
+        """Todas las reservas del evento, en orden de identificador y con sus filas bloqueadas
+        (CU-04, ADR-006)."""
+
+    @abstractmethod
+    def reembolsar_boletas(self, reserva_id: int) -> None:
+        """Marca REEMBOLSADA cada boleta EMITIDA de la reserva. No falla si no tiene boletas
+        (CU-04, E14)."""
+
 
 class RepositorioPagos(ABC):
     """Intentos de pago de las reservas (CU-07)."""

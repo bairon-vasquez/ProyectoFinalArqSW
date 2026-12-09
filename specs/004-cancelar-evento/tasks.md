@@ -45,7 +45,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU04-E06, E07, E08, E15
       Depende de: ninguna
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-04-06 `RepositorioReservas.listar_del_evento_bloqueadas(evento_id)` y `reembolsar_boletas(reserva_id)`
+- [x] T-04-06 `RepositorioReservas.listar_del_evento_bloqueadas(evento_id)` y `reembolsar_boletas(reserva_id)`
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU04-E01, E10, E11, E14, E15, E20, E21
       Depende de: ninguna
