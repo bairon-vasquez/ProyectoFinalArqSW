@@ -33,7 +33,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU08-E01, E03, E08
       Depende de: T-08-02, T-08-03
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-05 Puerto de entrada `EmitirBoletas` con `emitir` y `enviar`
+- [x] T-08-05 Puerto de entrada `EmitirBoletas` con `emitir` y `enviar`
       Archivos: src/backend/nucleo/puertos/entrada/emitir_boletas.py
       Escenarios: CU08-E01, E03
       Depende de: T-08-02
