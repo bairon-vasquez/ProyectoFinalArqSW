@@ -43,7 +43,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU08-E01 a E04, E08 a E11, E14
       Depende de: T-08-04, T-08-05
       Responsable: Bairon Vásquez · Estimación: 1,25 h
-- [ ] T-08-07 `ServicioPagarReserva` llama a `emitir` en la transacción 2 y a `enviar` después de confirmar
+- [x] T-08-07 `ServicioPagarReserva` llama a `emitir` en la transacción 2 y a `enviar` después de confirmar
       Archivos: src/backend/nucleo/aplicacion/pagar_reserva.py
       Escenarios: CU08-E01, E05, E06, E07, E09, E10
       Depende de: T-08-05
