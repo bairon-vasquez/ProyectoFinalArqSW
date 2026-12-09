@@ -59,7 +59,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU12-E08
       Depende de: T-12-07
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-12-09 `PublicarEvento` carga los borradores solo cuando hay clave
+- [x] T-12-09 `PublicarEvento` carga los borradores solo cuando hay clave
       Archivos: src/frontend/src/app/admin/publicar-evento/
       Escenarios: CU12-E08
       Depende de: T-12-06
