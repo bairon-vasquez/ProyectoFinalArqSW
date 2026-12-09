@@ -57,7 +57,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU10-E05, E13, E16
       Depende de: T-10-02, T-10-03
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-10-08 Repositorios: las lecturas nuevas
+- [x] T-10-08 Repositorios: las lecturas nuevas
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py
       Escenarios: CU10-E01, E09, E13
       Depende de: T-10-04

@@ -180,6 +180,10 @@ class RepositorioReservasSQL(RepositorioReservas):
         sesion.flush()  # la base asigna el identificador sin confirmar todavía
         return reserva_a_dominio(modelo)
 
+    def obtener(self, reserva_id: int) -> Reserva | None:
+        modelo = self._unidad_de_trabajo.sesion.get(ReservaModelo, reserva_id)
+        return None if modelo is None else reserva_a_dominio(modelo)
+
     def obtener_bloqueada(self, reserva_id: int) -> tuple[Reserva, Evento] | None:
         sesion = self._unidad_de_trabajo.sesion
         consulta = select(ReservaModelo).where(ReservaModelo.id == reserva_id)
@@ -280,6 +284,15 @@ class RepositorioPagosSQL(RepositorioPagos):
                 "La reserva tiene un pago en curso: espera su respuesta."
             ) from error
         return pago_a_dominio(modelo)
+
+    def obtener(self, pago_id: int) -> Pago | None:
+        modelo = self._unidad_de_trabajo.sesion.get(PagoModelo, pago_id)
+        return None if modelo is None else pago_a_dominio(modelo)
+
+    def obtener_por_referencia(self, referencia: str) -> Pago | None:
+        consulta = select(PagoModelo).where(PagoModelo.referencia == referencia)
+        modelo = self._unidad_de_trabajo.sesion.scalars(consulta).one_or_none()
+        return None if modelo is None else pago_a_dominio(modelo)
 
     def obtener_bloqueado(self, pago_id: int) -> Pago | None:
         consulta = select(PagoModelo).where(PagoModelo.id == pago_id)
