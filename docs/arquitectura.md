@@ -74,6 +74,8 @@ Más detalle: [ADR-007](adr/ADR-007-reloj-como-puerto.md), [regla de dependencia
 - [ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md): puertos con un adaptador por proveedor, elegido en el `.env`. Aceptado. Drivers: OB-03, RT-05, EAC-01, EAC-02, EAC-05, EAC-06.
 - [ADR-006](adr/ADR-006-persistencia.md): SQLAlchemy 2 y Alembic detrás de repositorios, con bloqueo de la localidad para el cupo. Aceptado. Drivers: OB-01, RT-02, RT-03, EAC-03, EAC-05.
 - [ADR-007](adr/ADR-007-reloj-como-puerto.md): puerto Reloj con reloj del sistema y controlable. Aceptado. Drivers: RT-04, OB-04, EAC-04.
+- [ADR-008](adr/ADR-008-acceso-organizador.md): clave de administración única en el `.env`. Aceptado. Drivers: PA-08, S-03.
+- [ADR-009](adr/ADR-009-libreria-qr.md): `qrcode[png]` para la imagen QR, solo en su adaptador. Aceptado. Drivers: RN-08, RT-02, PA-09.
 
 Sergio registra su revisión de los ADR-002, 004, 006 y 007 en el pull request, como piden las [normas](equipo/normas.md).
 
@@ -89,7 +91,7 @@ Los escenarios completos con su medida están en los [drivers](drivers.md#2-esce
 - **EAC-06, SIA no disponible** (interoperabilidad). Prioridad media. ADR-005. Se verifica en CU-06.
 - **EAC-07, códigos de boleta** (integridad). Prioridad media. ADR-006. Se verifica en CU-08.
 
-Ya existen las specs de [CU-06](../specs/006-reservar-boletas/validacion.md) y [CU-07](../specs/007-pagar-reserva/validacion.md). Las de CU-08, CU-09 y CU-10 todavía no ([catálogo](drivers.md#12-catálogo)).
+Ya existen las specs de [CU-06](../specs/006-reservar-boletas/validacion.md) y [CU-07](../specs/007-pagar-reserva/validacion.md). También las de [CU-08](../specs/008-emitir-boletas/spec.md) y [CU-09](../specs/009-vencer-reservas/spec.md), sin validar. La de CU-10 todavía no ([catálogo](drivers.md#12-catálogo)).
 
 ## 9. Riesgos y deuda técnica
 
@@ -110,6 +112,7 @@ Los riesgos del proyecto (R-01 a R-09) están en la [visión](vision.md#riesgos)
 - **DT-04. Las reservas de una misma localidad se atienden una por una** por el bloqueo, y no se ha probado con volumen real ([ADR-006](adr/ADR-006-persistencia.md), S-01, S-02). Lo aceptamos para la demostración.
 - **DT-05. Casos de uso que no se alcancen a construir** ([priorización](priorizacion.md), DP-05). Se listan aquí al cerrar la iteración 2, con su issue en el tablero.
 - **DT-06. En la iteración 1 el pago aprobado confirma la reserva sin emitir boletas** ([ADR-006](adr/ADR-006-persistencia.md), [spec de CU-07](../specs/007-pagar-reserva/spec.md) P-01). CU-08 llega en la iteración 2; entonces `EmitirBoletas` se llama dentro de la misma transacción que confirma el pago. El [ADR-006](adr/ADR-006-persistencia.md) ya recoge esa regla (ajuste del 06/12/2026) y deja **por decidir** qué entra en la transacción y qué pasa si la emisión falla. Mientras tanto, el cupo cuenta las boletas pagadas por reservas `CONFIRMADA` ([vista lógica](vistas/01-logica.md)), así que no hay sobreventa.
+- **DT-07. Boletas que no llegan** ([spec de CU-08](../specs/008-emitir-boletas/spec.md), D-08 y D-09). *Regla (08/12/2026):* si falla el QR o el envío, el pago y las boletas quedan guardados, el fallo se registra y no se reintenta ni se reenvía. Es deuda porque el comprador no recibe sus boletas y la pantalla no se lo dice.
 
 ## 10. Glosario
 

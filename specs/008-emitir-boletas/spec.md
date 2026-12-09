@@ -1,6 +1,6 @@
 # Spec CU-08: Emitir y enviar boletas con QR
 
-Autor: Bairon Vásquez · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 08/12/2026 · Estado: borrador para revisión · Iteración 2
+Autor: Bairon Vásquez · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 08/12/2026 · Estado: aprobada (PR #189, 08/12/2026) · Iteración 2
 
 Formato de [prompts/1-especificar.md](../../prompts/1-especificar.md). Los escenarios tienen ID propio `CU08-Enn` y son los criterios de aceptación del issue de CU-08 (#29).
 
@@ -169,7 +169,7 @@ No son preguntas sobre el comportamiento; el [ADR-006](../../docs/adr/ADR-006-pe
 
 ## Decisiones sobre las preguntas abiertas
 
-Propuestas el 08/12/2026 a pedido de Bairon Vásquez, redactadas con el agente de IA. Valen cuando Sergio Velásquez apruebe la spec.
+Propuestas el 08/12/2026 a pedido de Bairon Vásquez, redactadas con el agente de IA. Sergio Velásquez las aprobó con la spec en el PR #189.
 
 - **D-01. Formato del código:** 16 caracteres de `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`, sin `I`, `O`, `0` ni `1` para no confundirlos al leerlos. Son 32 caracteres, así que hay 80 bits posibles.
 - **D-02. "Consecutivos":** dos códigos que, leídos como números en base 32 con ese alfabeto y en ese orden, difieren en 1.
@@ -184,4 +184,4 @@ Propuestas el 08/12/2026 a pedido de Bairon Vásquez, redactadas con el agente d
 - **D-11. QR en los simulados:** como en CU08-E12.
 - **D-12. Reservas confirmadas antes de CU-08:** no se les emiten boletas. La demostración parte de una base nueva.
 
-**Consecuencia que se acepta (D-08 y D-09):** si falla el envío, el comprador no recibe sus boletas, la pantalla no se lo dice y el sistema no las reenvía. Se propone registrarlo como deuda técnica en [arquitectura.md](../../docs/arquitectura.md#9-riesgos-y-deuda-técnica).
+**Consecuencia que se acepta (D-08 y D-09):** si falla el envío, el comprador no recibe sus boletas, la pantalla no se lo dice y el sistema no las reenvía. Queda registrada como DT-07 en [arquitectura.md](../../docs/arquitectura.md#9-riesgos-y-deuda-técnica).
