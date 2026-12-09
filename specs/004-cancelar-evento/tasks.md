@@ -109,7 +109,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU04-E01, E16
       Depende de: T-04-11
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-04-17 `EventoNoPublicado` responde 409, con el estado en el mensaje
+- [x] T-04-17 `EventoNoPublicado` responde 409, con el estado en el mensaje
       Archivos: src/backend/adaptadores/entrada/api/errores.py
       Escenarios: CU04-E06, E07, E08
       Depende de: T-04-01
