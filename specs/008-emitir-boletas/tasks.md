@@ -120,7 +120,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU08-E01, E03, E09, E10
       Depende de: T-08-06, T-08-07, T-08-11, T-08-18
       Responsable: Bairon Vásquez · Estimación: 0,5 h
-- [ ] T-08-20 `EmisionFallida` responde 500 con su mensaje
+- [x] T-08-20 `EmisionFallida` responde 500 con su mensaje
       Archivos: src/backend/adaptadores/entrada/api/errores.py
       Escenarios: CU08-E09
       Depende de: T-08-03

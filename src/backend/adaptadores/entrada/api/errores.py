@@ -15,6 +15,7 @@ from starlette.exceptions import HTTPException
 from nucleo.dominio.excepciones import (
     CantidadInvalida,
     CupoAgotado,
+    EmisionFallida,
     ErrorDeDominio,
     EventoInvalido,
     EventoNoDisponible,
@@ -49,6 +50,8 @@ CODIGOS_HTTP: dict[type[ErrorDeDominio], int] = {
     VentaCerrada: 409,
     PagoPendiente: 409,
     ReservaYaPagada: 409,
+    # CU-08 Emitir boletas: el pago no se confirmó (D-07).
+    EmisionFallida: 500,
 }
 CODIGO_HTTP_POR_DEFECTO = 400
 
