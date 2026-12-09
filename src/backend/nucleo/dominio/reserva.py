@@ -103,6 +103,13 @@ class Reserva:
             raise ValueError("Una reserva anulada no se confirma.")
         self.estado = EstadoReserva.CONFIRMADA
 
+    def anular(self) -> None:
+        """Pasa de VIGENTE a ANULADA porque se canceló el evento (CU-04, RN-10). Una reserva
+        confirmada no se anula: se reembolsa su pago (D-03 de CU-04)."""
+        if self.estado is not EstadoReserva.VIGENTE:
+            raise ValueError(f"Una reserva {self.estado.value} no se anula.")
+        self.estado = EstadoReserva.ANULADA
+
 
 class EstadoBoleta(Enum):
     EMITIDA = "emitida"
@@ -117,6 +124,12 @@ class Boleta:
     codigo: str
     estado: EstadoBoleta = EstadoBoleta.EMITIDA
     id: int | None = None
+
+    def reembolsar(self) -> None:
+        """Pasa de EMITIDA a REEMBOLSADA cuando se devuelve su pago (CU-04, RN-10)."""
+        if self.estado is not EstadoBoleta.EMITIDA:
+            raise ValueError(f"Una boleta {self.estado.value} no se reembolsa.")
+        self.estado = EstadoBoleta.REEMBOLSADA
 
 
 def generar_codigo() -> str:

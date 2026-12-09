@@ -6,7 +6,11 @@ from datetime import date, datetime, time
 from enum import Enum
 from typing import Any
 
-from nucleo.dominio.excepciones import EventoInvalido, EventoNoEnBorrador
+from nucleo.dominio.excepciones import (
+    EventoInvalido,
+    EventoNoEnBorrador,
+    EventoNoPublicado,
+)
 
 
 class EstadoEvento(Enum):
@@ -97,6 +101,17 @@ class Evento:
         if self.inicio(ahora) <= ahora:
             raise EventoInvalido("La fecha y hora de inicio ya pasaron.")
         self.estado = EstadoEvento.PUBLICADO
+
+    def cancelar(self) -> None:
+        """Pasa de PUBLICADO a CANCELADO, también si ya inició (RN-10; D-02 de CU-04).
+
+        Lanza EventoNoPublicado si está en borrador o ya cancelado (CU04-E06, E07).
+        """
+        if self.estado is not EstadoEvento.PUBLICADO:
+            raise EventoNoPublicado(
+                f"Solo se cancela un evento publicado: este está {self.estado.value}."
+            )
+        self.estado = EstadoEvento.CANCELADO
 
     def venta_abierta(self, ahora: datetime) -> bool:
         """Solo un evento PUBLICADO admite reservas y pagos, y hasta su hora de inicio (RN-02,

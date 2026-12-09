@@ -17,22 +17,22 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: dominio
 
-- [ ] T-04-01 Excepción `EventoNoPublicado`
+- [x] T-04-01 Excepción `EventoNoPublicado`
       Archivos: src/backend/nucleo/dominio/excepciones.py
       Escenarios: CU04-E06, E07
       Depende de: ninguna
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-04-02 `Evento.cancelar()`, solo desde `PUBLICADO`
+- [x] T-04-02 `Evento.cancelar()`, solo desde `PUBLICADO`
       Archivos: src/backend/nucleo/dominio/evento.py
       Escenarios: CU04-E01, E02, E05, E06, E07, E19
       Depende de: T-04-01
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-04-03 `Reserva.anular()`, solo desde `VIGENTE`
+- [x] T-04-03 `Reserva.anular()`, solo desde `VIGENTE`
       Archivos: src/backend/nucleo/dominio/reserva.py
       Escenarios: CU04-E01, E15
       Depende de: ninguna
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-04-04 `Boleta.reembolsar()`
+- [x] T-04-04 `Boleta.reembolsar()`
       Archivos: src/backend/nucleo/dominio/reserva.py
       Escenarios: CU04-E01, E14
       Depende de: ninguna
@@ -40,17 +40,17 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: puertos de salida
 
-- [ ] T-04-05 `RepositorioEventos.obtener_bloqueado(evento_id)`: bloquea el evento y sus localidades
+- [x] T-04-05 `RepositorioEventos.obtener_bloqueado(evento_id)`: bloquea el evento y sus localidades
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU04-E06, E07, E08, E15
       Depende de: ninguna
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-04-06 `RepositorioReservas.listar_del_evento_bloqueadas(evento_id)` y `reembolsar_boletas(reserva_id)`
+- [x] T-04-06 `RepositorioReservas.listar_del_evento_bloqueadas(evento_id)` y `reembolsar_boletas(reserva_id)`
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU04-E01, E10, E11, E14, E15, E20, E21
       Depende de: ninguna
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-04-07 `RepositorioPagos.obtener_activo_bloqueado(reserva_id)`
+- [x] T-04-07 `RepositorioPagos.obtener_activo_bloqueado(reserva_id)`
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU04-E01, E10, E11, E12, E14
       Depende de: ninguna
@@ -58,17 +58,17 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores: persistencia
 
-- [ ] T-04-08 Implementar `obtener_bloqueado` con `FOR UPDATE` en el evento y sus localidades
+- [x] T-04-08 Implementar `obtener_bloqueado` con `FOR UPDATE` en el evento y sus localidades
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py (`RepositorioEventosSQL`)
       Escenarios: CU04-E06, E07, E08, E15
       Depende de: T-04-05
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-04-09 Implementar `listar_del_evento_bloqueadas` (por identificador) y `reembolsar_boletas`
+- [x] T-04-09 Implementar `listar_del_evento_bloqueadas` (por identificador) y `reembolsar_boletas`
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py (`RepositorioReservasSQL`)
       Escenarios: CU04-E01, E10, E11, E14, E15, E20, E21
       Depende de: T-04-04, T-04-06
       Responsable: Mariana García · Estimación: 0,75 h
-- [ ] T-04-10 Implementar `obtener_activo_bloqueado`
+- [x] T-04-10 Implementar `obtener_activo_bloqueado`
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py (`RepositorioPagosSQL`)
       Escenarios: CU04-E01, E10, E11, E12, E14
       Depende de: T-04-07
@@ -76,27 +76,27 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: puerto de entrada y servicio
 
-- [ ] T-04-11 Puerto de entrada `CancelarEvento` (`cancelar` y `listar_publicados`) con sus DTO y el resumen de D-12
+- [x] T-04-11 Puerto de entrada `CancelarEvento` (`cancelar` y `listar_publicados`) con sus DTO y el resumen de D-12
       Archivos: src/backend/nucleo/puertos/entrada/cancelar_evento.py
       Escenarios: CU04-E01, E05, E16
       Depende de: ninguna
       Responsable: Mariana García · Estimación: 0,5 h
-- [ ] T-04-12 `ServicioCancelarEvento`: primera transacción, sin llamadas externas (bloquea, cancela el evento, anula las reservas vigentes y anota reembolsos y avisos)
+- [x] T-04-12 `ServicioCancelarEvento`: primera transacción, sin llamadas externas (bloquea, cancela el evento, anula las reservas vigentes y anota reembolsos y avisos)
       Archivos: src/backend/nucleo/aplicacion/cancelar_evento.py
       Escenarios: CU04-E01, E02, E05, E06, E07, E08, E10, E11, E15, E19, E20, E21
       Depende de: T-04-02, T-04-03, T-04-08, T-04-09, T-04-10, T-04-11
       Responsable: Mariana García · Estimación: 1 h
-- [ ] T-04-13 `ServicioCancelarEvento`: un reembolso por pago aprobado de una reserva confirmada, fuera de la transacción; el rechazo o la falta de respuesta se registran
+- [x] T-04-13 `ServicioCancelarEvento`: un reembolso por pago aprobado de una reserva confirmada, fuera de la transacción; el rechazo o la falta de respuesta se registran
       Archivos: src/backend/nucleo/aplicacion/cancelar_evento.py
       Escenarios: CU04-E01, E12, E14, E17, E19
       Depende de: T-04-12, T-10-01, T-10-03
       Responsable: Mariana García · Estimación: 1 h
-- [ ] T-04-14 `ServicioCancelarEvento`: un aviso por comprador después de los reembolsos; el fallo se registra y no se reintenta
+- [x] T-04-14 `ServicioCancelarEvento`: un aviso por comprador después de los reembolsos; el fallo se registra y no se reintenta
       Archivos: src/backend/nucleo/aplicacion/cancelar_evento.py
       Escenarios: CU04-E01, E10, E11, E12, E13, E18, E21
       Depende de: T-04-13, T-08-04
       Responsable: Mariana García · Estimación: 0,75 h
-- [ ] T-04-15 Pagar una reserva anulada lanza `EventoNoDisponible("El evento fue cancelado.")`, antes de evaluar el plazo; actualiza la spec de CU-07
+- [x] T-04-15 Pagar una reserva anulada lanza `EventoNoDisponible("El evento fue cancelado.")`, antes de evaluar el plazo; actualiza la spec de CU-07
       Archivos: src/backend/nucleo/aplicacion/pagar_reserva.py, specs/007-pagar-reserva/spec.md
       Escenarios: CU04-E03
       Depende de: T-04-03, T-10-13

@@ -33,7 +33,7 @@ from nucleo.dominio.comprador import Comprador
 from nucleo.dominio.evento import EstadoEvento, Evento, Localidad
 from nucleo.dominio.excepciones import CodigoRepetido, PagoPendiente
 from nucleo.dominio.pago import ESTADOS_ACTIVOS, EstadoPago, Pago
-from nucleo.dominio.reserva import Boleta, EstadoReserva, Reserva
+from nucleo.dominio.reserva import Boleta, EstadoBoleta, EstadoReserva, Reserva
 from nucleo.puertos.salida.repositorios import (
     BoletasOcupadas,
     RepositorioCompradores,
@@ -69,6 +69,26 @@ class RepositorioEventosSQL(RepositorioEventos):
             return None
         evento = evento_a_dominio(sesion.get_one(EventoModelo, bloqueada.evento_id))
         return evento, next(loc for loc in evento.localidades if loc.id == localidad_id)
+
+    def obtener_bloqueado(self, evento_id: int) -> Evento | None:
+        sesion = self._unidad_de_trabajo.sesion
+        bloqueado = sesion.scalars(
+            select(EventoModelo)
+            .where(EventoModelo.id == evento_id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        ).one_or_none()
+        if bloqueado is None:
+            return None
+        # En orden de identificador, para que dos transacciones no se crucen.
+        sesion.scalars(
+            select(LocalidadModelo)
+            .where(LocalidadModelo.evento_id == evento_id)
+            .order_by(LocalidadModelo.id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        ).all()
+        return evento_a_dominio(bloqueado)
 
     def obtener(self, evento_id: int) -> Evento | None:
         modelo = self._unidad_de_trabajo.sesion.get(EventoModelo, evento_id)
@@ -244,6 +264,29 @@ class RepositorioReservasSQL(RepositorioReservas):
         modelos = self._unidad_de_trabajo.sesion.scalars(consulta)
         return [boleta_a_dominio(modelo) for modelo in modelos]
 
+    def listar_del_evento_bloqueadas(self, evento_id: int) -> list[Reserva]:
+        localidades = select(LocalidadModelo.id).where(LocalidadModelo.evento_id == evento_id)
+        consulta = (
+            select(ReservaModelo)
+            .where(ReservaModelo.localidad_id.in_(localidades))
+            .order_by(ReservaModelo.id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        modelos = self._unidad_de_trabajo.sesion.scalars(consulta)
+        return [reserva_a_dominio(modelo) for modelo in modelos]
+
+    def reembolsar_boletas(self, reserva_id: int) -> None:
+        sesion = self._unidad_de_trabajo.sesion
+        consulta = select(BoletaModelo).where(
+            BoletaModelo.reserva_id == reserva_id, BoletaModelo.estado == EstadoBoleta.EMITIDA
+        )
+        for modelo in sesion.scalars(consulta):
+            boleta = boleta_a_dominio(modelo)
+            boleta.reembolsar()
+            modelo.estado = boleta.estado
+        sesion.flush()
+
     @staticmethod
     def _del_comprador_en_el_evento(
         documento: str, evento_id: int, ahora: datetime
@@ -304,6 +347,15 @@ class RepositorioPagosSQL(RepositorioPagos):
     def obtener_iniciado_bloqueado(self, reserva_id: int) -> Pago | None:
         consulta = select(PagoModelo).where(
             PagoModelo.reserva_id == reserva_id, PagoModelo.estado == EstadoPago.INICIADO
+        )
+        bloqueado = self._unidad_de_trabajo.sesion.scalars(
+            consulta.with_for_update().execution_options(populate_existing=True)
+        ).one_or_none()
+        return None if bloqueado is None else pago_a_dominio(bloqueado)
+
+    def obtener_activo_bloqueado(self, reserva_id: int) -> Pago | None:
+        consulta = select(PagoModelo).where(
+            PagoModelo.reserva_id == reserva_id, PagoModelo.estado.in_(ESTADOS_ACTIVOS)
         )
         bloqueado = self._unidad_de_trabajo.sesion.scalars(
             consulta.with_for_update().execution_options(populate_existing=True)

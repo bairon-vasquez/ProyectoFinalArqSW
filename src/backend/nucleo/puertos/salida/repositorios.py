@@ -41,6 +41,14 @@ class RepositorioEventos(ABC):
         """
 
     @abstractmethod
+    def obtener_bloqueado(self, evento_id: int) -> Evento | None:
+        """Devuelve el evento y bloquea su fila y las de sus localidades, en ese orden (CU-04,
+        ADR-006). None si no existe.
+
+        Quien reserva bloquea la localidad: termina antes, o espera y ve el evento ya cancelado.
+        """
+
+    @abstractmethod
     def obtener(self, evento_id: int) -> Evento | None:
         """Devuelve el evento con sus localidades. None si no existe (CU-03)."""
 
@@ -127,6 +135,16 @@ class RepositorioReservas(ABC):
     def listar_boletas(self, reserva_id: int) -> list[Boleta]:
         """Boletas de la reserva, en orden de emisión (CU-08)."""
 
+    @abstractmethod
+    def listar_del_evento_bloqueadas(self, evento_id: int) -> list[Reserva]:
+        """Todas las reservas del evento, en orden de identificador y con sus filas bloqueadas
+        (CU-04, ADR-006)."""
+
+    @abstractmethod
+    def reembolsar_boletas(self, reserva_id: int) -> None:
+        """Marca REEMBOLSADA cada boleta EMITIDA de la reserva. No falla si no tiene boletas
+        (CU-04, E14)."""
+
 
 class RepositorioPagos(ABC):
     """Intentos de pago de las reservas (CU-07)."""
@@ -158,6 +176,11 @@ class RepositorioPagos(ABC):
     @abstractmethod
     def obtener_iniciado_bloqueado(self, reserva_id: int) -> Pago | None:
         """El pago INICIADO de la reserva, con su fila bloqueada. None si no tiene."""
+
+    @abstractmethod
+    def obtener_activo_bloqueado(self, reserva_id: int) -> Pago | None:
+        """El pago INICIADO, PENDIENTE o APROBADO de la reserva, con su fila bloqueada (CU-04).
+        None si no tiene; a lo sumo hay uno (RN-06)."""
 
     @abstractmethod
     def actualizar(self, pago: Pago) -> None:
