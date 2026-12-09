@@ -110,7 +110,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Composición y API
 
-- [ ] T-08-18 **Cierra TEC-02 (#19):** conectar los adaptadores de mensajería (registro `MENSAJERIAS`) y de QR
+- [x] T-08-18 **Cierra TEC-02 (#19):** conectar los adaptadores de mensajería (registro `MENSAJERIAS`) y de QR
       Archivos: src/backend/arranque.py
       Escenarios: CU08-E12, E13
       Depende de: T-08-15, T-08-16, T-08-17
