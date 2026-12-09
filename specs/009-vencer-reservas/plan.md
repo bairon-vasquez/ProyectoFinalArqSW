@@ -97,7 +97,7 @@ sequenceDiagram
 | `RepositorioCompradores.obtener` | CU-08, T-08-04 y T-08-11 | Pendiente |
 | Adaptadores de mensajería conectados en `arranque.py` | CU-08, T-08-15 a T-08-18 | Pendiente |
 
-El vencimiento sin aviso puede construirse antes; el aviso y el armado en `arranque.py` esperan a CU-08.
+El vencimiento sin aviso se construye y se conecta antes; el aviso espera a CU-08. Hasta entonces, un pago sin respuesta se rechaza sin avisar y ese aviso no se envía después.
 
 ## Escenarios que no se implementan aquí
 
