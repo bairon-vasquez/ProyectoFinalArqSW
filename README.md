@@ -67,6 +67,12 @@ cp .env.example .env
 
 Edite `.env` y reemplace los marcadores `<usuario>`, `<clave>` y `<bd>` en `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` y `DATABASE_URL`. La URL de la base debe usar los mismos valores. El `.env` no se versiona. Cada variable se explica en [.env.example](.env.example).
 
+Reemplace también el marcador de `CLAVE_ADMINISTRACION` por una clave propia: 16 caracteres o más, ASCII visibles, sin espacios, tildes ni `ñ`. Sin una clave válida, el backend y la carga de datos no arrancan. Puede generar una así:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(24))"
+```
+
 ### 3. Levantar PostgreSQL con Docker Compose
 
 ```bash
@@ -186,6 +192,12 @@ Use `npm ci` y no `npm install`: con npm 10, `npm install` reescribe `package-lo
 
 La aplicación se sirve en `http://localhost:4200`, el origen que permite `CORS_ORIGEN` en `.env`. La cartelera está en `http://localhost:4200/comprador`.
 
+### Entrar a la administración
+
+Las pantallas de administración están en `http://localhost:4200/admin` (registrar un evento) y `http://localhost:4200/admin/borradores` (publicar). Escriba la clave que puso en `CLAVE_ADMINISTRACION`. Se conserva mientras dure la pestaña; "Olvidar clave" la borra.
+
+Las solicitudes directas a la API llevan la clave en la cabecera `X-Clave-Administracion`; en `http://localhost:8000/docs` se escribe con el botón "Authorize". Sin ella, o con otra, la API responde 401. Para cambiar la clave, edítela en `.env` y reinicie el backend.
+
 ## Configuración de adaptadores
 
 La pasarela de pago, el servicio de mensajería, el SIA y el reloj se eligen con variables del archivo `.env`. Cambiar de adaptador es editar una variable y reiniciar el backend: no se edita código y ningún archivo del núcleo (dominio y casos de uso) cambia.
@@ -199,6 +211,7 @@ La pasarela de pago, el servicio de mensajería, el SIA y el reloj se eligen con
 | `RELOJ` | `sistema`, `controlable` | Adaptador del reloj |
 | `DATABASE_URL` | URL de PostgreSQL | Adaptador de persistencia |
 | `CORS_ORIGEN` | Origen del frontend | Regla CORS de la API |
+| `CLAVE_ADMINISTRACION` | 16 caracteres o más, ASCII visibles, sin espacios | Clave que exigen las rutas de administración |
 
 ### Demostración: cambiar la pasarela de pago sin tocar el código
 
