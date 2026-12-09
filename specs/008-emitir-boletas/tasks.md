@@ -138,7 +138,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU08-E01
       Depende de: T-08-19
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-23 Validación de CU-08
+- [x] T-08-23 Validación de CU-08
       Archivos: specs/008-emitir-boletas/validacion.md
       Escenarios: CU08-E01 a E14
       Depende de: T-08-02 a T-08-22
