@@ -319,3 +319,17 @@ Salida de un script temporal, fuera del repositorio. `SQL:` muestra cada sentenc
 [2026-12-04 21:12:42] estados sin cambios: True
 [2026-12-04 21:12:42] parámetro en el OpenAPI: {"type": "integer", "maximum": 2147483647, "minimum": 1, "title": "Evento Id"}
 ```
+
+## Revalidación de CU03-E06 con CU-04 integrado (2026-12-09, `3669368`, T-03-06)
+
+Ejecutó: Mariana García · Revisa: Bairon Vásquez · Estado: pendiente de revisión.
+
+CU-04 ya existe, así que el evento cancelado lo produce el sistema y no una actualización con SQL. Los resultados anteriores no se modifican.
+
+**Entorno:** clon limpio de `main`, PostgreSQL 17 temporal fuera del repositorio, por la API, con `PASARELA_PAGO=simulada_a` y de nuevo con `simulada_b`.
+
+| Escenario | Resultado | Evidencia (igual en las dos corridas) |
+|---|---|---|
+| CU03-E06 Un evento cancelado no se publica | **Cumple** | Evento publicado con ventas, cancelado con `POST /eventos/{id}/cancelacion` (200). Después, `POST /eventos/{id}/publicacion` responde 409 `EventoNoEnBorrador`, "El evento no está en borrador: está cancelado.", y el evento sigue `CANCELADO` |
+
+**Estado de CU-03 con esta revalidación:** los 10 escenarios cumplen. La publicación simultánea (O-02) no se revisó aquí: es T-03-07.
