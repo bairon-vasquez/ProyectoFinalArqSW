@@ -1,6 +1,7 @@
 """Traducción explícita entre las entidades del dominio y los modelos de SQLAlchemy (ADR-006)."""
 
 from adaptadores.salida.persistencia.modelos import (
+    BoletaModelo,
     CompradorModelo,
     EventoModelo,
     LocalidadModelo,
@@ -10,7 +11,7 @@ from adaptadores.salida.persistencia.modelos import (
 from nucleo.dominio.comprador import Comprador
 from nucleo.dominio.evento import Evento, Localidad
 from nucleo.dominio.pago import Pago
-from nucleo.dominio.reserva import Reserva
+from nucleo.dominio.reserva import Boleta, Reserva
 
 
 def evento_a_modelo(evento: Evento) -> EventoModelo:
@@ -112,5 +113,24 @@ def reserva_a_dominio(modelo: ReservaModelo) -> Reserva:
         tipo_publico=modelo.tipo_publico,
         con_descuento=modelo.con_descuento,
         monto=modelo.monto,
+        estado=modelo.estado,
+    )
+
+
+def boleta_a_modelo(boleta: Boleta) -> BoletaModelo:
+    """Una boleta sin id produce un modelo nuevo: la base le asigna el id al guardarla."""
+    return BoletaModelo(
+        id=boleta.id,
+        reserva_id=boleta.reserva_id,
+        codigo=boleta.codigo,
+        estado=boleta.estado,
+    )
+
+
+def boleta_a_dominio(modelo: BoletaModelo) -> Boleta:
+    return Boleta(
+        id=modelo.id,
+        reserva_id=modelo.reserva_id,
+        codigo=modelo.codigo,
         estado=modelo.estado,
     )

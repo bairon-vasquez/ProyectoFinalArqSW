@@ -14,7 +14,7 @@ from typing import Self
 from nucleo.dominio.comprador import Comprador
 from nucleo.dominio.evento import Evento, Localidad
 from nucleo.dominio.pago import Pago
-from nucleo.dominio.reserva import Reserva
+from nucleo.dominio.reserva import Boleta, Reserva
 
 
 @dataclass(frozen=True)
@@ -67,6 +67,10 @@ class RepositorioCompradores(ABC):
     def obtener_o_crear_bloqueado(self, documento: str, correo: str, celular: str) -> Comprador:
         """Crea el comprador o actualiza su correo y celular (P-01 de CU-06) y bloquea su fila."""
 
+    @abstractmethod
+    def obtener(self, documento: str) -> Comprador | None:
+        """Lee el comprador sin bloquear su fila. None si no existe (CU-08)."""
+
 
 class RepositorioReservas(ABC):
     """Reservas de boletas. Toda vigencia se decide con la hora `ahora` recibida (ADR-007)."""
@@ -99,6 +103,17 @@ class RepositorioReservas(ABC):
     @abstractmethod
     def actualizar(self, reserva: Reserva) -> None:
         """Guarda el nuevo estado de la reserva (por ejemplo, CONFIRMADA)."""
+
+    @abstractmethod
+    def agregar_boleta(self, boleta: Boleta) -> Boleta:
+        """Guarda la boleta y la devuelve con su identificador (CU-08).
+
+        Si el código ya existe, lanza CodigoRepetido sin dañar la transacción abierta.
+        """
+
+    @abstractmethod
+    def listar_boletas(self, reserva_id: int) -> list[Boleta]:
+        """Boletas de la reserva, en orden de emisión (CU-08)."""
 
 
 class RepositorioPagos(ABC):
