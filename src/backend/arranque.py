@@ -32,6 +32,7 @@ from adaptadores.salida.reloj.reloj_controlable import RelojControlable
 from adaptadores.salida.reloj.reloj_sistema import RelojSistema
 from adaptadores.salida.sia.sia_simulado import SIASimulado
 from nucleo.aplicacion.consultar_cartelera import ServicioConsultarCartelera
+from nucleo.aplicacion.emitir_boletas import ServicioEmitirBoletas
 from nucleo.aplicacion.pagar_reserva import ServicioPagarReserva
 from nucleo.aplicacion.publicar_evento import ServicioPublicarEvento
 from nucleo.aplicacion.registrar_evento import ServicioRegistrarEvento
@@ -322,15 +323,25 @@ class PagarReservaPorSolicitud(PagarReserva):
 
 
 def crear_pagar_reserva(configuracion: Configuracion, reloj: Reloj) -> PagarReserva:
-    """El motor, la pasarela y el reloj se comparten; la unidad de trabajo y sus repositorios
-    no."""
+    """El motor, la pasarela, el reloj, la mensajería y el generador de QR se comparten; la
+    unidad de trabajo y sus repositorios no.
+
+    El pago y la emisión de una solicitud reciben la misma unidad de trabajo, para que las boletas
+    entren en la transacción que confirma el pago (ADR-006).
+    """
     sesiones = crear_fabrica_sesiones(crear_motor(configuracion.url_base_datos))
     pasarela = crear_pasarela_pago(configuracion)
+    mensajeria = crear_servicio_mensajeria(configuracion)
+    generador_qr = crear_generador_qr()
 
     def crear_servicio() -> PagarReserva:
         unidad = UnidadDeTrabajoSQLAlchemy(sesiones)
+        reservas = RepositorioReservasSQL(unidad)
+        boletas = ServicioEmitirBoletas(
+            unidad, reservas, RepositorioCompradoresSQL(unidad), generador_qr, mensajeria
+        )
         return ServicioPagarReserva(
-            unidad, RepositorioReservasSQL(unidad), RepositorioPagosSQL(unidad), pasarela, reloj
+            unidad, reservas, RepositorioPagosSQL(unidad), pasarela, reloj, boletas
         )
 
     return PagarReservaPorSolicitud(crear_servicio)

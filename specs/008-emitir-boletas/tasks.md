@@ -115,7 +115,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU08-E12, E13
       Depende de: T-08-15, T-08-16, T-08-17
       Responsable: Bairon Vásquez · Estimación: 0,5 h
-- [ ] T-08-19 Armar `ServicioEmitirBoletas` con la misma unidad de trabajo del pago
+- [x] T-08-19 Armar `ServicioEmitirBoletas` con la misma unidad de trabajo del pago
       Archivos: src/backend/arranque.py
       Escenarios: CU08-E01, E03, E09, E10
       Depende de: T-08-06, T-08-07, T-08-11, T-08-18
