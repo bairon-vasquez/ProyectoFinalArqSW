@@ -70,7 +70,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU10-E01, E12, E13
       Depende de: T-10-03, T-10-05
       Responsable: Sergio Velásquez · Estimación: 0,5 h
-- [ ] T-10-10 `PagoNoEncontrado` 404 y `NotificacionInvalida` 422
+- [x] T-10-10 `PagoNoEncontrado` 404 y `NotificacionInvalida` 422
       Archivos: src/backend/adaptadores/entrada/api/errores.py
       Escenarios: CU10-E13
       Depende de: T-10-02
