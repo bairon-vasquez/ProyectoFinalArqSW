@@ -15,7 +15,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: dominio
 
-- [ ] T-08-02 `Boleta`, `EstadoBoleta` y `generar_codigo()`
+- [x] T-08-02 `Boleta`, `EstadoBoleta` y `generar_codigo()`
       Archivos: src/backend/nucleo/dominio/reserva.py
       Escenarios: CU08-E01, E08, E11
       Depende de: ninguna
