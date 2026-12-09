@@ -6,6 +6,8 @@ Spec: [spec.md](spec.md). Formato de [prompts/5-validar.md](../../prompts/5-vali
 
 **Resumen:** los 11 escenarios **cumplen** y la validación arquitectónica no encontró incumplimientos.
 
+**Repetición tras integrar `main` (`c59c2fd`, con el PR #233 de CU-08):** E01 a E03, E05 a E09 y E11 dieron los mismos resultados (20:36:06 a 20:37:03), y `ruff`, `mypy` (56 archivos) e `lint-imports` pasan. La integración no cambió el frontend. Las horas de las tablas son de la primera corrida.
+
 ## Entorno
 
 - Windows 11, Python 3.12.5 (el `.venv` del repositorio), Node 24.22.1 (el [ADR-003](../../docs/adr/ADR-003-frontend.md) fija Node 22) y Microsoft Edge sin ventana, manejado con Playwright desde fuera del repositorio.
