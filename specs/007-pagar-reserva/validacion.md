@@ -475,3 +475,50 @@ index 6972842..a43bc59 100644
 [2026-12-04 21:08:01] ensayo descartado; git status --short = ""
 [2026-12-04 21:08:01] errores de JavaScript: 0
 ```
+
+## Revalidación después de CU-10 (2026-12-09, `59517c0`, T-07-24)
+
+Ejecutó: Mariana García · Revisa: Sergio Velásquez · Estado: pendiente de revisión.
+
+CU-10 cambió `ServicioPagarReserva`: un "aprobado" que llega cuando la reserva ya no se puede confirmar se entrega a CU-10 ([ADR-005](../../docs/adr/ADR-005-integracion-pasarelas-mensajeria.md)). Se repitieron los escenarios de la spec y se probó esa regla. Los resultados anteriores no se modifican.
+
+**Resumen:** los 12 escenarios **cumplen** con `simulada_a` y `simulada_b`, y los cuatro casos de aprobado tardío se comportan como dice la spec.
+
+**Entorno:** clon limpio de `main`, Python 3.12.5, PostgreSQL 17 temporal en un contenedor fuera del repositorio, base vacía por pasarela, `RELOJ=controlable` y `MENSAJERIA=consola`. Todo por la API (`POST /reservas`, `POST /pagos`, `POST /demo/reloj/adelantar`). Para contar las llamadas y demorar la respuesta se envolvió la pasarela simulada con un script de prueba fuera del repositorio.
+
+### Escenarios
+
+| Escenario | Resultado | Evidencia (igual con las dos pasarelas) |
+|---|---|---|
+| CU07-E01 Pago aprobado | Cumple | 200 `aprobado`; reserva `CONFIRMADA`, pago `APROBADO` por 60000 (el monto de la reserva) y 2 boletas |
+| CU07-E02 Pago rechazado | Cumple | 200 `rechazado`, "Fondos insuficientes"; reserva `VIGENTE` |
+| CU07-E03 Reintento tras un rechazo | Cumple | El segundo intento se acepta y queda como un segundo pago |
+| CU07-E04 Pago pendiente | Cumple | 200 `pendiente`; reserva `VIGENTE` |
+| CU07-E05 Nuevo intento con un pago pendiente | Cumple | 409 `PagoPendiente`; una sola llamada a la pasarela |
+| CU07-E06 Reserva vencida | Cumple | Reloj +600 s: 409 `ReservaVencida`; 0 llamadas y 0 pagos |
+| CU07-E07 Límite del plazo | Cumple | A 9:59, 200 `aprobado`; a 10:00, 409 `ReservaVencida` sin llamar a la pasarela |
+| CU07-E08 Cierre de la venta | Cumple | Evento a 5 min, reloj +301 s: 409 `VentaCerrada`; 0 llamadas |
+| CU07-E09 Dos pagos simultáneos | Cumple | 10 de 10 repeticiones: un 200 y un 409, con un solo pago activo |
+| CU07-E10 Reserva ya pagada | Cumple | 409 `ReservaYaPagada`; sin una segunda llamada |
+| CU07-E11 Reserva inexistente | Cumple | 404 `ReservaNoEncontrada` |
+| CU07-E12 Cambio de pasarela por configuración | Cumple | Referencias `A-` y `B-` con los mismos resultados; `git diff --name-only HEAD` vacío |
+
+### Aprobado que llega tarde
+
+La pasarela de prueba retiene la respuesta "aprobado" mientras se adelanta el reloj.
+
+| Caso | Resultado | Evidencia |
+|---|---|---|
+| La reserva vence y queda cupo | Cumple | `aprobado`; reserva `CONFIRMADA` con su boleta; sin reembolso |
+| La reserva vence y otro comprador toma el último cupo | Cumple | `reembolsado`, "la reserva venció y ya no hay cupo suficiente"; 1 reembolso, 0 boletas |
+| Llega la hora de inicio | Cumple | `reembolsado`, "la confirmación llegó desde la hora de inicio del evento"; 1 reembolso, 0 boletas |
+| La pasarela rechaza el reembolso | Cumple | Responde `aprobado` con el motivo; el pago queda `APROBADO` sin boletas (DT-01) y no se reintenta |
+
+### Arquitectura
+
+Ruff, mypy e import-linter pasan (4 contratos cumplidos).
+
+### No se probó
+
+- El aprobado tardío sobre una reserva **anulada**: la cancelación (CU-04) todavía no está en `main`. Se valida con CU-04 (E20).
+- La pantalla de pago en el navegador y el margen de sobreventa en el límite del plazo: son T-07-25 (#265).
