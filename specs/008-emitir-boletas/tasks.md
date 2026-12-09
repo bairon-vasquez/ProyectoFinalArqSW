@@ -28,7 +28,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: puertos y aplicación
 
-- [ ] T-08-04 Métodos `agregar_boleta`, `listar_boletas` y `RepositorioCompradores.obtener`
+- [x] T-08-04 Métodos `agregar_boleta`, `listar_boletas` y `RepositorioCompradores.obtener`
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU08-E01, E03, E08
       Depende de: T-08-02, T-08-03
