@@ -31,7 +31,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Composición
 
-- [ ] T-12-04 Leer, validar y entregar `CLAVE_ADMINISTRACION`, sin mostrar su valor
+- [x] T-12-04 Leer, validar y entregar `CLAVE_ADMINISTRACION`, sin mostrar su valor
       Archivos: src/backend/arranque.py
       Escenarios: CU12-E01, E07, E11
       Depende de: T-12-03

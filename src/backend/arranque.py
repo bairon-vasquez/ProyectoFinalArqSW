@@ -6,7 +6,7 @@ Es el único módulo que lee las variables de entorno y que conoce las implement
 import logging
 import os
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -66,7 +66,21 @@ from nucleo.puertos.salida.servicio_mensajeria import ServicioMensajeria
 
 RUTA_ENV = Path(__file__).resolve().parents[2] / ".env"
 
-VARIABLES = ("PASARELA_PAGO", "MENSAJERIA", "SIA", "RELOJ", "DATABASE_URL", "CORS_ORIGEN")
+VARIABLES = (
+    "PASARELA_PAGO",
+    "MENSAJERIA",
+    "SIA",
+    "RELOJ",
+    "DATABASE_URL",
+    "CORS_ORIGEN",
+    "CLAVE_ADMINISTRACION",
+)
+
+LARGO_MINIMO_CLAVE = 16
+EXIGENCIA_CLAVE = (
+    f"Se exigen {LARGO_MINIMO_CLAVE} caracteres o más, ASCII visibles y sin espacios. "
+    "Ver .env.example."
+)
 
 # Agregar una pasarela es agregar su importación y una línea aquí (ADR-005).
 PASARELAS: dict[str, type[PasarelaPago]] = {
@@ -98,6 +112,7 @@ class Configuracion:
     reloj: str
     url_base_datos: str
     cors_origen: str
+    clave_administracion: str = field(repr=False)
     sia_datos: str | None = None
     """SIA_DATOS es opcional: sin ella, SIASimulado usa su archivo por defecto."""
 
@@ -122,6 +137,8 @@ def _quitar_comillas(valor: str) -> str:
 
 def _revisar_variable(nombre: str, valor: str) -> str | None:
     """Devuelve el problema de la variable, o None si es válida."""
+    if nombre == "CLAVE_ADMINISTRACION":
+        return _revisar_clave(valor)
     validos = VALORES_VALIDOS.get(nombre)
     ayuda = f"Valores válidos: {', '.join(validos)}." if validos else "Ver .env.example."
     if not valor:
@@ -131,8 +148,17 @@ def _revisar_variable(nombre: str, valor: str) -> str | None:
     return None
 
 
+def _revisar_clave(clave: str) -> str | None:
+    """Como _revisar_variable, pero el problema nunca incluye el valor recibido (CU-12)."""
+    if not clave:
+        return f"Falta la variable CLAVE_ADMINISTRACION. {EXIGENCIA_CLAVE}"
+    if len(clave) < LARGO_MINIMO_CLAVE or not all("!" <= caracter <= "~" for caracter in clave):
+        return f"La variable CLAVE_ADMINISTRACION no es válida. {EXIGENCIA_CLAVE}"
+    return None
+
+
 def validar_configuracion(variables: Mapping[str, str]) -> Configuracion:
-    """Valida las seis variables e informa todos los problemas a la vez."""
+    """Valida las siete variables e informa todos los problemas a la vez."""
     valores = {nombre: variables.get(nombre, "").strip() for nombre in VARIABLES}
     problemas = [p for nombre, valor in valores.items() if (p := _revisar_variable(nombre, valor))]
     if problemas:
@@ -144,6 +170,7 @@ def validar_configuracion(variables: Mapping[str, str]) -> Configuracion:
         reloj=valores["RELOJ"],
         url_base_datos=valores["DATABASE_URL"],
         cors_origen=valores["CORS_ORIGEN"],
+        clave_administracion=valores["CLAVE_ADMINISTRACION"],
         sia_datos=variables.get("SIA_DATOS", "").strip() or None,
     )
 
@@ -331,4 +358,5 @@ def crear_app() -> FastAPI:
         registrar_evento=crear_registrar_evento(configuracion, reloj),
         consultar_cartelera=crear_consultar_cartelera(configuracion, reloj),
         publicar_evento=crear_publicar_evento(configuracion, reloj),
+        clave_administracion=configuracion.clave_administracion,
     )
