@@ -145,7 +145,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU04-E16
       Depende de: T-04-21
       Responsable: Mariana García · Estimación: 1,5 h
-- [ ] T-04-23 Ruta de la pantalla dentro de la administración
+- [x] T-04-23 Ruta de la pantalla dentro de la administración
       Archivos: src/frontend/src/app/admin/admin.routes.ts
       Escenarios: CU04-E16
       Depende de: T-04-22
