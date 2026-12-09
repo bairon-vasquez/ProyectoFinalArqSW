@@ -49,7 +49,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU12-E08, E09
       Depende de: T-12-05
       Responsable: Mariana García · Estimación: 0,25 h
-- [ ] T-12-07 Componente `AccesoAdministracion`: pide la clave y ofrece "Olvidar clave" sin desmontar la pantalla activa
+- [x] T-12-07 Componente `AccesoAdministracion`: pide la clave y ofrece "Olvidar clave" sin desmontar la pantalla activa
       Archivos: src/frontend/src/app/admin/acceso-administracion/
       Escenarios: CU12-E08, E09
       Depende de: T-12-05
