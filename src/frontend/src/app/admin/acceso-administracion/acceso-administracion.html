@@ -1,0 +1,15 @@
+@if (clave()) {
+  <p>
+    <button type="button" (click)="olvidar()">Olvidar clave</button>
+  </p>
+} @else {
+  <form [formGroup]="formulario" (ngSubmit)="entrar()">
+    <p>
+      <label for="clave">Clave de administración</label>
+      <input id="clave" type="password" formControlName="clave" autocomplete="off" />
+      <button type="submit">Usar clave</button>
+    </p>
+  </form>
+}
+
+<router-outlet />

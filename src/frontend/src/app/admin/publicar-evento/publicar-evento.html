@@ -9,7 +9,7 @@
     <p role="alert">{{ mensaje }}</p>
   }
 
-  @if (borradores(); as lista) {
+  @if (clave() && borradores(); as lista) {
     @for (evento of lista; track evento.id) {
       <section>
         <h2>Evento {{ evento.id }}: {{ evento.nombre }}</h2>
@@ -47,7 +47,7 @@
     } @empty {
       <p role="status">No hay eventos en borrador.</p>
     }
-  } @else if (!error()) {
+  } @else if (clave() && !error()) {
     <p>Cargando los borradores…</p>
   }
 </main>
