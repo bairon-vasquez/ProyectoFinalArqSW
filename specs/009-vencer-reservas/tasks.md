@@ -47,7 +47,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Una tarea por commit, de a
 
 ## Adaptadores de entrada y composición
 
-- [ ] T-09-07 Tarea periódica cada 30 segundos
+- [x] T-09-07 Tarea periódica cada 30 segundos
       Archivos: src/backend/adaptadores/entrada/tarea_vencimiento.py
       Escenarios: CU09-E01, E12
       Depende de: T-09-05
