@@ -79,7 +79,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU08-E04
       Depende de: ninguna
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-13 Prohibir `png` en el núcleo (D1, en Ruff e import-linter)
+- [x] T-08-13 Prohibir `png` en el núcleo (D1, en Ruff e import-linter)
       Archivos: pyproject.toml
       Escenarios: CU08-E04
       Depende de: T-08-12
