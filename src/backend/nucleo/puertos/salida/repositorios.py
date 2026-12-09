@@ -178,6 +178,11 @@ class RepositorioPagos(ABC):
         """El pago INICIADO de la reserva, con su fila bloqueada. None si no tiene."""
 
     @abstractmethod
+    def obtener_activo_bloqueado(self, reserva_id: int) -> Pago | None:
+        """El pago INICIADO, PENDIENTE o APROBADO de la reserva, con su fila bloqueada (CU-04).
+        None si no tiene; a lo sumo hay uno (RN-06)."""
+
+    @abstractmethod
     def actualizar(self, pago: Pago) -> None:
         """Guarda el resultado del pago: estado, referencia y motivo."""
 
