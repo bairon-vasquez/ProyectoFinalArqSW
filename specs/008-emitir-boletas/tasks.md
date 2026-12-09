@@ -133,7 +133,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU08-E01
       Depende de: T-08-19
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-08-22 Actualizar la P-01 de CU-07: el pago aprobado ya emite boletas
+- [x] T-08-22 Actualizar la P-01 de CU-07: el pago aprobado ya emite boletas
       Archivos: specs/007-pagar-reserva/spec.md
       Escenarios: CU08-E01
       Depende de: T-08-19
