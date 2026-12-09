@@ -57,7 +57,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Una tarea por commit, de a
       Escenarios: CU09-E01, E12, E13
       Depende de: T-09-07
       Responsable: Sergio Velásquez · Estimación: 0,25 h
-- [ ] T-09-09 `crear_vencer_reservas`, con un servicio nuevo en cada ciclo
+- [x] T-09-09 `crear_vencer_reservas`, con un servicio nuevo en cada ciclo
       Archivos: src/backend/arranque.py
       Escenarios: CU09-E01, E12, E13
       Depende de: T-09-04, T-09-06, T-09-08
