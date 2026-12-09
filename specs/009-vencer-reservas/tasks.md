@@ -39,7 +39,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Una tarea por commit, de a
       Escenarios: CU09-E01
       Depende de: ninguna
       Responsable: Sergio Velásquez · Estimación: 0,25 h
-- [ ] T-09-06 `ServicioVencerReservas`: vence cada reserva en su transacción y rechaza el pago iniciado (sin aviso)
+- [x] T-09-06 `ServicioVencerReservas`: vence cada reserva en su transacción y rechaza el pago iniciado (sin aviso)
       Archivos: src/backend/nucleo/aplicacion/vencer_reservas.py
       Escenarios: CU09-E01 a E11, E17
       Depende de: T-09-01, T-09-02, T-09-03, T-09-05
