@@ -34,7 +34,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Una tarea por commit, de a
 
 ## Núcleo: puerto y servicio
 
-- [ ] T-09-05 Puerto de entrada `VencerReservas` con su DTO
+- [x] T-09-05 Puerto de entrada `VencerReservas` con su DTO
       Archivos: src/backend/nucleo/puertos/entrada/vencer_reservas.py
       Escenarios: CU09-E01
       Depende de: ninguna
