@@ -65,8 +65,8 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptador de entrada
 
-- [ ] T-10-09 Ruta `POST /notificaciones/pagos`
-      Archivos: src/backend/adaptadores/entrada/api/rutas_notificaciones_pago.py
+- [x] T-10-09 Ruta `POST /notificaciones/pagos`
+      Archivos: src/backend/adaptadores/entrada/api/rutas_notificaciones_pago.py, src/backend/adaptadores/entrada/api/esquemas.py
       Escenarios: CU10-E01, E12, E13
       Depende de: T-10-03, T-10-05
       Responsable: Sergio Velásquez · Estimación: 0,5 h
