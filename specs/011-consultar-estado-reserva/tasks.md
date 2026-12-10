@@ -67,7 +67,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Composición
 
-- [ ] T-11-10 `crear_consultar_estado_reserva` y su entrega a la aplicación
+- [x] T-11-10 `crear_consultar_estado_reserva` y su entrega a la aplicación
       Archivos: src/backend/arranque.py
       Escenarios: CU11-E01
       Depende de: T-11-04, T-11-05, T-11-06, T-11-09

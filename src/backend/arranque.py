@@ -33,6 +33,7 @@ from adaptadores.salida.reloj.reloj_sistema import RelojSistema
 from adaptadores.salida.sia.sia_simulado import SIASimulado
 from nucleo.aplicacion.cancelar_evento import ServicioCancelarEvento
 from nucleo.aplicacion.consultar_cartelera import ServicioConsultarCartelera
+from nucleo.aplicacion.consultar_estado_reserva import ServicioConsultarEstadoReserva
 from nucleo.aplicacion.emitir_boletas import ServicioEmitirBoletas
 from nucleo.aplicacion.pagar_reserva import ServicioPagarReserva
 from nucleo.aplicacion.procesar_confirmacion_pago import ServicioProcesarConfirmacionPago
@@ -47,6 +48,11 @@ from nucleo.puertos.entrada.cancelar_evento import (
     SolicitudCancelarEvento,
 )
 from nucleo.puertos.entrada.consultar_cartelera import ConsultarCartelera, EventoEnCartelera
+from nucleo.puertos.entrada.consultar_estado_reserva import (
+    ConsultarEstadoReserva,
+    EstadoDeReserva,
+    SolicitudEstadoReserva,
+)
 from nucleo.puertos.entrada.pagar_reserva import (
     PagarReserva,
     ResultadoPagarReserva,
@@ -502,6 +508,35 @@ def crear_cancelar_evento(configuracion: Configuracion, reloj: Reloj) -> Cancela
     return CancelarEventoPorSolicitud(crear_servicio)
 
 
+class ConsultarEstadoReservaPorSolicitud(ConsultarEstadoReserva):
+    """Usa un servicio nuevo en cada llamada, por la misma razón que ReservarBoletasPorSolicitud."""
+
+    def __init__(self, crear_servicio: Callable[[], ConsultarEstadoReserva]) -> None:
+        self._crear_servicio = crear_servicio
+
+    def consultar(self, solicitud: SolicitudEstadoReserva) -> EstadoDeReserva:
+        return self._crear_servicio().consultar(solicitud)
+
+
+def crear_consultar_estado_reserva(
+    configuracion: Configuracion, reloj: Reloj
+) -> ConsultarEstadoReserva:
+    """El motor y el reloj se comparten; la unidad de trabajo y sus repositorios no."""
+    sesiones = crear_fabrica_sesiones(crear_motor(configuracion.url_base_datos))
+
+    def crear_servicio() -> ConsultarEstadoReserva:
+        unidad = UnidadDeTrabajoSQLAlchemy(sesiones)
+        return ServicioConsultarEstadoReserva(
+            unidad,
+            RepositorioEventosSQL(unidad),
+            RepositorioReservasSQL(unidad),
+            RepositorioPagosSQL(unidad),
+            reloj,
+        )
+
+    return ConsultarEstadoReservaPorSolicitud(crear_servicio)
+
+
 def crear_app() -> FastAPI:
     """Punto de arranque de la API: uvicorn arranque:crear_app --factory --app-dir src/backend."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(message)s")
@@ -523,4 +558,5 @@ def crear_app() -> FastAPI:
         procesar_confirmacion=confirmacion,
         pasarela_pago=pasarela,
         cancelar_evento=crear_cancelar_evento(configuracion, reloj),
+        consultar_estado=crear_consultar_estado_reserva(configuracion, reloj),
     )
