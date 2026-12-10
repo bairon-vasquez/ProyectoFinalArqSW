@@ -80,7 +80,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU11-E12
       Depende de: T-11-08
       Responsable: Bairon Vásquez · Estimación: 0,15 h
-- [ ] T-11-12 Pantalla `consultar-estado-reserva`: formulario, resultado y error
+- [x] T-11-12 Pantalla `consultar-estado-reserva`: formulario, resultado y error
       Archivos: src/frontend/src/app/comprador/consultar-estado-reserva/
       Escenarios: CU11-E12
       Depende de: T-11-11
