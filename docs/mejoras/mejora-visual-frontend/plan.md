@@ -1,6 +1,6 @@
 # Plan: mejora visual del frontend
 
-Estado: propuesta, pendiente de que Sergio la apruebe frente a la arquitectura. [Spec](spec.md) · [Tareas](tasks.md)
+Estado: implementada, pendiente de que Sergio la apruebe frente a la arquitectura. [Spec](spec.md) · [Tareas](tasks.md) · [Validación](validacion.md)
 
 ## Decisiones que aplican
 

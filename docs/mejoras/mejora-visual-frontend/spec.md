@@ -2,7 +2,7 @@
 # Traza: RT-06, OB-02, ADR-003
 # Mejora sin caso de uso propio: el enunciado dice que el diseño visual no se evalúa.
 # Por eso vive en docs/mejoras/ y no en specs/, que tiene una carpeta por caso de uso.
-# Estado: propuesta, pendiente de revisión.
+# Estado: implementada, pendiente de revisión.
 
 Característica: Mejora visual del frontend
   Como comprador y como organizador
@@ -13,7 +13,6 @@ Característica: Mejora visual del frontend
     Dado el frontend en ejecución
     Cuando se abre "http://localhost:4200/"
     Entonces se muestra la cartelera
-    Y hoy se muestra una página en blanco
 
   Escenario: MV-E02 Navegación en todas las pantallas
     Dado cualquier pantalla del sistema
@@ -64,6 +63,7 @@ Característica: Mejora visual del frontend
   Escenario: MV-E10 El comportamiento no cambia
     Dado el guion de la demostración
     Cuando se ejecuta con las pantallas nuevas
-    Entonces los textos de los mensajes, los nombres de los botones y las llamadas a la API son los mismos
+    Entonces los textos de los mensajes, los nombres de los botones y las solicitudes que cambian datos son los mismos
+    Y la única llamada nueva a la API es la consulta de la cartelera al abrir una reserva, para MV-E05
     Y no cambia ningún archivo de "src/backend"
     Y no se agrega ninguna dependencia en "package.json"

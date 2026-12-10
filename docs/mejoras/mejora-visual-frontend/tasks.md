@@ -1,6 +1,6 @@
 # Tareas: mejora visual del frontend
 
-Estado: propuesta. [Spec](spec.md) · [Plan](plan.md). Una tarea por commit. Total estimado: 4,5 h.
+Estado: implementadas. [Spec](spec.md) · [Plan](plan.md). Una tarea por commit. Total estimado: 4,5 h.
 
 Lo mínimo que vale la pena son las tres primeras (1,5 h).
 
@@ -44,7 +44,7 @@ Lo mínimo que vale la pena son las tres primeras (1,5 h).
       Escenarios: MV-E07
       Depende de: T-MV-03
 
-- [ ] T-MV-09 Valida la mejora visual (1 h)
+- [x] T-MV-09 Valida la mejora visual (1 h)
       Archivos: docs/mejoras/mejora-visual-frontend/validacion.md
       Escenarios: MV-E01 a MV-E10
       Depende de: T-MV-01 a T-MV-08
