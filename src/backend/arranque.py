@@ -34,6 +34,7 @@ from adaptadores.salida.sia.sia_simulado import SIASimulado
 from nucleo.aplicacion.cancelar_evento import ServicioCancelarEvento
 from nucleo.aplicacion.consultar_cartelera import ServicioConsultarCartelera
 from nucleo.aplicacion.consultar_estado_reserva import ServicioConsultarEstadoReserva
+from nucleo.aplicacion.editar_evento import ServicioEditarEvento
 from nucleo.aplicacion.emitir_boletas import ServicioEmitirBoletas
 from nucleo.aplicacion.pagar_reserva import ServicioPagarReserva
 from nucleo.aplicacion.procesar_confirmacion_pago import ServicioProcesarConfirmacionPago
@@ -53,6 +54,7 @@ from nucleo.puertos.entrada.consultar_estado_reserva import (
     EstadoDeReserva,
     SolicitudEstadoReserva,
 )
+from nucleo.puertos.entrada.editar_evento import EditarEvento, SolicitudEditarEvento
 from nucleo.puertos.entrada.pagar_reserva import (
     PagarReserva,
     ResultadoPagarReserva,
@@ -537,6 +539,27 @@ def crear_consultar_estado_reserva(
     return ConsultarEstadoReservaPorSolicitud(crear_servicio)
 
 
+class EditarEventoPorSolicitud(EditarEvento):
+    """Usa un servicio nuevo en cada llamada, por la misma razón que ReservarBoletasPorSolicitud."""
+
+    def __init__(self, crear_servicio: Callable[[], EditarEvento]) -> None:
+        self._crear_servicio = crear_servicio
+
+    def editar(self, solicitud: SolicitudEditarEvento) -> EventoRegistrado:
+        return self._crear_servicio().editar(solicitud)
+
+
+def crear_editar_evento(configuracion: Configuracion, reloj: Reloj) -> EditarEvento:
+    """El motor y el reloj se comparten; la unidad de trabajo y sus repositorios no."""
+    sesiones = crear_fabrica_sesiones(crear_motor(configuracion.url_base_datos))
+
+    def crear_servicio() -> EditarEvento:
+        unidad = UnidadDeTrabajoSQLAlchemy(sesiones)
+        return ServicioEditarEvento(unidad, RepositorioEventosSQL(unidad), reloj)
+
+    return EditarEventoPorSolicitud(crear_servicio)
+
+
 def crear_app() -> FastAPI:
     """Punto de arranque de la API: uvicorn arranque:crear_app --factory --app-dir src/backend."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(message)s")
@@ -559,4 +582,5 @@ def crear_app() -> FastAPI:
         pasarela_pago=pasarela,
         cancelar_evento=crear_cancelar_evento(configuracion, reloj),
         consultar_estado=crear_consultar_estado_reserva(configuracion, reloj),
+        editar_evento=crear_editar_evento(configuracion, reloj),
     )

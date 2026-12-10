@@ -67,7 +67,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Composición
 
-- [ ] T-02-10 `crear_editar_evento` y su entrega a la aplicación
+- [x] T-02-10 `crear_editar_evento` y su entrega a la aplicación
       Archivos: src/backend/arranque.py
       Escenarios: CU02-E01
       Depende de: T-02-04, T-02-05, T-02-09
