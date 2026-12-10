@@ -41,7 +41,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: servicio
 
-- [ ] T-11-06 `ServicioConsultarEstadoReserva`: comprueba el documento, decide el vencimiento con el Reloj y no guarda nada
+- [x] T-11-06 `ServicioConsultarEstadoReserva`: comprueba el documento, decide el vencimiento con el Reloj y no guarda nada
       Archivos: src/backend/nucleo/aplicacion/consultar_estado_reserva.py
       Escenarios: CU11-E01 a E09, E11
       Depende de: T-11-01, T-11-02, T-11-03
