@@ -36,7 +36,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo: servicios
 
-- [ ] T-02-05 `ServicioEditarEvento`
+- [x] T-02-05 `ServicioEditarEvento`
       Archivos: src/backend/nucleo/aplicacion/editar_evento.py
       Escenarios: CU02-E01 a E06, E08
       Depende de: T-02-01, T-02-02, T-02-03
