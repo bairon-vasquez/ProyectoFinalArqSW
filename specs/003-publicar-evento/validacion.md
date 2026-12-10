@@ -8,6 +8,8 @@ Spec: [spec.md](spec.md). Formato según la sección 7 de [estandares.md](../../
 
 **Revalidación posterior (2026-12-04, `7befefc`):** CU03-E04 ahora **cumple** y O-03 está resuelta; CU03-E06 sigue no validado. Ver [Revalidación](#revalidación-de-cu03-e04-y-de-o-03-2026-12-04-7befefc).
 
+**Estado actual (09/12/2026):** los 10 escenarios cumplen. CU03-E06 se validó cuando se integró CU-04. Ver [Revalidación de CU03-E06](#revalidación-de-cu03-e06-con-cu-04-integrado-2026-12-09-3669368-t-03-06).
+
 ## Entorno y arranque
 
 - Windows 11, Python 3.12.5 en un entorno nuevo instalado desde `requirements.txt` (FastAPI 0.165.1, uvicorn 0.55.0, SQLAlchemy 2.1.9, Alembic 1.20.1, psycopg 3.3.9, Pydantic 2.14.4, opentelemetry-api 1.46.1), Node 24.22.1 y npm 12.2.1.
@@ -322,7 +324,7 @@ Salida de un script temporal, fuera del repositorio. `SQL:` muestra cada sentenc
 
 ## Revalidación de CU03-E06 con CU-04 integrado (2026-12-09, `3669368`, T-03-06)
 
-Ejecutó: Mariana García · Revisa: Bairon Vásquez · Estado: pendiente de revisión.
+Ejecutó: Mariana García · Revisa: Bairon Vásquez · Estado: revisada por Bairon Vásquez, 09/12/2026. En la revisión se repitió el escenario sobre `65f8841` con las dos pasarelas, con el mismo resultado.
 
 CU-04 ya existe, así que el evento cancelado lo produce el sistema y no una actualización con SQL. Los resultados anteriores no se modifican.
 
