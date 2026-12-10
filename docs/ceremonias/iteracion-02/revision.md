@@ -1,14 +1,14 @@
 # Acta de revisión de la iteración 2
 
-Registra: Mariana García (planeación y calidad) · Equipo LasPalomas · Iteración 2, del 05/12 al 11/12/2026 (versión v1.0) · Estado: **borrador**, falta la presentación de la demostración.
+Registra: Mariana García (planeación y calidad) · Equipo LasPalomas · Iteración 2, del 05/12 al 11/12/2026 (versión v1.0) · Estado: **pendiente de aprobación** del equipo.
 
 Fuentes: la [planeación](planeacion.md), la [retrospectiva](retrospectiva.md), los `validacion.md` de [specs/](../../../specs/), el [guion de la demostración](../../demo.md), y `main` y los issues consultados el 09/12/2026, con `main` en `65f8841`.
 
 ## 1. Datos de la reunión
 
-- **Fecha:** pendiente.
-- **Asistentes:** pendiente.
-- **Versión revisada:** pendiente.
+- **Fecha:** 09/12/2026, hacia las 10:00 p. m.
+- **Asistentes:** Sergio Velásquez y Mariana García.
+- **Versión revisada:** `main` en `65f8841`, antes de la etiqueta v1.0.
 
 ## 2. Qué se entregó
 
@@ -59,7 +59,14 @@ Cerca de 66 h reales del equipo frente a 60 h estimadas. El detalle está en la 
 
 ### 4.2. Demostración
 
-Pendiente.
+Se siguió el [guion](../../demo.md) en una copia limpia del repositorio, con una base de datos temporal. Muestra el objetivo OB-03: cambiar de proveedor sin tocar el código.
+
+| Paso | Resultado |
+|---|---|
+| Comprar con `PASARELA_PAGO=simulada_a` | Pagos aprobados, con referencia `A-` |
+| Cambiar en el `.env` a `simulada_b` y `MENSAJERIA=archivo`, y reiniciar el backend | Pago aprobado, con referencia `B-` |
+| Revisar la notificación | Los códigos QR de las 2 boletas quedaron en `notificaciones/adjuntos/` |
+| Comprobar el código con `git status` | Sin cambios |
 
 ## 5. Qué quedó abierto
 
@@ -74,4 +81,4 @@ Deuda técnica vigente ([arquitectura](../../arquitectura.md#9-riesgos-y-deuda-t
 
 ## 6. Comentarios de la revisión
 
-Pendiente.
+No se anotaron comentarios durante la reunión.
