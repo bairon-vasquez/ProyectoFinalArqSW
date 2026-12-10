@@ -61,6 +61,11 @@ class RepositorioEventos(ABC):
         """Guarda el nuevo estado del evento, por ejemplo PUBLICADO (CU-03)."""
 
     @abstractmethod
+    def reemplazar(self, evento: Evento) -> Evento:
+        """Guarda los datos del evento y reemplaza sus localidades; lo devuelve con los
+        identificadores nuevos (CU-02)."""
+
+    @abstractmethod
     def listar_borradores(self) -> list[Evento]:
         """Eventos en estado BORRADOR, con sus localidades (CU-03, P-01)."""
 

@@ -20,7 +20,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU02-E01, E02
       Depende de: ninguna
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-02-03 `RepositorioEventos.reemplazar(evento)`
+- [x] T-02-03 `RepositorioEventos.reemplazar(evento)`
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU02-E01, E02
       Depende de: ninguna
