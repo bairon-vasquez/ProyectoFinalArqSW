@@ -10,7 +10,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo
 
-- [ ] T-11-01 Puerto de entrada `ConsultarEstadoReserva` con sus DTO
+- [x] T-11-01 Puerto de entrada `ConsultarEstadoReserva` con sus DTO
       Archivos: src/backend/nucleo/puertos/entrada/consultar_estado_reserva.py
       Escenarios: CU11-E01, E02, E10
       Depende de: ninguna
