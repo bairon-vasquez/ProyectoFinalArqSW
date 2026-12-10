@@ -308,7 +308,10 @@ p[role='status'] {
 
 /* Teclado */
 
-:focus-visible {
+/* En fecha y hora el foco puede estar en el botón interno del campo, por eso :focus-within. */
+:focus-visible,
+input[type='date']:focus-within,
+input[type='time']:focus-within {
   outline: 3px solid #d97706;
   outline-offset: 2px;
 }
