@@ -81,6 +81,14 @@ export class EventosApi {
       .pipe(this.olvidarSiRechaza());
   }
 
+  editar(eventoId: number, solicitud: SolicitudEvento): Observable<EventoRegistrado> {
+    return this.http
+      .put<EventoRegistrado>(`${environment.urlApi}/eventos/${eventoId}`, solicitud, {
+        headers: this.cabeceras(),
+      })
+      .pipe(this.olvidarSiRechaza());
+  }
+
   listarBorradores(): Observable<EventoPublicado[]> {
     return this.http
       .get<EventoPublicado[]>(`${environment.urlApi}/eventos`, {

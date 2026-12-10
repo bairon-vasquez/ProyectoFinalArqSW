@@ -75,7 +75,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Frontend
 
-- [ ] T-02-11 Cliente de la API: editar, con la clave
+- [x] T-02-11 Cliente de la API: editar, con la clave
       Archivos: src/frontend/src/app/api/eventos-api.ts
       Escenarios: CU02-E10
       Depende de: T-02-08
