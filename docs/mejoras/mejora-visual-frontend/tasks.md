@@ -14,7 +14,7 @@ Lo mínimo que vale la pena son las tres primeras (1,5 h).
       Escenarios: MV-E02
       Depende de: ninguna
 
-- [ ] T-MV-03 Agrega los estilos globales (1 h)
+- [x] T-MV-03 Agrega los estilos globales (1 h)
       Archivos: src/frontend/src/styles.css
       Escenarios: MV-E02, MV-E07, MV-E08, MV-E09
       Depende de: T-MV-02
