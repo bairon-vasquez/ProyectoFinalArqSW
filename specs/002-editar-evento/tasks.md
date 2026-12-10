@@ -90,7 +90,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU02-E10
       Depende de: T-02-12
       Responsable: Bairon Vásquez · Estimación: 0,1 h
-- [ ] T-02-14 Enlace "Editar" en la lista de borradores
+- [x] T-02-14 Enlace "Editar" en la lista de borradores
       Archivos: src/frontend/src/app/admin/publicar-evento/
       Escenarios: CU02-E10
       Depende de: T-02-13

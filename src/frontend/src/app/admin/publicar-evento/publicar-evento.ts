@@ -1,6 +1,7 @@
 import { CurrencyPipe, DatePipe, registerLocaleData } from '@angular/common';
 import localeEsCo from '@angular/common/locales/es-CO';
 import { Component, effect, inject, signal, untracked } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { ClaveAdministracion } from '../../api/clave-administracion';
 import { mensajeDeError } from '../../api/error-api';
@@ -14,7 +15,7 @@ registerLocaleData(localeEsCo);
  */
 @Component({
   selector: 'app-publicar-evento',
-  imports: [CurrencyPipe, DatePipe],
+  imports: [CurrencyPipe, DatePipe, RouterLink],
   templateUrl: './publicar-evento.html',
 })
 export class PublicarEvento {
