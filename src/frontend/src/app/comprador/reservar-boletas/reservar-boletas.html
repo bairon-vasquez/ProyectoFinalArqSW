@@ -1,15 +1,24 @@
 <main>
-  <h1>Reservar boletas, localidad {{ localidadId || '' }}</h1>
+  @if (nombres(); as nombre) {
+    <h1>Reservar boletas: {{ nombre.evento }}</h1>
+    <p>Localidad {{ nombre.localidad }}</p>
+  } @else {
+    <h1>Reservar boletas, localidad {{ localidadId || '' }}</h1>
+  }
 
   @if (reserva(); as creada) {
     <section role="status">
-      <p>Reserva {{ creada.reserva_id }} creada.</p>
+      <p class="destacado">Reserva {{ creada.reserva_id }} creada.</p>
+      <p>
+        Guarde este número: con él y su documento puede revisarla en
+        <a routerLink="/comprador/estado">Consultar mi reserva</a>.
+      </p>
       @if (creada.aviso_tarifa_general) {
-        <p>No se pudo verificar su tipo de público: se aplicó la tarifa general.</p>
+        <p class="aviso">No se pudo verificar su tipo de público: se aplicó la tarifa general.</p>
       }
       <dl>
         <dt>Localidad</dt>
-        <dd>{{ creada.localidad_id }}</dd>
+        <dd>{{ nombres()?.localidad ?? creada.localidad_id }}</dd>
         <dt>Cantidad</dt>
         <dd>{{ creada.cantidad }}</dd>
         <dt>Precio unitario</dt>

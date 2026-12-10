@@ -21,25 +21,37 @@
       @switch (pago.estado) {
         @case ('aprobado') {
           @if (pago.motivo) {
-            <p>No se pudo confirmar tu reserva ni reembolsar el pago. Contacta a la pasarela.</p>
-            <p>Referencia: {{ pago.referencia }}</p>
+            <div class="resultado resultado--sin-confirmar">
+              <p>No se pudo confirmar tu reserva ni reembolsar el pago. Contacta a la pasarela.</p>
+              <p>Referencia: {{ pago.referencia }}</p>
+            </div>
           } @else {
-            <p>Pago aprobado. Referencia: {{ pago.referencia }}</p>
+            <div class="resultado resultado--aprobado">
+              <p>Pago aprobado. Referencia: {{ pago.referencia }}</p>
+            </div>
           }
         }
         @case ('reembolsado') {
-          <p>Tu pago se reembolsó: {{ pago.motivo }}</p>
-          <p>Referencia: {{ pago.referencia }}</p>
+          <div class="resultado resultado--reembolsado">
+            <p>Tu pago se reembolsó: {{ pago.motivo }}</p>
+            <p>Referencia: {{ pago.referencia }}</p>
+          </div>
         }
         @case ('rechazado') {
-          <p>Pago rechazado: {{ pago.motivo }}</p>
-          <p>Puede intentar de nuevo dentro del plazo de la reserva.</p>
+          <div class="resultado resultado--rechazado">
+            <p>Pago rechazado: {{ pago.motivo }}</p>
+            <p>Puede intentar de nuevo dentro del plazo de la reserva.</p>
+          </div>
         }
         @case ('pendiente') {
-          <p>Pago pendiente: espere la respuesta de la pasarela antes de pagar de nuevo.</p>
+          <div class="resultado resultado--pendiente">
+            <p>Pago pendiente: espere la respuesta de la pasarela antes de pagar de nuevo.</p>
+          </div>
         }
         @default {
-          <p>Estado del pago: {{ pago.estado }}</p>
+          <div class="resultado resultado--pendiente">
+            <p>Estado del pago: {{ pago.estado }}</p>
+          </div>
         }
       }
     }

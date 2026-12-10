@@ -31,7 +31,9 @@
                   {{ localidad.precio | currency: 'COP' : 'symbol-narrow' : '1.0-0' : 'es-CO' }}
                 </td>
                 <td>{{ localidad.cupo_disponible }}</td>
-                <td><a [routerLink]="['/comprador/reservar', localidad.id]">Reservar</a></td>
+                <td>
+                  <a class="boton" [routerLink]="['/comprador/reservar', localidad.id]">Reservar</a>
+                </td>
               </tr>
             }
           </tbody>

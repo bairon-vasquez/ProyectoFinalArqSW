@@ -2,8 +2,9 @@ import { CurrencyPipe, DatePipe, registerLocaleData } from '@angular/common';
 import localeEsCo from '@angular/common/locales/es-CO';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
+import { CarteleraApi } from '../../api/cartelera-api';
 import { mensajeDeError } from '../../api/error-api';
 import { ReservaCreada, ReservasApi } from '../../api/reservas-api';
 import { ResumenReserva } from '../pagar-reserva/resumen-reserva';
@@ -16,7 +17,7 @@ registerLocaleData(localeEsCo);
  */
 @Component({
   selector: 'app-reservar-boletas',
-  imports: [CurrencyPipe, DatePipe, ReactiveFormsModule],
+  imports: [CurrencyPipe, DatePipe, ReactiveFormsModule, RouterLink],
   templateUrl: './reservar-boletas.html',
 })
 export class ReservarBoletas {
@@ -34,9 +35,15 @@ export class ReservarBoletas {
     celular: this.formularios.nonNullable.control(''),
   });
 
+  /** Nombres para mostrar; null mientras no llegan o si la cartelera no trae la localidad. */
+  protected readonly nombres = signal<{ evento: string; localidad: string } | null>(null);
   protected readonly enviando = signal(false);
   protected readonly reserva = signal<ReservaCreada | null>(null);
   protected readonly error = signal<string | null>(null);
+
+  constructor() {
+    this.buscarNombres(inject(CarteleraApi));
+  }
 
   protected reservar(): void {
     this.enviando.set(true);
@@ -51,6 +58,21 @@ export class ReservarBoletas {
         this.error.set(mensajeDeError(error));
         this.enviando.set(false);
       },
+    });
+  }
+
+  /** Si la cartelera falla, la pantalla sigue sirviendo con el número de la localidad. */
+  private buscarNombres(carteleraApi: CarteleraApi): void {
+    carteleraApi.consultar().subscribe({
+      next: (eventos) => {
+        for (const evento of eventos) {
+          const localidad = evento.localidades.find(({ id }) => id === this.localidadId);
+          if (localidad) {
+            this.nombres.set({ evento: evento.nombre, localidad: localidad.nombre });
+          }
+        }
+      },
+      error: () => this.nombres.set(null),
     });
   }
 
