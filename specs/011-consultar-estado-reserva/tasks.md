@@ -1,6 +1,6 @@
 # Tareas CU-11: Consultar el estado de la reserva y del pago
 
-Autor: Bairon Vásquez · Revisa: Sergio Velásquez · Estado: borrador para revisión · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md)
+Autor: Bairon Vásquez · Revisa: Sergio Velásquez · Estado: aprobadas en [#276](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/276) por Sergio Velásquez, 09/12/2026 · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md)
 
 Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola clase o archivo (un componente de Angular cuenta como uno) y termina en un commit con su ID.
 

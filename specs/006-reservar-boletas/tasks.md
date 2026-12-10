@@ -1,6 +1,6 @@
 # Tareas CU-06: Reservar boletas
 
-Autor: Sergio Velásquez · Revisa: Mariana García ([roles.md](../../docs/equipo/roles.md)) · Estado: borrador para revisión · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md) desde el 04/12/2026
+Autor: Sergio Velásquez · Revisa: Mariana García ([roles.md](../../docs/equipo/roles.md)) · Estado: aprobadas en [#167](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/167) por Bairon Vásquez, 04/12/2026 · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md) desde el 04/12/2026
 
 Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola clase o archivo, es un sub-issue de máximo 4 h y termina en un commit con su ID (`T-06-NN`; `CC` es el número del caso de uso). Orden: de adentro hacia afuera. Estimaciones: propuesta del autor, que Mariana ajusta en la capacidad.
 

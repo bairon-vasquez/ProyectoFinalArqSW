@@ -1,6 +1,6 @@
 # Issues del backlog
 
-Autora: Mariana García (gerente de planeación; tarea M5) · Equipo LasPalomas · Fecha: 27/11/2026 · Estado: borrador.
+Autora: Mariana García (gerente de planeación; tarea M5) · Equipo LasPalomas · Fecha: 27/11/2026 · Estado: histórico. Los issues ya se crearon en GitHub y su estado se sigue en el tablero.
 
 Fuente: [drivers](../drivers.md) (catálogo, matriz y orden del backlog, secciones 1 a 5) y [priorización](../priorizacion.md). Los ID (CU, RN, OB, RT, S, PA, EAC) son los de [visión](../vision.md) y [drivers](../drivers.md). Este documento es el texto de cada issue; **aún no se crearon en GitHub**.
 

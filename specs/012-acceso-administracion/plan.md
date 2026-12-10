@@ -1,6 +1,6 @@
 # Plan: 012 Acceder a la parte de administración
 
-Autora: Mariana García · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 08/12/2026 · Estado: borrador para revisión · Iteración 2 · Issue #33
+Autora: Mariana García · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 08/12/2026 · Estado: aprobado en [#232](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/232) por Sergio Velásquez, 08/12/2026 · Iteración 2 · Issue #33
 
 Formato de [prompts/2-planear.md](../../prompts/2-planear.md). Spec: [spec.md](spec.md). Los detalles marcados como *propuesta* no los fija la spec ni un ADR: se confirman en la revisión.
 

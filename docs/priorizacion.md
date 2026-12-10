@@ -1,6 +1,6 @@
 # Priorización del backlog
 
-Responsable: Bairon Vásquez (líder) · Equipo LasPalomas · 27/11/2026 · Estado: propuesta, con la capacidad fijada en 9,6 h por iteración
+Responsable: Bairon Vásquez (líder) · Equipo LasPalomas · 27/11/2026 · Estado: histórico, escrito con una capacidad de 9,6 h por iteración. La capacidad y la selección vigentes están en la [planeación de la iteración 2](ceremonias/iteracion-02/planeacion.md)
 
 Sergio Velásquez propuso la matriz y el orden del backlog en los [drivers](drivers.md) (sección 5). Este documento no los reemplaza: recoge las decisiones del líder sobre ellos. Los identificadores son los de la [visión](vision.md) y los drivers.
 

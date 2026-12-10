@@ -1,6 +1,6 @@
 # Tareas CU-01: Registrar evento en borrador con sus localidades
 
-Autora: Mariana García · Revisa: Bairon Vásquez · Estado: borrador para revisión
+Autora: Mariana García · Revisa: Bairon Vásquez · Estado: aprobadas en [#178](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/178) por Sergio Velásquez, 04/12/2026
 
 Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea es un sub-issue de máximo 4 horas y termina en un commit con su ID.
 

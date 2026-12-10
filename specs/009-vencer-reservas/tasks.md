@@ -1,6 +1,6 @@
 # Tareas CU-09: Vencer reservas sin pago confirmado
 
-Autor: Sergio Velásquez · Estado: borrador para revisión · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md)
+Autor: Sergio Velásquez · Estado: aprobadas en [#267](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/267) por Mariana García, 09/12/2026 · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md)
 
 Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Una tarea por commit, de adentro hacia afuera. `T-09-03` y `T-09-04` se integran en el mismo pull request, porque los métodos abstractos nuevos exigen su implementación.
 

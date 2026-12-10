@@ -1,6 +1,6 @@
 # Spec CU-12: Acceder a la parte de administración
 
-Autora: Mariana García · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 08/12/2026 · Estado: borrador para revisión · Iteración 2 · Issue #33
+Autora: Mariana García · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 08/12/2026 · Estado: aprobada en [#194](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/194) por Bairon Vásquez, 08/12/2026 · Iteración 2 · Issue #33
 
 Formato de [prompts/1-especificar.md](../../prompts/1-especificar.md) ([estandares.md](../../docs/equipo/estandares.md), sección 8). Los escenarios tienen ID `CU12-Enn`. Ningún EAC de `drivers.md` traza a CU-12.
 

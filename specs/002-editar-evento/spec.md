@@ -1,6 +1,6 @@
 # Spec CU-02: Editar evento en borrador
 
-Autor: Bairon Vásquez · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 09/12/2026 · Estado: borrador para revisión · Iteración 2 · Issue #35
+Autor: Bairon Vásquez · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 09/12/2026 · Estado: aprobada en [#276](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/276) por Sergio Velásquez, 09/12/2026 · Iteración 2 · Issue #35
 
 Formato de [prompts/1-especificar.md](../../prompts/1-especificar.md). Los escenarios tienen ID `CU02-Enn`.
 

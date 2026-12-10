@@ -1,6 +1,6 @@
 # Spec CU-04: Cancelar evento
 
-Autora: Mariana García · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 08/12/2026 · Estado: borrador para revisión · Iteración 2 · Issue #32
+Autora: Mariana García · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 08/12/2026 · Estado: aprobada en [#195](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/195) por Bairon Vásquez, 08/12/2026 · Iteración 2 · Issue #32
 
 Formato de [prompts/1-especificar.md](../../prompts/1-especificar.md) ([estandares.md](../../docs/equipo/estandares.md), sección 8). Los escenarios tienen ID `CU04-Enn`.
 

@@ -1,6 +1,6 @@
 # Spec CU-05: Consultar cartelera
 
-Autor: Bairon Vásquez · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 27/11/2026, formato de la plantilla el 04/12/2026 · Estado: borrador para revisión · Iteración 1
+Autor: Bairon Vásquez · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 27/11/2026, formato de la plantilla el 04/12/2026 · Estado: aprobada en [#101](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/101) por Sergio Velásquez, 04/12/2026 · Iteración 1
 
 Formato de [prompts/1-especificar.md](../../prompts/1-especificar.md) ([estandares.md](../../docs/equipo/estandares.md), sección 8). Los escenarios conservan sus ID `CU05-Enn`, que son los criterios de aceptación del issue de CU-05 y las filas de [validacion.md](validacion.md).
 
