@@ -31,6 +31,7 @@ from adaptadores.salida.qr.generador_qr_imagen import GeneradorQRImagen
 from adaptadores.salida.reloj.reloj_controlable import RelojControlable
 from adaptadores.salida.reloj.reloj_sistema import RelojSistema
 from adaptadores.salida.sia.sia_simulado import SIASimulado
+from nucleo.aplicacion.cancelar_evento import ServicioCancelarEvento
 from nucleo.aplicacion.consultar_cartelera import ServicioConsultarCartelera
 from nucleo.aplicacion.emitir_boletas import ServicioEmitirBoletas
 from nucleo.aplicacion.pagar_reserva import ServicioPagarReserva
@@ -40,6 +41,11 @@ from nucleo.aplicacion.registrar_evento import ServicioRegistrarEvento
 from nucleo.aplicacion.reservar_boletas import ServicioReservarBoletas
 from nucleo.aplicacion.vencer_reservas import ServicioVencerReservas
 from nucleo.dominio.pago import ResultadoPago
+from nucleo.puertos.entrada.cancelar_evento import (
+    CancelarEvento,
+    ResumenCancelacion,
+    SolicitudCancelarEvento,
+)
 from nucleo.puertos.entrada.consultar_cartelera import ConsultarCartelera, EventoEnCartelera
 from nucleo.puertos.entrada.pagar_reserva import (
     PagarReserva,
@@ -460,6 +466,42 @@ def crear_vencer_reservas(configuracion: Configuracion, reloj: Reloj) -> VencerR
     return VencerReservasPorCiclo(crear_servicio)
 
 
+class CancelarEventoPorSolicitud(CancelarEvento):
+    """Usa un servicio nuevo en cada llamada, por la misma razón que ReservarBoletasPorSolicitud."""
+
+    def __init__(self, crear_servicio: Callable[[], CancelarEvento]) -> None:
+        self._crear_servicio = crear_servicio
+
+    def cancelar(self, solicitud: SolicitudCancelarEvento) -> ResumenCancelacion:
+        return self._crear_servicio().cancelar(solicitud)
+
+    def listar_publicados(self) -> tuple[EventoPublicado, ...]:
+        return self._crear_servicio().listar_publicados()
+
+
+def crear_cancelar_evento(configuracion: Configuracion, reloj: Reloj) -> CancelarEvento:
+    """El motor, la pasarela, el reloj y la mensajería se comparten; la unidad de trabajo y sus
+    repositorios no."""
+    sesiones = crear_fabrica_sesiones(crear_motor(configuracion.url_base_datos))
+    pasarela = crear_pasarela_pago(configuracion)
+    mensajeria = crear_servicio_mensajeria(configuracion)
+
+    def crear_servicio() -> CancelarEvento:
+        unidad = UnidadDeTrabajoSQLAlchemy(sesiones)
+        return ServicioCancelarEvento(
+            unidad,
+            RepositorioEventosSQL(unidad),
+            RepositorioCompradoresSQL(unidad),
+            RepositorioReservasSQL(unidad),
+            RepositorioPagosSQL(unidad),
+            pasarela,
+            mensajeria,
+            reloj,
+        )
+
+    return CancelarEventoPorSolicitud(crear_servicio)
+
+
 def crear_app() -> FastAPI:
     """Punto de arranque de la API: uvicorn arranque:crear_app --factory --app-dir src/backend."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(message)s")
@@ -480,4 +522,5 @@ def crear_app() -> FastAPI:
         clave_administracion=configuracion.clave_administracion,
         procesar_confirmacion=confirmacion,
         pasarela_pago=pasarela,
+        cancelar_evento=crear_cancelar_evento(configuracion, reloj),
     )

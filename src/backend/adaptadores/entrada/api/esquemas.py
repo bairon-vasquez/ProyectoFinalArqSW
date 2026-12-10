@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from nucleo.dominio.evento import EstadoEvento
 from nucleo.dominio.pago import EstadoPago
+from nucleo.puertos.entrada.cancelar_evento import ResumenCancelacion
 from nucleo.puertos.entrada.consultar_cartelera import EventoEnCartelera
 from nucleo.puertos.entrada.pagar_reserva import ResultadoPagarReserva, SolicitudPagarReserva
 from nucleo.puertos.entrada.procesar_confirmacion_pago import ResultadoConfirmacion
@@ -143,7 +144,8 @@ class EsquemaEventoRegistrado(BaseModel):
 
 
 class EsquemaEventoPublicado(BaseModel):
-    """El evento publicado, y también cada elemento de la lista de borradores."""
+    """El evento publicado, y también cada elemento de las listas de borradores (CU-03) y de
+    publicados (CU-04)."""
 
     id: int
     nombre: str
@@ -197,3 +199,29 @@ class EsquemaResultadoConfirmacion(BaseModel):
     @classmethod
     def desde_dto(cls, resultado: ResultadoConfirmacion) -> Self:
         return cls.model_validate(asdict(resultado))
+
+
+# --- CU-04 Cancelar evento ---
+
+
+class EsquemaReembolso(BaseModel):
+    documento: str
+    monto: int
+    referencia: str
+
+
+class EsquemaResumenCancelacion(BaseModel):
+    """Lo que ve el organizador al terminar. Los reembolsos y avisos fallidos hay que atenderlos
+    a mano; avisos_fallidos trae el documento de cada comprador sin avisar."""
+
+    evento_id: int
+    nombre: str
+    estado: EstadoEvento
+    reservas_anuladas: int
+    reembolsos_hechos: list[EsquemaReembolso]
+    reembolsos_fallidos: list[EsquemaReembolso]
+    avisos_fallidos: list[str]
+
+    @classmethod
+    def desde_dto(cls, resumen: ResumenCancelacion) -> Self:
+        return cls.model_validate(asdict(resumen))
