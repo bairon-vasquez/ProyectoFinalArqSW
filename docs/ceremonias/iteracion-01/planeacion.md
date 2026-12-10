@@ -1,6 +1,6 @@
 # Acta de planeación de la iteración 1
 
-Registra: Bairon Vásquez (líder) · Equipo LasPalomas · Estado: **borrador**. Los datos de la reunión que no estaban definidos están marcados y las decisiones están como propuesta hasta que el equipo las apruebe.
+Registra: Bairon Vásquez (líder) · Equipo LasPalomas · Estado: **histórico**. Se conserva como se escribió al planear la iteración 1: lo que dice "propuesta" o "pendiente" no se actualizó aquí. Lo que pasó está en la [retrospectiva](retrospectiva.md) y el [acta de revisión](revision.md).
 
 Fuentes: [priorización](../../priorizacion.md), [backlog](../../equipo/backlog-issues.md) y los `tasks.md` de los cinco casos de uso de la iteración 1 (CU-01, CU-03, CU-05, CU-06 y CU-07, en [specs/](../../../specs/)).
 

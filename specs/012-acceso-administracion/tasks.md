@@ -1,6 +1,6 @@
 # Tareas CU-12: Acceder a la parte de administración
 
-Autora: Mariana García · Revisa: Sergio Velásquez · Estado: borrador para revisión · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md)
+Autora: Mariana García · Revisa: Sergio Velásquez · Estado: aprobadas en [#235](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/235) por Bairon Vásquez, 08/12/2026 · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md)
 
 Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola clase o archivo (un componente de Angular cuenta como uno) y termina en un commit con su ID. Orden: de adentro hacia afuera. El núcleo no cambia, así que no tiene tareas.
 

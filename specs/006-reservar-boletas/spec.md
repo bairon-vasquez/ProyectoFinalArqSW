@@ -1,6 +1,6 @@
 # Spec CU-06: Reservar boletas
 
-Autor: Sergio Velásquez · Revisa: Mariana García · Equipo LasPalomas · Fecha: 27/11/2026, formato de la plantilla el 04/12/2026 · Estado: borrador para revisión · Iteración 1
+Autor: Sergio Velásquez · Revisa: Mariana García · Equipo LasPalomas · Fecha: 27/11/2026, formato de la plantilla el 04/12/2026 · Estado: aprobada en [#84](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/84) por Mariana García, 04/12/2026 · Iteración 1
 
 Formato de [prompts/1-especificar.md](../../prompts/1-especificar.md) ([estandares.md](../../docs/equipo/estandares.md), sección 8). Los escenarios conservan sus ID `CU06-Enn`, que son los criterios de aceptación del issue de CU-06 y las filas de [validacion.md](validacion.md).
 

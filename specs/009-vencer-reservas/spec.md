@@ -1,6 +1,6 @@
 # Spec CU-09: Vencer reservas sin pago confirmado
 
-Autor: Sergio Velásquez · Equipo LasPalomas · Fecha: 08/12/2026 · Estado: borrador para revisión · Iteración 2 · Issue #30
+Autor: Sergio Velásquez · Equipo LasPalomas · Fecha: 08/12/2026 · Estado: aprobada en [#234](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/234) por Mariana García, 08/12/2026 · Iteración 2 · Issue #30
 
 Formato de [prompts/1-especificar.md](../../prompts/1-especificar.md) ([estandares.md](../../docs/equipo/estandares.md), sección 8). Los escenarios tienen ID `CU09-Enn`.
 

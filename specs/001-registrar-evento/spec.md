@@ -1,6 +1,6 @@
 # Spec CU-01: Registrar evento en borrador con sus localidades
 
-Autora: Mariana García · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 27/11/2026 · Estado: borrador para revisión · Iteración 1
+Autora: Mariana García · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 27/11/2026 · Estado: aprobada en [#15](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/15) por Bairon Vásquez y Sergio Velásquez, 02/12/2026 · Iteración 1
 
 Fuentes: [drivers.md](../../docs/drivers.md) (CU-01, RN-01, RN-02), [vista lógica](../../docs/vistas/01-logica.md), [ADR-006](../../docs/adr/ADR-006-persistencia.md) y [vision.md](../../docs/vision.md) (S-03, S-08, S-13, S-14). Los ID (RN, S, EAC, OB) son los de esos documentos. Los escenarios de esta spec tienen ID propio `CU01-Enn` y son los criterios de aceptación del issue de CU-01. Ningún EAC de `drivers.md` traza a CU-01: sus escenarios se apoyan en las reglas de negocio.
 

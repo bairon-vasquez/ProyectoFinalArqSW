@@ -1,6 +1,6 @@
 # Plan: 004 Cancelar evento
 
-Autora: Mariana García · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 08/12/2026 · Estado: borrador para revisión · Iteración 2 · Issue #32
+Autora: Mariana García · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 08/12/2026 · Estado: aprobado en [#244](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/244) por Sergio Velásquez, 08/12/2026 · Iteración 2 · Issue #32
 
 Formato de [prompts/2-planear.md](../../prompts/2-planear.md). Spec: [spec.md](spec.md). Lo marcado *propuesta* no lo fija la spec ni un ADR: se aprueba con este plan.
 

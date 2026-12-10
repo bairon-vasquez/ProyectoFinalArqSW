@@ -1,6 +1,6 @@
 # Tareas CU-04: Cancelar evento
 
-Autora: Mariana García · Revisa: Sergio Velásquez · Estado: borrador para revisión · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md)
+Autora: Mariana García · Revisa: Sergio Velásquez · Estado: aprobadas en [#272](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/272) por Bairon Vásquez, 09/12/2026 · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md)
 
 Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola clase o archivo (un componente de Angular cuenta como uno; T-04-15 incluye la spec de CU-07 que cambia con ella) y termina en un commit con su ID. Orden: de adentro hacia afuera.
 

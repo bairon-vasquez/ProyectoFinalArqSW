@@ -1,6 +1,6 @@
 # Spec CU-10: Procesar la confirmación de la pasarela
 
-Autor: Sergio Velásquez · Revisa: Mariana García · Equipo LasPalomas · Fecha: 08/12/2026 · Estado: borrador para revisión · Iteración 2 · Issue #31
+Autor: Sergio Velásquez · Revisa: Mariana García · Equipo LasPalomas · Fecha: 08/12/2026 · Estado: aprobada en [#253](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/253) por Bairon Vásquez y Mariana García, 09/12/2026 · Iteración 2 · Issue #31
 
 Formato de [prompts/1-especificar.md](../../prompts/1-especificar.md) ([estandares.md](../../docs/equipo/estandares.md), sección 8). Los escenarios tienen ID `CU10-Enn`.
 

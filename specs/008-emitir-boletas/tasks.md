@@ -1,6 +1,6 @@
 # Tareas CU-08: Emitir y enviar boletas con QR
 
-Autor: Bairon Vásquez · Revisa: Sergio Velásquez · Estado: borrador para revisión · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md)
+Autor: Bairon Vásquez · Revisa: Sergio Velásquez · Estado: aprobadas en [#251](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/251) por Mariana García, 08/12/2026 · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md)
 
 **Numeración:** las tareas de CU-08 van de `T-08-02` en adelante, porque `T-08-01` es la verificación automática de la regla de dependencia (#79).
 

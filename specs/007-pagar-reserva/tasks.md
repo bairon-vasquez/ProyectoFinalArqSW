@@ -1,6 +1,6 @@
 # Tareas CU-07: Pagar reserva
 
-Autor: Bairon Vásquez · Revisa: Sergio Velásquez · Estado: borrador para revisión · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md) desde el 04/12/2026
+Autor: Bairon Vásquez · Revisa: Sergio Velásquez · Estado: aprobadas en [#169](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/169) por Sergio Velásquez, 04/12/2026 · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md) desde el 04/12/2026
 
 Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola clase o archivo, es un sub-issue de máximo 4 h y termina en un commit con su ID (`T-07-NN`; `CC` es el número del caso de uso). Orden: de adentro hacia afuera. Estimaciones: propuesta del autor, que Mariana ajusta en la capacidad.
 

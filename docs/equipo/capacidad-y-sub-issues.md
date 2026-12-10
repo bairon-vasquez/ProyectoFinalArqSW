@@ -1,6 +1,6 @@
 # Capacidad y sub-issues de la iteración 1
 
-Autora: Mariana García (gerente de planeación; tarea M8) · Equipo LasPalomas · Fecha: 27/11/2026 · Actualizado el 04/12/2026 (E-06) · Estado: borrador para revisión
+Autora: Mariana García (gerente de planeación; tarea M8) · Equipo LasPalomas · Fecha: 27/11/2026 · Actualizado el 04/12/2026 (E-06) · Estado: histórico, corresponde a la iteración 1. La capacidad vigente está en la [planeación de la iteración 2](../ceremonias/iteracion-02/planeacion.md)
 
 Fuentes: los `tasks.md` de [CU-01](../../specs/001-registrar-evento/tasks.md), [CU-03](../../specs/003-publicar-evento/tasks.md), [CU-05](../../specs/005-consultar-cartelera/tasks.md), [CU-06](../../specs/006-reservar-boletas/tasks.md) y [CU-07](../../specs/007-pagar-reserva/tasks.md); el tablero del proyecto; [drivers](../drivers.md) (sección 5.4) y [priorización](../priorizacion.md) (DP-01, DP-04, DP-07). Las horas son las estimaciones ajustadas que tiene el tablero (consultado el 04/12/2026).
 

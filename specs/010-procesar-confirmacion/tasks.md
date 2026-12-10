@@ -1,6 +1,6 @@
 # Tareas CU-10: Procesar la confirmación de la pasarela
 
-Autor: Sergio Velásquez · Revisa: Mariana García · Estado: borrador para revisión · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md)
+Autor: Sergio Velásquez · Revisa: Mariana García · Estado: aprobadas en [#253](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/253) por Bairon Vásquez y Mariana García, 09/12/2026 · Formato de [prompts/3-descomponer.md](../../prompts/3-descomponer.md)
 
 Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola clase o archivo (T-10-13 incluye la spec que cambia con ella), es de máximo 4 h y termina en un commit con su ID. Orden: de adentro hacia afuera.
 

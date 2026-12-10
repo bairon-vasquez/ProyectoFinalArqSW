@@ -1,6 +1,6 @@
 # Plan: 002 Editar evento en borrador
 
-Autor: Bairon Vásquez · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 09/12/2026 · Estado: borrador para revisión · Iteración 2 · Issue #35
+Autor: Bairon Vásquez · Revisa: Sergio Velásquez · Equipo LasPalomas · Fecha: 09/12/2026 · Estado: aprobado en [#276](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/276) por Sergio Velásquez, 09/12/2026 · Iteración 2 · Issue #35
 
 Formato de [prompts/2-planear.md](../../prompts/2-planear.md). Spec: [spec.md](spec.md). Lo marcado *propuesta* no lo fija la spec ni un ADR: se aprueba con este plan.
 
