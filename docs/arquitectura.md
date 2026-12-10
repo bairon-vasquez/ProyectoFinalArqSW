@@ -1,6 +1,6 @@
 # Documento de arquitectura: sistema de boletería para los eventos culturales de la universidad
 
-Versión 0.1, en construcción · Autor: Sergio Velásquez (gerente de desarrollo) · 27/11/2026
+Versión 1.0 · Autor: Sergio Velásquez (gerente de desarrollo) · 27/11/2026, actualizado el 09/12/2026
 
 Seguimos la idea de arc42. Este documento **enlaza** a los demás en vez de copiarlos: si algo cambia, se cambia en su documento original. Solo aquí están la estrategia de solución (sección 4), los conceptos transversales (6), la deuda técnica (9) y el glosario (10).
 

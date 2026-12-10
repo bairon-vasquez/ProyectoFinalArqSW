@@ -1,8 +1,8 @@
-# Guion de la demostración: cambiar de pasarela de pago sin tocar el código
+# Guion de la demostración: cambiar de pasarela y de mensajería sin tocar el código
 
-Objetivo OB-03 de la [visión](vision.md): cambiar de pasarela no modifica el dominio ni los casos de uso. Se muestra pasando de `PASARELA_PAGO=simulada_a` a `simulada_b` editando solo el `.env` ([ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)).
+Objetivo OB-03 de la [visión](vision.md): cambiar de proveedor no modifica el dominio ni los casos de uso. Se muestra pasando de `PASARELA_PAGO=simulada_a` a `simulada_b` editando solo el `.env` ([ADR-005](adr/ADR-005-integracion-pasarelas-mensajeria.md)).
 
-Probado el 2026-12-04 sobre `main` en `aeca7bf`, en un clon limpio en Windows.
+La pasarela se probó el 2026-12-04 sobre `main` en `aeca7bf`, y la pasarela y la mensajería el 2026-12-09 sobre `5e973fe`, en un clon limpio en Windows.
 
 ## Antes de empezar
 
@@ -10,7 +10,7 @@ Probado el 2026-12-04 sobre `main` en `aeca7bf`, en un clon limpio en Windows.
 2. `.env` con `PASARELA_PAGO=simulada_a`.
 3. Dos terminales en la raíz del repositorio: una para el backend, con el entorno virtual activado, y otra para el frontend.
 
-Cada comprador puede tener máximo 4 boletas por evento. El guion usa 1 boleta en cada compra con el documento `1000000001`, así que se puede repetir dos veces completas antes de [reiniciar los datos](#reiniciar-los-datos).
+Cada comprador puede tener máximo 4 boletas por evento. El guion hace tres compras de 1 boleta con el documento `1000000001` (pasos 3, 5 y 7), así que se puede hacer completo una vez antes de [reiniciar los datos](#reiniciar-los-datos).
 
 ## Paso 1: el repositorio está limpio
 
@@ -79,6 +79,24 @@ git diff --name-only HEAD -- src/backend/nucleo
 
 **Qué explicar:** el núcleo solo conoce el puerto `PasarelaPago`. `arranque.py` lee `PASARELA_PAGO` y conecta el adaptador correspondiente.
 
+## Paso 7: cambiar la mensajería
+
+1. Detener el backend.
+2. En `.env`, cambiar solo esta línea:
+
+   ```
+   MENSAJERIA=archivo
+   ```
+
+3. Arrancar el backend. La consola dice `Mensajería activa: archivo`.
+4. Repetir el paso 3.
+
+**Resultado esperado:** la notificación ya no sale en la consola. Queda en `notificaciones/notificaciones.log`, con los códigos de las boletas, y la imagen QR de cada una en `notificaciones/adjuntos/`. Abrir una imagen y leerla con el celular muestra el código.
+
+`git status` sigue sin mostrar cambios: Git ignora la carpeta `notificaciones/`.
+
+**Qué explicar:** el núcleo solo conoce el puerto `ServicioMensajeria`. Cambia el adaptador, no los casos de uso.
+
 ## Opcional
 
 - **Pago rechazado:** repetir el paso 3 con el documento `1000000002`. Se ve `Pago rechazado: Fondos insuficientes` y el aviso de que puede reintentar dentro del plazo.
@@ -104,5 +122,5 @@ Después se repiten los pasos 3 (levantar la base), 5 (migraciones) y 6 (datos) 
 ## Límites de esta demostración
 
 - La pasarela activa se ve en la línea `Pasarela activa: …` de la consola al arrancar (ADR-005) y en el prefijo de la referencia.
-- La mensajería no se puede demostrar todavía: sus adaptadores no están implementados.
+- Las pasarelas y la mensajería son simuladas: no se cobra dinero ni se envían correos.
 - Se cambia entre dos pasarelas que ya existen. Agregar una nueva requiere un adaptador, su importación y una línea en `arranque.py`.

@@ -1,6 +1,6 @@
 # Drivers de arquitectura: sistema de boletería para los eventos culturales de la universidad
 
-Autor: Sergio Velásquez (gerente de desarrollo) · Equipo LasPalomas · 27/11/2026 · Borrador para revisión
+Autor: Sergio Velásquez (gerente de desarrollo) · Equipo LasPalomas · 27/11/2026, actualizado el 09/12/2026
 
 Los drivers salen del enunciado y de la [visión](vision.md). Los objetivos (OB), restricciones (RT), supuestos (S) y riesgos (R) usan los mismos números que allá.
 
@@ -329,11 +329,13 @@ Las horas incluyen spec, plan, tareas, implementación y validación. Son una pr
 10. **CU-04 Cancelar evento** (cuadrante 1). Depende de CU-08 y CU-10. 8 h, acumulado 59. Iteración 2.
 11. **CU-12 Acceso del organizador** (cuadrante 3). Depende de CU-01. 4 h, acumulado 63. Iteración 2.
 12. **CU-11 Estado de la reserva** (cuadrante 3). Depende de CU-07. 3 h, acumulado 66. Iteración 2.
-13. **CU-02 Editar borrador** (cuadrante 3). Depende de CU-01. 3 h, acumulado 69. Queda fuera.
+13. **CU-02 Editar borrador** (cuadrante 3). Depende de CU-01. 3 h, acumulado 69. En la semana 0 quedaba fuera; se construyó en la iteración 2.
 
 CU-05 va antes que CU-06 aunque sea del cuadrante 2, porque para reservar hay que elegir un evento en la cartelera. CU-08 va antes que CU-09 porque cierra la venta de punta a punta; como CU-09 solo depende de CU-06, se puede adelantar si sobra tiempo en la iteración 1.
 
 ### 5.5 Capacidad y lo que no alcanza
+
+Esta sección es la estimación de la semana 0. Al final la capacidad fue mayor y se construyeron los doce casos de uso ([retrospectiva de la iteración 2](ceremonias/iteracion-02/retrospectiva.md)).
 
 Trabajamos con dos escenarios de capacidad por iteración, para el equipo completo (ver [capacidad](equipo/capacidad-y-sub-issues.md)):
 

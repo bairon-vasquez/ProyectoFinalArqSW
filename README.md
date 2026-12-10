@@ -263,7 +263,7 @@ Para verlo, haga un pago que resulte aprobado y revise la terminal o la carpeta,
 
 ### Cambiar el reloj
 
-Con `RELOJ=controlable`, el backend agrega la ruta `POST /demo/reloj/adelantar` (visible en `/docs`), que sirve para mostrar el vencimiento de una reserva sin esperar.
+Con `RELOJ=controlable`, el backend agrega la ruta `POST /demo/reloj/adelantar` (visible en `/docs`), que sirve para mostrar el vencimiento de una reserva sin esperar. Úselo solo en la demostración: permite cambiar la hora del sistema ([ADR-007](docs/adr/ADR-007-reloj-como-puerto.md)).
 
 ## Cómo contribuir
 
