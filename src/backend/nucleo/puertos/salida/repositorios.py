@@ -170,6 +170,11 @@ class RepositorioPagos(ABC):
         """Lee el pago sin bloquearlo (CU-10). None si no existe."""
 
     @abstractmethod
+    def obtener_ultimo(self, reserva_id: int) -> Pago | None:
+        """El intento de pago más reciente de la reserva, sin bloquearlo (CU-11). None si no
+        tiene."""
+
+    @abstractmethod
     def obtener_por_referencia(self, referencia: str) -> Pago | None:
         """El pago con esa referencia de la pasarela, sin bloquearlo (CU-10). None si no hay."""
 

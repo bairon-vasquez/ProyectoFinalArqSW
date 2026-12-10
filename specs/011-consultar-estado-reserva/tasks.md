@@ -20,7 +20,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU11-E01
       Depende de: ninguna
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-11-03 `RepositorioPagos.obtener_ultimo(reserva_id)`
+- [x] T-11-03 `RepositorioPagos.obtener_ultimo(reserva_id)`
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU11-E02, E04, E05, E08
       Depende de: ninguna
