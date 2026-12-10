@@ -28,7 +28,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores: persistencia
 
-- [ ] T-11-04 Implementar `obtener_por_localidad`
+- [x] T-11-04 Implementar `obtener_por_localidad`
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py (`RepositorioEventosSQL`)
       Escenarios: CU11-E01
       Depende de: T-11-02
