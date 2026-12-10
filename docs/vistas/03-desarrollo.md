@@ -256,6 +256,7 @@ Secuencias de los casos de uso primarios que recorren esta vista (adaptador de e
 - [CU-06 Reservar boletas](secuencias/CU-06-reservar-boletas.md): `rutas_comprador`, `ReservarBoletas` y `ServicioReservarBoletas`, `ConsultaSIA` (`SIASimulado`), `Reloj` y la persistencia (`UnidadDeTrabajoSQLAlchemy`, `RepositorioCompradoresSQL`, `RepositorioEventosSQL`, `RepositorioReservasSQL`).
 - [CU-07 Pagar reserva](secuencias/CU-07-pagar-reserva.md): `rutas_comprador`, `PagarReserva` y `ServicioPagarReserva`, `PasarelaPago` (`PasarelaSimuladaA` o `PasarelaSimuladaB`), `Reloj` y la persistencia (`UnidadDeTrabajoSQLAlchemy`, `RepositorioReservasSQL`, `RepositorioPagosSQL`).
 
-Previstas para la iteración 2:
-- Recibir la confirmación por `rutas_notificaciones_pago` (CU-10).
-- Vencer reservas con `RelojControlable` (CU-09).
+- [CU-08 Emitir boletas](secuencias/CU-08-emitir-boletas.md): `ServicioEmitirBoletas`, `GeneradorQR` y `ServicioMensajeria`.
+- [CU-09 Vencer reservas](secuencias/CU-09-vencer-reservas.md): `tarea_vencimiento`, `ServicioVencerReservas`, `Reloj`, la persistencia y `ServicioMensajeria`.
+- [CU-10 Procesar la confirmación](secuencias/CU-10-procesar-confirmacion.md): `rutas_notificaciones_pago`, `ServicioProcesarConfirmacionPago`, `PasarelaPago`, `EmitirBoletas` y `ServicioMensajeria`.
+- [CU-04 Cancelar evento](secuencias/CU-04-cancelar-evento.md): `rutas_admin`, `ServicioCancelarEvento`, `PasarelaPago` y `ServicioMensajeria`.

@@ -20,7 +20,7 @@ sequenceDiagram
     P-->>Pagar: APROBADO
     rect rgb(235, 235, 235)
         Note over Pagar,BD: Transacción 2
-        Pagar->>BD: bloquear reserva y pago, guardar APROBADO y CONFIRMADA
+        Pagar->>BD: bloquear localidad, reserva y pago, guardar APROBADO y CONFIRMADA
         Pagar->>Emitir: emitir(reserva)
         loop una boleta por cupo, hasta 3 códigos cada una
             Emitir->>BD: agregar_boleta(boleta)

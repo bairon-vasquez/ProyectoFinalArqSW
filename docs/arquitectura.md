@@ -35,9 +35,9 @@ Usamos las vistas 4+1.
 
 - **Lógica** (disponible): [modelo de dominio](vistas/01-logica.md), estados y reglas por entidad.
 - **Desarrollo** (disponible): [carpetas, componentes, puertos, adaptadores](vistas/03-desarrollo.md) y regla de dependencia.
-- **Procesos** (pendiente, iteración 1): irá en `vistas/02-procesos.md`.
-- **Física** (pendiente, iteración 1): irá en `vistas/04-fisica.md`.
-- **Escenarios**: los [casos de uso](drivers.md#1-casos-de-uso). Faltan las secuencias de los primarios, para la iteración 1.
+- **Procesos** (disponible): [hilos, tarea periódica y bloqueos](vistas/02-procesos.md).
+- **Física** (disponible): [despliegue en un equipo](vistas/04-fisica.md).
+- **Escenarios** (disponible): los [casos de uso](drivers.md#1-casos-de-uso) y las [secuencias de los primarios](vistas/secuencias/).
 
 ## 6. Conceptos transversales
 

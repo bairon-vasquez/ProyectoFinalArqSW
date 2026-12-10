@@ -16,12 +16,14 @@ sequenceDiagram
     participant UT as UnidadDeTrabajoSQLAlchemy
     participant RR as RepositorioReservasSQL
     participant RP as RepositorioPagosSQL
+    participant RE as RepositorioEventosSQL
+    participant CF as ProcesarConfirmacionPago (CU-10)
     participant P as PasarelaSimuladaA o PasarelaSimuladaB (según PASARELA_PAGO)
     C->>A: pagar reserva
     A->>API: solicitud de pago (reserva_id)
     API->>PE: pagar(SolicitudPagarReserva)
     PE->>SV: (implementación)
-    SV->>R: ahora() — una sola vez
+    SV->>R: ahora()
     Note over SV,RP: T1: bloquear, validar y registrar el intento
     SV->>UT: abrir la transacción (with)
     SV->>RR: obtener_bloqueada(reserva_id)
@@ -37,16 +39,24 @@ sequenceDiagram
         SV->>P: iniciar_pago(SolicitudPago)
         alt la pasarela responde
             P-->>SV: ResultadoPago (APROBADO, RECHAZADO o PENDIENTE)
-            Note over SV,RP: T2: guardar el resultado (reserva antes que pago, ADR-006)
+            Note over SV,RE: T2: guardar el resultado (localidad, reserva y pago, ADR-006)
             SV->>UT: abrir la transacción (with)
             opt APROBADO
+                SV->>RE: obtener_localidad_bloqueada(localidad_id)
                 SV->>RR: obtener_bloqueada(reserva_id)
+                SV->>R: ahora(), con los bloqueos tomados
             end
-            SV->>RP: obtener_bloqueado(pago_id) y actualizar(pago)
-            opt APROBADO
-                SV->>RR: reserva.confirmar() y actualizar(reserva)
+            alt APROBADO y la reserva ya no se puede confirmar
+                SV->>CF: sin guardar nada: procesar_aprobacion_tardia(pago_id, referencia)
+                CF-->>SV: pago aprobado o reembolsado
+            else cualquier otro caso
+                SV->>RP: obtener_bloqueado(pago_id) y actualizar(pago)
+                opt APROBADO
+                    SV->>RR: reserva.confirmar() y actualizar(reserva)
+                    Note over SV,RR: En la misma transacción se emiten las boletas (CU-08)
+                end
+                SV->>UT: confirmar()
             end
-            SV->>UT: confirmar()
             SV-->>API: ResultadoPagarReserva
             API-->>A: 200 (un rechazo también responde 200)
             A-->>C: resultado
@@ -61,4 +71,4 @@ sequenceDiagram
 
 **Leyenda:** las flechas continuas son llamadas y las punteadas, respuestas; `alt` marca caminos alternativos y `opt`, uno que solo ocurre si se cumple la condición. T1 y T2 son las dos transacciones cortas del [ADR-006](../../adr/ADR-006-persistencia.md): entre ellas se llama a la pasarela sin sostener bloqueos. Los códigos HTTP son los de `adaptadores/entrada/api/errores.py`.
 
-**Correspondencia con el código** (`main`, 04/12/2026): el servicio es `nucleo/aplicacion/pagar_reserva.py`; los repositorios y la unidad de trabajo, `adaptadores/salida/persistencia/repositorios_sql.py` y `unidad_trabajo.py`; las pasarelas, `adaptadores/salida/pasarelas/pasarela_simulada_a.py` y `pasarela_simulada_b.py`; la ruta, `POST /pagos` en `rutas_comprador.py`. `PasarelaNoDisponible` todavía no tiene fila en `errores.py` (hoy responde con el código por defecto, 400), y `arranque.py` aún no entrega `ServicioPagarReserva` a la API: lo hace T-07-19.
+**Correspondencia con el código** (`main`, 09/12/2026): el servicio es `nucleo/aplicacion/pagar_reserva.py`; los repositorios y la unidad de trabajo, `adaptadores/salida/persistencia/repositorios_sql.py` y `unidad_trabajo.py`; las pasarelas, `adaptadores/salida/pasarelas/pasarela_simulada_a.py` y `pasarela_simulada_b.py`; la ruta, `POST /pagos` en `rutas_comprador.py`. `PasarelaNoDisponible` todavía no tiene fila en `errores.py` (hoy responde con el código por defecto, 400).
