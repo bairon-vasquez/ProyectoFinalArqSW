@@ -85,7 +85,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU11-E12
       Depende de: T-11-11
       Responsable: Bairon Vásquez · Estimación: 0,5 h
-- [ ] T-11-13 Ruta `/comprador/estado`
+- [x] T-11-13 Ruta `/comprador/estado`
       Archivos: src/frontend/src/app/comprador/comprador.routes.ts
       Escenarios: CU11-E12
       Depende de: T-11-12
