@@ -24,7 +24,7 @@ Lo mínimo que vale la pena son las tres primeras (1,5 h).
       Escenarios: MV-E03
       Depende de: T-MV-03
 
-- [ ] T-MV-05 Muestra cada evento de la cartelera como un bloque (0,5 h)
+- [x] T-MV-05 Muestra cada evento de la cartelera como un bloque (0,5 h)
       Archivos: src/frontend/src/app/comprador/consultar-cartelera/consultar-cartelera.html
       Escenarios: MV-E04
       Depende de: T-MV-03
