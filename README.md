@@ -23,9 +23,9 @@ Equipo **LasPalomas**. El detalle de las responsabilidades y la revisión cruzad
 | [docs/drivers.md](docs/drivers.md) | Casos de uso, escenarios de calidad, restricciones, preocupaciones arquitectónicas y matriz de priorización | Disponible |
 | [docs/priorizacion.md](docs/priorizacion.md) | Decisiones sobre el orden del backlog | Disponible |
 | [docs/arquitectura.md](docs/arquitectura.md) | Documento de arquitectura completo, con la deuda técnica aceptada | Disponible |
-| [docs/adr/](docs/adr/) | Decisiones de arquitectura (ADR) | En construcción |
-| [docs/vistas/](docs/vistas/) | Vistas 4+1: están la lógica, la de desarrollo y las secuencias de CU-06 y CU-07; faltan procesos y física | En construcción |
-| [specs/](specs/) | Una carpeta por caso de uso: `spec.md`, `plan.md`, `tasks.md` y `validacion.md` | CU-01, 03, 05, 06 y 07 |
+| [docs/adr/](docs/adr/) | Decisiones de arquitectura (ADR-001 a ADR-009) | Disponible |
+| [docs/vistas/](docs/vistas/) | Vistas 4+1: están la lógica, la de desarrollo y las secuencias de CU-06, CU-07 y CU-08; faltan procesos y física | En construcción |
+| [specs/](specs/) | Una carpeta por caso de uso: `spec.md`, `plan.md`, `tasks.md` y `validacion.md` | CU-01 a CU-12 |
 | [docs/demo.md](docs/demo.md) | Guion de la demostración del cambio de pasarela (OB-03) | Disponible |
 | [docs/equipo/](docs/equipo/) | Normas, roles, estándares, lista de verificación de revisión y backlog | Disponible |
 
@@ -190,11 +190,11 @@ npm start
 
 Use `npm ci` y no `npm install`: con npm 10, `npm install` reescribe `package-lock.json` y el repositorio deja de estar limpio.
 
-La aplicación se sirve en `http://localhost:4200`, el origen que permite `CORS_ORIGEN` en `.env`. La cartelera está en `http://localhost:4200/comprador`.
+La aplicación se sirve en `http://localhost:4200`, el origen que permite `CORS_ORIGEN` en `.env`. La cartelera está en `http://localhost:4200/comprador` y la consulta del estado de una reserva, con su número y el documento del comprador, en `http://localhost:4200/comprador/estado`.
 
 ### Entrar a la administración
 
-Las pantallas de administración están en `http://localhost:4200/admin` (registrar un evento) y `http://localhost:4200/admin/borradores` (publicar). Escriba la clave que puso en `CLAVE_ADMINISTRACION`. Se conserva mientras dure la pestaña; "Olvidar clave" la borra.
+Las pantallas de administración están en `http://localhost:4200/admin` (registrar un evento), `http://localhost:4200/admin/borradores` (editar y publicar) y `http://localhost:4200/admin/publicados` (cancelar). Escriba la clave que puso en `CLAVE_ADMINISTRACION`. Se conserva mientras dure la pestaña; "Olvidar clave" la borra.
 
 Las solicitudes directas a la API llevan la clave en la cabecera `X-Clave-Administracion`; en `http://localhost:8000/docs` se escribe con el botón "Authorize". Sin ella, o con otra, la API responde 401. Para cambiar la clave, edítela en `.env` y reinicie el backend.
 
@@ -252,7 +252,18 @@ Requisitos: instalación completa (secciones 1 a 8). El guion paso a paso, con l
 
    El resultado debe estar vacío.
 
-`RELOJ` se cambia igual: con `controlable`, el backend agrega la ruta `POST /demo/reloj/adelantar` (visible en `/docs`). `MENSAJERIA` acepta `consola` o `archivo`, pero todavía no produce ningún efecto: los adaptadores de mensajería aún no están implementados.
+### Cambiar la mensajería
+
+Se cambia igual: edite `MENSAJERIA` en `.env` y reinicie el backend. El envío es simulado: no sale ningún correo ni mensaje de texto real.
+
+- Con `consola`, cada notificación al comprador aparece en la terminal del backend, con el destinatario, el asunto, el texto y el número de imágenes adjuntas.
+- Con `archivo`, las notificaciones se escriben en `notificaciones/notificaciones.log` y las imágenes de los códigos QR quedan en `notificaciones/adjuntos/`. La carpeta se crea en la raíz del repositorio y Git la ignora.
+
+Para verlo, haga un pago que resulte aprobado y revise la terminal o la carpeta, según el valor elegido.
+
+### Cambiar el reloj
+
+Con `RELOJ=controlable`, el backend agrega la ruta `POST /demo/reloj/adelantar` (visible en `/docs`), que sirve para mostrar el vencimiento de una reserva sin esperar.
 
 ## Cómo contribuir
 
