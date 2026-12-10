@@ -41,6 +41,10 @@ class RepositorioEventos(ABC):
         """
 
     @abstractmethod
+    def obtener_por_localidad(self, localidad_id: int) -> tuple[Evento, Localidad] | None:
+        """La localidad con su evento, sin bloquear ninguna fila (CU-11). None si no existe."""
+
+    @abstractmethod
     def obtener_bloqueado(self, evento_id: int) -> Evento | None:
         """Devuelve el evento y bloquea su fila y las de sus localidades, en ese orden (CU-04,
         ADR-006). None si no existe.

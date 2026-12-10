@@ -15,7 +15,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU11-E01, E02, E10
       Depende de: ninguna
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-11-02 `RepositorioEventos.obtener_por_localidad(localidad_id)`, sin bloqueo
+- [x] T-11-02 `RepositorioEventos.obtener_por_localidad(localidad_id)`, sin bloqueo
       Archivos: src/backend/nucleo/puertos/salida/repositorios.py
       Escenarios: CU11-E01
       Depende de: ninguna
