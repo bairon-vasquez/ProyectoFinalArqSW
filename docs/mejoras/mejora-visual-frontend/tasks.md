@@ -39,7 +39,7 @@ Lo mínimo que vale la pena son las tres primeras (1,5 h).
       Escenarios: MV-E07
       Depende de: T-MV-03
 
-- [ ] T-MV-08 Distingue los estados al consultar una reserva (0,25 h)
+- [x] T-MV-08 Distingue los estados al consultar una reserva (0,25 h)
       Archivos: src/frontend/src/app/comprador/consultar-estado-reserva/consultar-estado-reserva.html
       Escenarios: MV-E07
       Depende de: T-MV-03
