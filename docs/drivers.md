@@ -29,7 +29,7 @@ Este catálogo se deja en tabla porque el enunciado pide la columna "Se especifi
 | ID | Caso de uso | Actor | ¿Primario? | De dónde sale | Se especifica en |
 |---|---|---|---|---|---|
 | CU-01 | Registrar evento en borrador con sus localidades | Organizador | No | RN-01, RN-02. Base de todos los demás | [001](../specs/001-registrar-evento/spec.md) |
-| CU-02 | Editar evento en borrador | Organizador | No | RN-02 y S-08: las localidades solo se bloquean al publicar | sin especificar |
+| CU-02 | Editar evento en borrador | Organizador | No | RN-02 y S-08: las localidades solo se bloquean al publicar | [002](../specs/002-editar-evento/spec.md) |
 | CU-03 | Publicar evento | Organizador | No | RN-02: sin publicar no hay cartelera ni reservas | [003](../specs/003-publicar-evento/spec.md) |
 | CU-04 | Cancelar evento | Organizador | **Sí** | RN-10, S-11. Anula reservas, reembolsa y avisa | [004](../specs/004-cancelar-evento/spec.md) |
 | CU-05 | Consultar cartelera | Comprador | No | RN-02: solo eventos publicados y no cancelados, con cupo por localidad (RN-03) | [005](../specs/005-consultar-cartelera/spec.md) |
@@ -38,7 +38,7 @@ Este catálogo se deja en tabla porque el enunciado pide la columna "Se especifi
 | CU-08 | Emitir y enviar boletas con QR | Sistema, al confirmarse el pago (usa la mensajería) | **Sí** | RN-08 | [008](../specs/008-emitir-boletas/spec.md) |
 | CU-09 | Vencer reservas sin pago confirmado | Sistema, por el reloj | **Sí** | RN-05, RN-03: libera el cupo a los 10 minutos | [009](../specs/009-vencer-reservas/spec.md) |
 | CU-10 | Procesar la confirmación de la pasarela | Pasarela de pago | **Sí** | RN-06, RN-07, RN-11, S-11, S-12. Incluye la confirmación tardía y el reembolso automático | sin especificar |
-| CU-11 | Consultar el estado de la reserva y del pago | Comprador | No | RN-06: quien tiene un pago pendiente necesita verlo | sin especificar |
+| CU-11 | Consultar el estado de la reserva y del pago | Comprador | No | RN-06: quien tiene un pago pendiente necesita verlo | [011](../specs/011-consultar-estado-reserva/spec.md) |
 | CU-12 | Acceder a la parte de administración | Organizador | No | S-03 y [ADR-008](adr/ADR-008-acceso-organizador.md): una clave de administración única en el `.env`; no hay organizador que cargar | [012](../specs/012-acceso-administracion/spec.md) |
 
 ### 1.3 Casos de uso primarios
