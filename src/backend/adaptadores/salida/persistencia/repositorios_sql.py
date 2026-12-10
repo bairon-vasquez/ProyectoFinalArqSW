@@ -340,6 +340,16 @@ class RepositorioPagosSQL(RepositorioPagos):
         modelo = self._unidad_de_trabajo.sesion.get(PagoModelo, pago_id)
         return None if modelo is None else pago_a_dominio(modelo)
 
+    def obtener_ultimo(self, reserva_id: int) -> Pago | None:
+        consulta = (
+            select(PagoModelo)
+            .where(PagoModelo.reserva_id == reserva_id)
+            .order_by(PagoModelo.id.desc())
+            .limit(1)
+        )
+        modelo = self._unidad_de_trabajo.sesion.scalars(consulta).one_or_none()
+        return None if modelo is None else pago_a_dominio(modelo)
+
     def obtener_por_referencia(self, referencia: str) -> Pago | None:
         consulta = select(PagoModelo).where(PagoModelo.referencia == referencia)
         modelo = self._unidad_de_trabajo.sesion.scalars(consulta).one_or_none()

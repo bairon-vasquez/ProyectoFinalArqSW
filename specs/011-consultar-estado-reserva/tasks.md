@@ -33,7 +33,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU11-E01
       Depende de: T-11-02
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-11-05 Implementar `obtener_ultimo`
+- [x] T-11-05 Implementar `obtener_ultimo`
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py (`RepositorioPagosSQL`)
       Escenarios: CU11-E02, E04, E05, E08
       Depende de: T-11-03
