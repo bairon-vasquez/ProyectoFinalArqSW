@@ -9,8 +9,8 @@ Lo mínimo que vale la pena son las tres primeras (1,5 h).
       Escenarios: MV-E01
       Depende de: ninguna
 
-- [ ] T-MV-02 Agrega el encabezado con la navegación (0,25 h)
-      Archivos: src/frontend/src/app/app.ts
+- [x] T-MV-02 Agrega el encabezado con la navegación (0,25 h)
+      Archivos: src/frontend/src/app/app.ts, src/frontend/src/index.html
       Escenarios: MV-E02
       Depende de: ninguna
 

@@ -15,6 +15,7 @@ No se crea ningún componente, puerto ni ruta de la API.
 - `src/frontend/src/styles.css`: hoy está vacío. Aquí van los colores, la tipografía y los estilos de formularios, tablas, botones, bloques y mensajes. Los estilos son globales y apuntan a las etiquetas que ya existen, así casi no hay que tocar las plantillas.
 - `src/frontend/src/app/app.ts`: la plantilla agrega el encabezado con la navegación.
 - `src/frontend/src/app/app.routes.ts`: la ruta vacía redirige a `comprador`.
+- `src/frontend/src/index.html`: idioma español y título de la pestaña.
 - `src/frontend/src/app/admin/acceso-administracion/`: agrega los tres enlaces de la administración.
 - `src/frontend/src/app/comprador/consultar-cartelera/`: clases para mostrar cada evento como un bloque.
 - `src/frontend/src/app/comprador/reservar-boletas/`: muestra los nombres del evento y la localidad. Los busca en la cartelera con el servicio que ya existe (`cartelera-api.ts`). Si no los encuentra, deja el título actual.
