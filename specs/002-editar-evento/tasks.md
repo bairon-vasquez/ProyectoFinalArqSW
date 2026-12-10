@@ -103,7 +103,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU02-E01 a E10
       Depende de: T-02-06, T-02-10, T-02-14
       Responsable: Bairon Vásquez · Estimación: 0,75 h
-- [ ] T-02-16 Actualizar la arquitectura (DT-05, DT-09 y sección 8) y la vista de desarrollo
+- [x] T-02-16 Actualizar la arquitectura (DT-05, DT-09 y sección 8) y la vista de desarrollo
       Archivos: docs/arquitectura.md, docs/vistas/03-desarrollo.md
       Escenarios: ninguno (documentación)
       Depende de: T-02-15, T-11-14
