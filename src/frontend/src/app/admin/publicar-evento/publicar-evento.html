@@ -40,7 +40,9 @@
             }
           </tbody>
         </table>
-        <p><a [routerLink]="[evento.id, 'editar']">Editar evento {{ evento.id }}</a></p>
+        <p>
+          <a [routerLink]="[evento.id, 'editar']">Editar evento {{ evento.id }}</a>
+        </p>
         <button type="button" [disabled]="publicando()" (click)="publicar(evento.id)">
           Publicar evento {{ evento.id }}
         </button>
