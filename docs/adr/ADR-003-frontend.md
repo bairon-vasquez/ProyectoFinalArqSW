@@ -16,7 +16,7 @@ En el estilo hexagonal del [ADR-001](ADR-001-estilo-arquitectonico.md), el front
 
 El frontend debe cumplir lo siguiente:
 
-- Ofrecer las pantallas de administración y de comprador, con la imagen QR de cada boleta (OB-02).
+- Ofrecer las pantallas de administración y de comprador (OB-02). La imagen QR de cada boleta le llega al comprador por notificación y las pantallas no la muestran ([spec de CU-08](../../specs/008-emitir-boletas/spec.md), D-05).
 - Mantener separadas las dos partes del producto.
 - Consumir la API REST del backend, cuyo contrato documenta FastAPI con OpenAPI ([ADR-002](ADR-002-backend.md)).
 - Poder instalarse y ejecutarse desde cero siguiendo el README (RT-11).
@@ -31,6 +31,8 @@ El frontend debe cumplir lo siguiente:
 | C4 | Consumo de la API: CORS y contrato de endpoints | [ADR-002](ADR-002-backend.md) (C3), RT-06 |
 | C5 | Mostrar la imagen del código QR de la boleta | OB-02 |
 | C6 | Instalación desde cero con el README (Node y Angular CLI en versiones fijas) | RT-11 |
+
+*Actualización del 09/12/2026:* C5 se valoró antes de especificar CU-08. Allí se decidió que el QR llega solo por notificación (D-05), así que el frontend no lo muestra. La decisión no cambia, porque C5 no desempataba entre las alternativas.
 
 El conocimiento previo del equipo se registra como **factor adicional** (fila C7 de la comparación y punto 7 de la decisión). No es un driver y no decide por sí solo.
 
@@ -117,4 +119,4 @@ flowchart LR
 | Si Angular y el núcleo validan lo mismo, las reglas pueden divergir | El núcleo es la única autoridad; el frontend muestra los errores que devuelve la API y no los reinterpreta. La lista de verificación de revisión incluye "ninguna regla nueva en `src/frontend`" |
 | El frontend se sirve desde un origen distinto del backend y requiere CORS | El backend permite el origen del frontend en el adaptador de entrada, configurado en el `.env`; en desarrollo se usa el proxy de Angular |
 | Este ADR no decide cómo se autentica el organizador en `admin/` | Se decide en un ADR aparte (S-03, `vision.md`) |
-| Este ADR no define el formato en que la API entrega la imagen del QR (URL del endpoint o imagen incrustada) | Se define con el contrato de endpoints, en la especificación del caso de uso correspondiente |
+| Este ADR no define el formato en que la API entrega la imagen del QR (URL del endpoint o imagen incrustada) | No hizo falta: la API no la entrega, va en la notificación ([spec de CU-08](../../specs/008-emitir-boletas/spec.md), D-05) |

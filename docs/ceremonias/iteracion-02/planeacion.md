@@ -8,7 +8,7 @@ Fuentes: [priorización](../../priorizacion.md), [matriz de los drivers](../../d
 
 - **El total de horas no supera la capacidad:** **No se cumple.** La capacidad es de 57,6 h y el trabajo de la sección 5 suma 58,75 h: faltan 1,15 h.
 - **Cada persona tiene tareas de código:** **Sí** (sección 5).
-- **Todas las tareas tienen responsable:** **Sí.** CU-11 y CU-02 tienen responsable, pero todavía no están descompuestos en tareas.
+- **Todas las tareas tienen responsable:** **Sí.** CU-11 y CU-02 tenían responsable sin estar descompuestos en tareas; se descompusieron el 09/12/2026.
 - **El total incluye todo el trabajo:** **Sí**, lo conocido al 09/12/2026, incluidos los entregables y las revalidaciones.
 
 ## 1. Datos de la reunión
