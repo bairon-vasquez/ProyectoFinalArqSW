@@ -1,6 +1,6 @@
 # Acta de revisión de la iteración 2
 
-Registra: Mariana García (planeación y calidad) · Equipo LasPalomas · Iteración 2, del 05/12 al 11/12/2026 (versión v1.0) · Estado: **pendiente de aprobación** del equipo.
+Registra: Mariana García (planeación y calidad) · Equipo LasPalomas · Iteración 2, del 05/12 al 11/12/2026 (versión v1.0) · Estado: **aprobada** por el equipo el 09/12/2026.
 
 Fuentes: la [planeación](planeacion.md), la [retrospectiva](retrospectiva.md), los `validacion.md` de [specs/](../../../specs/), el [guion de la demostración](../../demo.md), y `main` y los issues consultados el 09/12/2026, con `main` en `65f8841`.
 
@@ -43,7 +43,7 @@ Los 168 escenarios de los doce casos de uso cumplen, contando las revalidaciones
 | [CU-11](../../../specs/011-consultar-estado-reserva/validacion.md) | 12 de 12 |
 | [CU-12](../../../specs/012-acceso-administracion/validacion.md) | 11 de 11 |
 
-La [mejora visual](../../mejoras/mejora-visual-frontend/validacion.md) cumple sus 10 escenarios. Su validación y las de CU-04 y CU-12 siguen en estado "pendiente de revisión".
+La [mejora visual](../../mejoras/mejora-visual-frontend/validacion.md) cumple sus 10 escenarios. Su validación sigue en estado "pendiente de revisión"; las de CU-04 y CU-12 se revisaron el 09/12.
 
 ## 4. Objetivos de la planeación
 

@@ -1,6 +1,6 @@
 # Retrospectiva de la iteración 2
 
-Registra: Mariana García (planeación y calidad) · Equipo LasPalomas · Iteración 2, del 05/12 al 11/12/2026 · Fecha: 09/12/2026 · Estado: **pendiente de aprobación** del equipo.
+Registra: Mariana García (planeación y calidad) · Equipo LasPalomas · Iteración 2, del 05/12 al 11/12/2026 · Fecha: 09/12/2026 · Estado: **aprobada** por el equipo el 09/12/2026.
 
 Fuentes: `main` en `ea52613`, los pull requests integrados, los `tasks.md` y `validacion.md`, el tablero, la [planeación](planeacion.md) y las horas reales que declaró el equipo. El uso de IA está en [USO_IA.md](../../USO_IA.md#iteración-2).
 
