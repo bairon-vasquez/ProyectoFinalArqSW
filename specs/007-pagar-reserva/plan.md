@@ -13,7 +13,7 @@ Spec: [spec.md](spec.md). Formato de [prompts/2-planear.md](../../prompts/2-plan
 | [ADR-003](../../docs/adr/ADR-003-frontend.md) | La pantalla en `comprador/` informa el resultado y no decide reglas |
 | [ADR-005](../../docs/adr/ADR-005-integracion-pasarelas-mensajeria.md) | Puerto `PasarelaPago` con `iniciar_pago`; dos adaptadores simulados elegidos por `PASARELA_PAGO`; resultado `APROBADO`, `RECHAZADO` o `PENDIENTE` |
 | [ADR-006](../../docs/adr/ADR-006-persistencia.md) | Dos transacciones cortas alrededor de la llamada a la pasarela; estado `INICIADO`; índice único parcial de pago activo por reserva; bloqueo de la reserva |
-| [ADR-007](../../docs/adr/ADR-007-reloj-como-puerto.md) | La hora sale del puerto Reloj, una vez por operación |
+| [ADR-007](../../docs/adr/ADR-007-reloj-como-puerto.md) | La hora sale del puerto Reloj; con un `APROBADO` se pide otra vez en la transacción 2 |
 
 ## Componentes
 
@@ -70,18 +70,18 @@ El script de datos (TEC-07) debe incluir compradores de prueba para los tres res
 
 Diagrama de secuencia, también en [docs/vistas/secuencias/CU-07-pagar-reserva.md](../../docs/vistas/secuencias/CU-07-pagar-reserva.md).
 
-Pasos de `PagarReserva` (la hora se pide una sola vez):
+Pasos de `PagarReserva`:
 
 1. **Hora:** `ahora` del Reloj.
 2. **Transacción 1:** bloquear la reserva; comprobar que existe, que no está pagada, que sigue vigente con `ahora`, que la venta del evento está abierta con `ahora` y que no tiene un pago activo; crear el pago en `INICIADO` con el monto de la reserva; confirmar.
 3. **Sin transacción:** `PasarelaPago.iniciar_pago(solicitud)`. No se sostiene ningún bloqueo mientras se espera a la pasarela.
-4. **Transacción 2:** bloquear el pago; guardar su resultado y su referencia. Si es `APROBADO`, confirmar la reserva en la misma transacción. Con `RECHAZADO` o `PENDIENTE` la reserva sigue vigente.
+4. **Transacción 2:** bloquear el pago; guardar su resultado y su referencia. Si es `APROBADO`, bloquear antes la localidad y la reserva, y confirmar la reserva en la misma transacción. Con `RECHAZADO` o `PENDIENTE` la reserva sigue vigente.
 
-   Si la reserva vence mientras se espera a la pasarela, T2 usa la `ahora` tomada en el paso 1: el plazo se evalúa al momento de la solicitud y un pago aprobado confirma la reserva.
+   Con un `APROBADO`, T2 vuelve a pedir la hora, ya con los bloqueos tomados. Si la reserva venció o se anuló, o ya es la hora de inicio, no guarda nada y entrega la aprobación a `ProcesarConfirmacionPago` (CU-10, [ADR-005](../../docs/adr/ADR-005-integracion-pasarelas-mensajeria.md)).
 
 5. Devolver el estado del pago.
 
-Orden de bloqueos del ADR-006: comprador, localidad, reserva y pago. Este caso de uso toma solo reserva y luego pago, en ese orden.
+Orden de bloqueos del ADR-006: comprador, evento, localidad, reserva y pago. Este caso de uso toma reserva y luego pago; con un resultado `APROBADO` toma antes la localidad (ajuste del 09/12/2026, T-07-25).
 
 Defensa en la base: el índice único parcial de pago activo por reserva rechaza un segundo intento aunque el código fallara; el adaptador lo traduce a la excepción de pago activo.
 
@@ -181,10 +181,10 @@ Revisor: gerente de desarrollo (Sergio Velásquez) · Fecha: 27/11/2026 · Lista
 | Cita los ADR que aplican | Sí (001, 002, 003, 005, 006, 007) |
 | Solo usa puertos, adaptadores y archivos de la vista de desarrollo; lo nuevo está marcado *propuesta* | Sí |
 | Respeta la regla de dependencia (Pydantic, SQLAlchemy y FastAPI fuera del núcleo; DTO como `dataclass`) | Sí |
-| El tiempo llega por el puerto `Reloj` o el plan justifica no usarlo | Sí, una vez por operación |
+| El tiempo llega por el puerto `Reloj` o el plan justifica no usarlo | Sí: al recibir la solicitud y, con un `APROBADO`, otra vez en T2 |
 | Errores: excepciones de dominio traducidas a HTTP solo en `errores.py` | Sí: 404 y 409, con `VentaCerrada` compartida con CU-06 |
 | El frontend no contiene reglas de negocio | Sí |
-| Respeta el orden de bloqueos del ADR-006 | Sí: reserva y luego pago |
+| Respeta el orden de bloqueos del ADR-006 | Sí: localidad (solo al confirmar), reserva y pago |
 
 **Observaciones:**
 

@@ -348,7 +348,14 @@ def crear_pagar_reserva(configuracion: Configuracion, reloj: Reloj) -> PagarRese
             unidad, reservas, RepositorioCompradoresSQL(unidad), generador_qr, mensajeria
         )
         return ServicioPagarReserva(
-            unidad, reservas, RepositorioPagosSQL(unidad), pasarela, reloj, boletas, confirmacion
+            unidad,
+            RepositorioEventosSQL(unidad),
+            reservas,
+            RepositorioPagosSQL(unidad),
+            pasarela,
+            reloj,
+            boletas,
+            confirmacion,
         )
 
     return PagarReservaPorSolicitud(crear_servicio)
