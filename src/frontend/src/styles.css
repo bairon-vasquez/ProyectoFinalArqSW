@@ -171,6 +171,7 @@ th {
 /* Formularios */
 
 main > form {
+  margin-bottom: 1rem;
   padding: 1.25rem;
   background: var(--superficie);
   border: 1px solid var(--borde);
