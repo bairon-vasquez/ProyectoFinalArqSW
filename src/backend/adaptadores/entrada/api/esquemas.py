@@ -15,6 +15,7 @@ from nucleo.puertos.entrada.consultar_estado_reserva import (
     EstadoDeReserva,
     SolicitudEstadoReserva,
 )
+from nucleo.puertos.entrada.editar_evento import SolicitudEditarEvento
 from nucleo.puertos.entrada.pagar_reserva import ResultadoPagarReserva, SolicitudPagarReserva
 from nucleo.puertos.entrada.procesar_confirmacion_pago import ResultadoConfirmacion
 from nucleo.puertos.entrada.publicar_evento import EventoPublicado
@@ -119,6 +120,17 @@ class EsquemaSolicitudEvento(BaseModel):
 
     def a_dto(self) -> SolicitudRegistrarEvento:
         return SolicitudRegistrarEvento(
+            nombre=self.nombre,
+            fecha=self.fecha,
+            hora_inicio=self.hora_inicio,
+            lugar=self.lugar,
+            localidades=tuple(DatosLocalidad(**loc.model_dump()) for loc in self.localidades),
+        )
+
+    def a_dto_edicion(self, evento_id: int) -> SolicitudEditarEvento:
+        """La edición (CU-02) envía el evento completo, con la misma forma del registro."""
+        return SolicitudEditarEvento(
+            evento_id=evento_id,
             nombre=self.nombre,
             fecha=self.fecha,
             hora_inicio=self.hora_inicio,

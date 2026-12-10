@@ -49,7 +49,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores: API
 
-- [ ] T-02-07 Traducción del esquema del evento al DTO de edición
+- [x] T-02-07 Traducción del esquema del evento al DTO de edición
       Archivos: src/backend/adaptadores/entrada/api/esquemas.py
       Escenarios: CU02-E01, E03
       Depende de: T-02-02
