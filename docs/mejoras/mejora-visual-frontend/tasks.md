@@ -29,7 +29,7 @@ Lo mínimo que vale la pena son las tres primeras (1,5 h).
       Escenarios: MV-E04
       Depende de: T-MV-03
 
-- [ ] T-MV-06 Nombra el evento y la localidad al reservar, y destaca el número de reserva (0,75 h)
+- [x] T-MV-06 Nombra el evento y la localidad al reservar, y destaca el número de reserva (0,75 h)
       Archivos: src/frontend/src/app/comprador/reservar-boletas/ (plantilla y componente)
       Escenarios: MV-E05, MV-E06
       Depende de: T-MV-03
