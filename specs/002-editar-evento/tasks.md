@@ -10,7 +10,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Núcleo
 
-- [ ] T-02-01 `Evento.editar(...)`: solo en borrador, con las validaciones del registro
+- [x] T-02-01 `Evento.editar(...)`: solo en borrador, con las validaciones del registro
       Archivos: src/backend/nucleo/dominio/evento.py
       Escenarios: CU02-E01 a E05, E08
       Depende de: ninguna
