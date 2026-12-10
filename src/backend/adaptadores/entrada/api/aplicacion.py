@@ -11,6 +11,7 @@ from adaptadores.entrada.api.rutas_admin import (
     crear_router_protegido,
     crear_rutas_admin,
     crear_rutas_cancelacion,
+    crear_rutas_edicion,
     crear_rutas_publicacion,
 )
 from adaptadores.entrada.api.rutas_comprador import (
@@ -26,6 +27,7 @@ from adaptadores.salida.reloj.reloj_controlable import RelojControlable
 from nucleo.puertos.entrada.cancelar_evento import CancelarEvento
 from nucleo.puertos.entrada.consultar_cartelera import ConsultarCartelera
 from nucleo.puertos.entrada.consultar_estado_reserva import ConsultarEstadoReserva
+from nucleo.puertos.entrada.editar_evento import EditarEvento
 from nucleo.puertos.entrada.pagar_reserva import PagarReserva
 from nucleo.puertos.entrada.procesar_confirmacion_pago import ProcesarConfirmacionPago
 from nucleo.puertos.entrada.publicar_evento import PublicarEvento
@@ -49,6 +51,7 @@ def crear_aplicacion(
     pasarela_pago: PasarelaPago | None = None,
     cancelar_evento: CancelarEvento | None = None,
     consultar_estado: ConsultarEstadoReserva | None = None,
+    editar_evento: EditarEvento | None = None,
 ) -> FastAPI:
     """Crea la API y permite las llamadas del navegador solo desde cors_origen.
 
@@ -72,6 +75,8 @@ def crear_aplicacion(
         administracion.append(crear_rutas_admin(registrar_evento))
     if publicar_evento is not None:
         administracion.append(crear_rutas_publicacion(publicar_evento))
+    if editar_evento is not None:
+        administracion.append(crear_rutas_edicion(editar_evento))
     if cancelar_evento is not None:
         administracion.append(crear_rutas_cancelacion(cancelar_evento))
     if administracion:

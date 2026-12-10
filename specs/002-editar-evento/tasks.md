@@ -59,7 +59,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU02-E01, E04, E06, E07
       Depende de: T-02-07
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-02-09 Parámetro `editar_evento` en `crear_aplicacion`
+- [x] T-02-09 Parámetro `editar_evento` en `crear_aplicacion`
       Archivos: src/backend/adaptadores/entrada/api/aplicacion.py
       Escenarios: CU02-E07
       Depende de: T-02-08
