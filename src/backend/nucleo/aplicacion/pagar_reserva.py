@@ -24,6 +24,7 @@ from nucleo.puertos.entrada.procesar_confirmacion_pago import ProcesarConfirmaci
 from nucleo.puertos.salida.pasarela_pago import PasarelaPago
 from nucleo.puertos.salida.reloj import Reloj
 from nucleo.puertos.salida.repositorios import (
+    RepositorioEventos,
     RepositorioPagos,
     RepositorioReservas,
     UnidadDeTrabajo,
@@ -34,7 +35,8 @@ MOTIVO_ERROR_PASARELA = "error técnico de la pasarela"
 
 class ServicioPagarReserva(PagarReserva):
     """Dos transacciones cortas alrededor de la llamada a la pasarela, sin bloqueos mientras se
-    espera su respuesta (ADR-006). Orden de bloqueos: reserva y luego pago.
+    espera su respuesta (ADR-006). Orden de bloqueos: reserva y luego pago; al confirmar un pago
+    aprobado, antes se bloquea la localidad.
 
     Un APROBADO que llega con la reserva vencida o anulada, o desde la hora de inicio, no se
     guarda aquí: lo resuelve ProcesarConfirmacionPago (ADR-005)."""
@@ -42,6 +44,7 @@ class ServicioPagarReserva(PagarReserva):
     def __init__(
         self,
         unidad_de_trabajo: UnidadDeTrabajo,
+        eventos: RepositorioEventos,
         reservas: RepositorioReservas,
         pagos: RepositorioPagos,
         pasarela: PasarelaPago,
@@ -50,6 +53,7 @@ class ServicioPagarReserva(PagarReserva):
         confirmacion: ProcesarConfirmacionPago,
     ) -> None:
         self._unidad_de_trabajo = unidad_de_trabajo
+        self._eventos = eventos
         self._reservas = reservas
         self._pagos = pagos
         self._pasarela = pasarela
@@ -64,10 +68,12 @@ class ServicioPagarReserva(PagarReserva):
         try:
             resultado = self._pasarela.iniciar_pago(cobro)
         except PasarelaNoDisponible:
-            self._guardar_resultado(pago, EstadoPago.RECHAZADO, None, MOTIVO_ERROR_PASARELA)
+            self._guardar_resultado(
+                reserva, pago, EstadoPago.RECHAZADO, None, MOTIVO_ERROR_PASARELA
+            )
             raise
         if not self._guardar_resultado(
-            pago, resultado.estado, resultado.referencia, resultado.motivo
+            reserva, pago, resultado.estado, resultado.referencia, resultado.motivo
         ):
             return self._aprobacion_tardia(self._id(pago.id), resultado.referencia)
         if resultado.estado is EstadoPago.APROBADO:
@@ -115,14 +121,15 @@ class ServicioPagarReserva(PagarReserva):
 
     def _guardar_resultado(
         self,
+        solicitada: Reserva,
         pago: Pago,
         estado: EstadoPago,
         referencia: str | None,
         motivo: str | None,
     ) -> bool:
         """Transacción 2: guarda el resultado; si es APROBADO, confirma la reserva y emite sus
-        boletas en la misma transacción. Bloquea la reserva antes que el pago
-        (orden del ADR-006).
+        boletas en la misma transacción. En ese caso bloquea localidad, reserva y pago, en ese
+        orden, para que otra compra no tome el cupo mientras se confirma (ADR-006).
 
         False, sin guardar nada, si el APROBADO llegó cuando la reserva ya no se puede
         confirmar: vencida, anulada o desde la hora de inicio.
@@ -130,8 +137,9 @@ class ServicioPagarReserva(PagarReserva):
         with self._unidad_de_trabajo:
             reserva = None
             if estado is EstadoPago.APROBADO:
+                self._eventos.obtener_localidad_bloqueada(solicitada.localidad_id)
                 reserva, evento = self._bloquear_reserva(pago.reserva_id)
-                ahora = self._reloj.ahora()  # la hora de la respuesta, no la de la solicitud
+                ahora = self._reloj.ahora()  # con los bloqueos tomados, no antes
                 if not (reserva.esta_vigente(ahora) and evento.venta_abierta(ahora)):
                     return False
             bloqueado = self._pagos.obtener_bloqueado(self._id(pago.id))

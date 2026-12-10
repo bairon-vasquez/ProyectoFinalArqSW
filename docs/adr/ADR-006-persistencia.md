@@ -162,6 +162,14 @@ Qué afecta cada decisión: la 1 deja los bloqueos de reserva y pago sin llamada
 
 Este ajuste no cambia código por sí mismo.
 
+### La localidad al confirmar un pago (ajuste del 09/12/2026, T-07-25)
+
+**Problema.** La transacción 2 de CU-07 bloqueaba la reserva y el pago, pero no la localidad. Si un `APROBADO` llega justo antes del vencimiento, CU-07 ve la reserva vigente y, antes de que confirme, otra compra puede contar ese cupo como libre con una hora posterior. Reproducido el 09/12/2026: con aforo 1 quedaron 2 boletas ocupadas.
+
+**Decisión.** Si el resultado es `APROBADO`, la transacción 2 bloquea **localidad → reserva → pago** y pide la hora al Reloj **después** de tomar los bloqueos. Así, una compra de la misma localidad termina antes (y entonces CU-07 ya ve la reserva vencida y se la entrega a CU-10) o espera y ve la reserva confirmada.
+
+El orden fijo de bloqueos no cambia. Con un resultado `RECHAZADO` o `PENDIENTE` no se bloquea la localidad. La consecuencia es que confirmar un pago hace esperar a las demás compras de esa localidad, igual que una reserva (DT-04).
+
 ### Migraciones
 
 - Alembic se ejecuta con `alembic upgrade head` ([README](../../README.md), paso 5) y su configuración y versiones viven en `persistencia/migraciones/`.
