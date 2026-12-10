@@ -85,6 +85,28 @@ class Evento:
         if self.estado is not EstadoEvento.BORRADOR:
             raise EventoNoEnBorrador(f"El evento no está en borrador: está {self.estado.value}.")
 
+    def editar(
+        self,
+        nombre: str,
+        fecha: date,
+        hora_inicio: time,
+        lugar: str,
+        localidades: Sequence[Localidad],
+        ahora: datetime,
+    ) -> None:
+        """Reemplaza los datos y las localidades de un borrador (CU-02, S-08).
+
+        Lanza EventoNoEnBorrador (CU02-E04, E05) o EventoInvalido con el dato que falla, con las
+        mismas reglas del registro (E03). Si falla, el evento no cambia.
+        """
+        self._exigir_borrador()
+        valido = Evento.registrar(nombre, fecha, hora_inicio, lugar, localidades, ahora)
+        self.nombre = valido.nombre
+        self.fecha = valido.fecha
+        self.hora_inicio = valido.hora_inicio
+        self.lugar = valido.lugar
+        self.localidades = valido.localidades
+
     def inicio(self, ahora: datetime) -> datetime:
         """Fecha y hora de inicio en la misma zona horaria que `ahora` (S-14)."""
         return datetime.combine(self.fecha, self.hora_inicio, tzinfo=ahora.tzinfo)

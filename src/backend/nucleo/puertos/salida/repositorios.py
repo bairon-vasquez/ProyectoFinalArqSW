@@ -41,6 +41,10 @@ class RepositorioEventos(ABC):
         """
 
     @abstractmethod
+    def obtener_por_localidad(self, localidad_id: int) -> tuple[Evento, Localidad] | None:
+        """La localidad con su evento, sin bloquear ninguna fila (CU-11). None si no existe."""
+
+    @abstractmethod
     def obtener_bloqueado(self, evento_id: int) -> Evento | None:
         """Devuelve el evento y bloquea su fila y las de sus localidades, en ese orden (CU-04,
         ADR-006). None si no existe.
@@ -55,6 +59,11 @@ class RepositorioEventos(ABC):
     @abstractmethod
     def actualizar(self, evento: Evento) -> None:
         """Guarda el nuevo estado del evento, por ejemplo PUBLICADO (CU-03)."""
+
+    @abstractmethod
+    def reemplazar(self, evento: Evento) -> Evento:
+        """Guarda los datos del evento y reemplaza sus localidades; lo devuelve con los
+        identificadores nuevos (CU-02)."""
 
     @abstractmethod
     def listar_borradores(self) -> list[Evento]:
@@ -164,6 +173,11 @@ class RepositorioPagos(ABC):
     @abstractmethod
     def obtener(self, pago_id: int) -> Pago | None:
         """Lee el pago sin bloquearlo (CU-10). None si no existe."""
+
+    @abstractmethod
+    def obtener_ultimo(self, reserva_id: int) -> Pago | None:
+        """El intento de pago más reciente de la reserva, sin bloquearlo (CU-11). None si no
+        tiene."""
 
     @abstractmethod
     def obtener_por_referencia(self, referencia: str) -> Pago | None:

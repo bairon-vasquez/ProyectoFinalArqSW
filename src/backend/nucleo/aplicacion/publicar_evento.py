@@ -28,7 +28,8 @@ class ServicioPublicarEvento(PublicarEvento):
     def publicar(self, solicitud: SolicitudPublicarEvento) -> EventoPublicado:
         ahora = self._reloj.ahora()
         with self._unidad_de_trabajo:
-            evento = self._eventos.obtener(solicitud.evento_id)
+            # Bloquea la fila: dos publicaciones, o publicar y editar, van una tras otra.
+            evento = self._eventos.obtener_bloqueado(solicitud.evento_id)
             if evento is None:
                 raise EventoNoEncontrado(f"No existe el evento {solicitud.evento_id}.")
             evento.publicar(ahora)

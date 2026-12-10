@@ -15,6 +15,7 @@ from adaptadores.salida.persistencia.mapeadores import (
     comprador_a_dominio,
     evento_a_dominio,
     evento_a_modelo,
+    localidad_a_modelo,
     pago_a_dominio,
     pago_a_modelo,
     reserva_a_dominio,
@@ -70,6 +71,14 @@ class RepositorioEventosSQL(RepositorioEventos):
         evento = evento_a_dominio(sesion.get_one(EventoModelo, bloqueada.evento_id))
         return evento, next(loc for loc in evento.localidades if loc.id == localidad_id)
 
+    def obtener_por_localidad(self, localidad_id: int) -> tuple[Evento, Localidad] | None:
+        sesion = self._unidad_de_trabajo.sesion
+        modelo = sesion.get(LocalidadModelo, localidad_id)
+        if modelo is None:
+            return None
+        evento = evento_a_dominio(sesion.get_one(EventoModelo, modelo.evento_id))
+        return evento, next(loc for loc in evento.localidades if loc.id == localidad_id)
+
     def obtener_bloqueado(self, evento_id: int) -> Evento | None:
         sesion = self._unidad_de_trabajo.sesion
         bloqueado = sesion.scalars(
@@ -99,6 +108,21 @@ class RepositorioEventosSQL(RepositorioEventos):
         sesion = self._unidad_de_trabajo.sesion
         sesion.get_one(EventoModelo, evento.id).estado = evento.estado
         sesion.flush()
+
+    def reemplazar(self, evento: Evento) -> Evento:
+        sesion = self._unidad_de_trabajo.sesion
+        modelo = sesion.get_one(EventoModelo, evento.id)
+        modelo.nombre = evento.nombre
+        modelo.fecha = evento.fecha
+        modelo.hora_inicio = evento.hora_inicio
+        modelo.lugar = evento.lugar
+        # Primero se borran las anteriores: un nombre que se conserva chocaría con la
+        # restricción de nombre único por evento.
+        modelo.localidades.clear()
+        sesion.flush()
+        modelo.localidades.extend(localidad_a_modelo(loc) for loc in evento.localidades)
+        sesion.flush()
+        return evento_a_dominio(modelo)
 
     def listar_borradores(self) -> list[Evento]:
         """En el orden en que se registraron, con las localidades leídas en una sola consulta."""
@@ -330,6 +354,16 @@ class RepositorioPagosSQL(RepositorioPagos):
 
     def obtener(self, pago_id: int) -> Pago | None:
         modelo = self._unidad_de_trabajo.sesion.get(PagoModelo, pago_id)
+        return None if modelo is None else pago_a_dominio(modelo)
+
+    def obtener_ultimo(self, reserva_id: int) -> Pago | None:
+        consulta = (
+            select(PagoModelo)
+            .where(PagoModelo.reserva_id == reserva_id)
+            .order_by(PagoModelo.id.desc())
+            .limit(1)
+        )
+        modelo = self._unidad_de_trabajo.sesion.scalars(consulta).one_or_none()
         return None if modelo is None else pago_a_dominio(modelo)
 
     def obtener_por_referencia(self, referencia: str) -> Pago | None:
