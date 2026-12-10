@@ -24,7 +24,7 @@ Equipo **LasPalomas**. El detalle de las responsabilidades y la revisión cruzad
 | [docs/priorizacion.md](docs/priorizacion.md) | Decisiones sobre el orden del backlog | Disponible |
 | [docs/arquitectura.md](docs/arquitectura.md) | Documento de arquitectura completo, con la deuda técnica aceptada | Disponible |
 | [docs/adr/](docs/adr/) | Decisiones de arquitectura (ADR-001 a ADR-009) | Disponible |
-| [docs/vistas/](docs/vistas/) | Vistas 4+1: están la lógica, la de desarrollo y las secuencias de CU-06, CU-07 y CU-08; faltan procesos y física | En construcción |
+| [docs/vistas/](docs/vistas/) | Vistas 4+1: lógica, procesos, desarrollo, física y las secuencias de CU-04 y de CU-06 a CU-10 | Disponible |
 | [specs/](specs/) | Una carpeta por caso de uso: `spec.md`, `plan.md`, `tasks.md` y `validacion.md` | CU-01 a CU-12 |
 | [docs/demo.md](docs/demo.md) | Guion de la demostración del cambio de pasarela (OB-03) | Disponible |
 | [docs/equipo/](docs/equipo/) | Normas, roles, estándares, lista de verificación de revisión y backlog | Disponible |
