@@ -85,7 +85,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU02-E10
       Depende de: T-02-11
       Responsable: Bairon Vásquez · Estimación: 0,75 h
-- [ ] T-02-13 Ruta de la pantalla
+- [x] T-02-13 Ruta de la pantalla
       Archivos: src/frontend/src/app/admin/admin.routes.ts
       Escenarios: CU02-E10
       Depende de: T-02-12
