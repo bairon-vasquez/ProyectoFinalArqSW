@@ -98,7 +98,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Validación y documentación
 
-- [ ] T-02-15 Validar los escenarios y llenar `validacion.md`, incluida la concurrencia y CU03-E04
+- [x] T-02-15 Validar los escenarios y llenar `validacion.md`, incluida la concurrencia y CU03-E04
       Archivos: specs/002-editar-evento/validacion.md
       Escenarios: CU02-E01 a E10
       Depende de: T-02-06, T-02-10, T-02-14
