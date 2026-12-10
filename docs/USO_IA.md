@@ -1,6 +1,6 @@
 # Registro de uso de IA
 
-Equipo LasPalomas · Iteración 1 · Consolidado el 04/12/2026 por Mariana García (E-05, issue #99)
+Equipo LasPalomas · Iteraciones 1 y 2 · Iteración 1 consolidada el 04/12/2026 (E-05, issue #99) e iteración 2 el 09/12/2026 (E-10, issue #261), por Mariana García
 
 Cada fila copia, sin cambios, la línea "USO_IA" de la descripción del pull request integrado en `main` que trae el commit de la tarea (`gh pr list --state merged` y `git log`). Cuando el PR agrupa varias tareas, la línea se repite. Cuando el PR no la tiene, se dice y no se reconstruye.
 
@@ -127,3 +127,43 @@ Cada fila copia, sin cambios, la línea "USO_IA" de la descripción del pull req
 | CU-12 | [#194](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/194) | USO_IA (reconstruida el 08/12/2026): Claude Code, CU-12; el agente generó: la especificación, las decisiones D-01 a D-07, los ajustes de la vista de desarrollo, el glosario y `drivers.md` y el texto del pull request; la persona corrigió: no se realizaron cambios |
 | CU-04 | [#195](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/195) | USO_IA (reconstruida el 08/12/2026): Claude Code, CU-04; el agente generó: la especificación, las decisiones D-01 a D-14, la DT-08, el enlace en `drivers.md` y el texto del pull request; la persona corrigió: no se realizaron cambios |
 | CU-01 y CU-03 | [#224](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/224) | USO_IA: Claude Code, CU-01 y CU-03; el agente generó: el resumen de las validaciones, el cambio de estado a revisadas, la DT-09 y el texto del pull request; la persona corrigió: nada; se revisó |
+
+
+## Iteración 2
+
+Consolidado el 09/12/2026 por Mariana García (E-10, issue #261): los pull requests #225 a #276, que no estaban en la tabla anterior.
+
+- Pull requests: 27. Con línea USO_IA en su descripción: 21. Sin ella: 6.
+- De esas 21 líneas, 13 decían qué corrigió la persona y 8 lo dejaron vacío.
+- **†** La parte de la corrección estaba vacía y se completó aquí con la confirmación del equipo: no hubo correcciones. La descripción del pull request no se editó.
+- Las líneas marcadas como "reconstruida" son de pull requests de Mariana García que no la traían; lo que generó el agente sale de sus archivos. Las de #230 y #231 no se reconstruyen.
+
+| Tarea | PR | Línea USO_IA |
+|---|---|---|
+| E-05 | [#225](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/225) | USO_IA: Claude Code; el agente generó: las filas y la nota de `docs/USO_IA.md` y este texto; la persona corrigió: nada; solo revisamos y validamos † |
+| E-05 | [#226](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/226) | USO_IA: Claude Code; el agente generó: las filas del registro y este texto; la persona corrigió: sucedió conflictos con el uso de ia de Sergio ya que se había integrado antes se soluciono y se puso solo los de Bairon |
+| E-05 | [#227](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/227) | USO_IA: Claude Code, E-05; el agente generó: las filas y líneas reconstruidas de `USO_IA.md`, los textos del acta, la revalidación de O-01 y este texto; la persona corrigió: la redacción de las líneas sin cambios. |
+| T-08-02 y T-08-03 | [#228](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/228) | USO_IA: Claude Code, T-08-02 y T-08-03; el agente generó: las clases, la función, las excepciones, las verificaciones y este texto; la persona corrigió: nada; solo revisamos y validamos † |
+| Validaciones CU-05 a CU-07 | [#229](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/229) | USO_IA (reconstruida el 09/12/2026): Claude Code, validaciones de CU-05 a CU-07; el agente generó: el cambio de estado a revisadas y el texto del pull request; la persona corrigió: nada; solo revisamos y validamos |
+| ADR-005 | [#230](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/230) | El pull request no trae la línea USO_IA. |
+| CU-10 | [#231](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/231) | El pull request no trae la línea USO_IA. |
+| CU-12 | [#232](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/232) | USO_IA (reconstruida el 09/12/2026): Claude Code, CU-12; el agente generó: el plan, las tareas y el texto del pull request; la persona corrigió: nada; solo revisamos y validamos |
+| T-08-04 a T-08-06 y T-08-08 a T-08-11 | [#233](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/233) | USO_IA: Claude Code, T-08-04, 05, 06, 08, 09, 10 y 11; el agente generó: el código y las pruebas temporales; la persona corrigió: nada solo reviso lo que realizo claude |
+| CU-09 | [#234](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/234) | USO_IA: Claude Code, CU-09; el agente generó: la D-14 en la spec, el plan, las tareas, el código de T-09-01 a T-09-10, la validación y este texto; la persona corrigió: nada; solo revisamos y validamos † |
+| CU-12 | [#235](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/235) | USO_IA (reconstruida el 09/12/2026): Claude Code, CU-12; el agente generó: el código, la validación, los documentos y el texto del pull request; la persona corrigió: nada; solo revisamos y validamos |
+| T-08-12 a T-08-17 | [#236](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/236) | USO_IA: Claude Code, T-08-12 a T-08-17; el agente generó: el código y las pruebas temporales; la persona corrigió: nada; solo revisamos y validamos † |
+| CU-04 | [#244](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/244) | USO_IA (reconstruida el 09/12/2026): Claude Code, CU-04; el agente generó: el plan y el texto del pull request; la persona corrigió: nada; solo revisamos y validamos |
+| T-08-07 y T-08-18 a T-08-23 | [#251](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/251) | USO_IA: Claude Code, T-08-07 y T-08-18 a T-08-23; el agente generó: el código, los documentos, la validación y las pruebas temporales; la persona corrigió: nada; solo revisamos y validamos † |
+| CU-08 | [#252](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/252) | USO_IA: Claude Code, H-01 de CU-08; el agente generó: el cambio en los dos documentos; la persona corrigió: nada; solo revisamos y validamos † |
+| CU-10 | [#253](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/253) | USO_IA: Claude Code, CU-10; el agente generó: plan, tareas, código y validación; la persona corrigió: nada; solo revisamos y validamos |
+| CU-04 | [#254](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/254) | USO_IA: Claude Code, tareas de CU-04; el agente generó: el borrador de tasks.md; la persona corrigió: nada; solo revisamos y validamos |
+| CU-09 | [#267](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/267) | USO_IA: Claude Code, CU-09; el agente generó: el código del aviso y la validación; la persona corrigió: nada; solo revisamos y validamos |
+| T-04-01 a T-04-15 | [#268](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/268) | USO_IA: Claude Code, núcleo de CU-04; el agente generó: código y prueba del servicio; la persona corrigió: nada; solo revisamos y validamos |
+| E-14 | [#269](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/269) | USO_IA: Claude Code, E-14; el agente generó: los cambios del acta a partir de los `tasks.md`, los issues y las respuestas del equipo; la persona corrigió: la capacidad y el reparto de CU-02. |
+| T-07-24 | [#270](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/270) | USO_IA: Claude Code, revalidación de CU-07; el agente generó: la ejecución de los escenarios y la sección de validación; la persona corrigió: nada; solo revisamos y validamos |
+| T-04-16 a T-04-23 | [#271](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/271) | USO_IA: Claude Code, T-04-16 a T-04-23; el agente generó: el código de la API, la composición y la pantalla; la persona corrigió: nada; solo revisamos y validamos † |
+| T-04-24 | [#272](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/272) | USO_IA: Claude Code, validación de CU-04; el agente generó: la ejecución de los escenarios y validacion.md; la persona corrigió: nada; solo revisamos y validamos |
+| T-03-06 | [#273](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/273) | USO_IA: Claude Code, revalidación de CU03-E06; el agente generó: la ejecución del escenario y la sección de validación; la persona corrigió: nada; solo revisamos y validamos |
+| E-08 | [#274](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/274) | USO_IA: Claude Code, E-08; el agente generó: los cambios de arquitectura.md; la persona corrigió: con la revisión de Sergio, cerrar la DT-10 y enlazar la validación de CU-04 |
+| T-07-25 | [#275](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/275) | USO_IA: Claude Code, CU-07; el agente generó: la reproducción, el cambio de código, el ajuste del ADR-006 y del plan, las pruebas y el texto de este pull request; la persona corrigió: nada; solo revisamos y validamos |
+| CU-02 y CU-11 | [#276](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/276) | USO_IA: Claude Code, CU-02 y CU-11; el agente generó: las especificaciones, planes, tareas, código y validaciones; la persona corrigió: nada; solo revisamos y validamos † |
