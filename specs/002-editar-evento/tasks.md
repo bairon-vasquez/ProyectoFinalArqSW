@@ -41,7 +41,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU02-E01 a E06, E08
       Depende de: T-02-01, T-02-02, T-02-03
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-02-06 Publicar bloquea el evento (DT-09, issue #257)
+- [x] T-02-06 Publicar bloquea el evento (DT-09, issue #257)
       Archivos: src/backend/nucleo/aplicacion/publicar_evento.py
       Escenarios: CU02-E09
       Depende de: ninguna
