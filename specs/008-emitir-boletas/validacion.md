@@ -1,6 +1,6 @@
 # Validación CU-08: Emitir y enviar boletas con QR
 
-Revisa: Mariana García (gerente de calidad y proceso) · Estado: pendiente de revisión · Ejecutada el 08/12/2026 sobre `feature/T-08-07-boletas-composicion` en `039f4d5` (T-08-23), por Bairon Vásquez con el agente de IA
+Revisa: Mariana García (gerente de calidad y proceso) · Estado: revisada por Mariana García, 09/12/2026 · Ejecutada el 08/12/2026 sobre `feature/T-08-07-boletas-composicion` en `039f4d5` (T-08-23), por Bairon Vásquez con el agente de IA
 
 Spec: [spec.md](spec.md). Formato de [prompts/5-validar.md](../../prompts/5-validar.md).
 

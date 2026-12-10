@@ -37,7 +37,7 @@ Este catálogo se deja en tabla porque el enunciado pide la columna "Se especifi
 | CU-07 | Pagar reserva | Comprador (usa la pasarela) | **Sí** | RN-06, RN-11. Aprobado, rechazado o pendiente | [007](../specs/007-pagar-reserva/spec.md) |
 | CU-08 | Emitir y enviar boletas con QR | Sistema, al confirmarse el pago (usa la mensajería) | **Sí** | RN-08 | [008](../specs/008-emitir-boletas/spec.md) |
 | CU-09 | Vencer reservas sin pago confirmado | Sistema, por el reloj | **Sí** | RN-05, RN-03: libera el cupo a los 10 minutos | [009](../specs/009-vencer-reservas/spec.md) |
-| CU-10 | Procesar la confirmación de la pasarela | Pasarela de pago | **Sí** | RN-06, RN-07, RN-11, S-11, S-12. Incluye la confirmación tardía y el reembolso automático | sin especificar |
+| CU-10 | Procesar la confirmación de la pasarela | Pasarela de pago | **Sí** | RN-06, RN-07, RN-11, S-11, S-12. Incluye la confirmación tardía y el reembolso automático | [010](../specs/010-procesar-confirmacion/spec.md) |
 | CU-11 | Consultar el estado de la reserva y del pago | Comprador | No | RN-06: quien tiene un pago pendiente necesita verlo | [011](../specs/011-consultar-estado-reserva/spec.md) |
 | CU-12 | Acceder a la parte de administración | Organizador | No | S-03 y [ADR-008](adr/ADR-008-acceso-organizador.md): una clave de administración única en el `.env`; no hay organizador que cargar | [012](../specs/012-acceso-administracion/spec.md) |
 

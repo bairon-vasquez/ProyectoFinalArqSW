@@ -1,6 +1,6 @@
 # Validación CU-10: Procesar la confirmación de la pasarela
 
-Autor: Sergio Velásquez · Estado: pendiente de revisión · Ejecutada el 2026-12-08 sobre `feature/CU-10-procesar-confirmacion` en `a252ca0`
+Autor: Sergio Velásquez · Estado: revisada por Mariana García, 09/12/2026 · Ejecutada el 2026-12-08 sobre `feature/CU-10-procesar-confirmacion` en `a252ca0`
 
 Spec: [spec.md](spec.md). **Resumen:** los **22 escenarios cumplen**, con `simulada_a` y con `simulada_b`. Quedan dos observaciones al final.
 

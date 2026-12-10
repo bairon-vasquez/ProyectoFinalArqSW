@@ -110,6 +110,19 @@ Estado al 09/12/2026. Las horas y el avance de cada caso de uso salen de su `tas
 - **Compartida:** 1 h.
 - **Total:** 58,75 h. De ellas, 49,25 h son de casos de uso, frente a las 36 h de la matriz.
 
+### Cierre: estimaciones y avance (09/12/2026, E-11)
+
+La lista anterior se conserva como estaba. Cambios hasta `main` en `ea52613`:
+
+- **CU-04:** las 24 tareas en `main` y [validado](../../../specs/004-cancelar-evento/validacion.md).
+- **CU-02:** descompuesto en 16 tareas, 4,5 h (antes 3 h). Todas en `main` ([tareas](../../../specs/002-editar-evento/tasks.md)).
+- **CU-11:** descompuesto en 14 tareas, 3,75 h (antes 3 h). Todas en `main` ([tareas](../../../specs/011-consultar-estado-reserva/tasks.md)).
+- **T-03-07:** resuelta dentro de CU-02 (T-02-06), así que su hora no se suma aparte.
+- **T-03-06, T-07-24, T-07-25 y E-08:** en `main`.
+- **Total estimado:** 60 h (Sergio Velásquez 20 h, Mariana García 20,75 h, Bairon Vásquez 19,25 h), frente a 57,6 h de capacidad.
+
+Los siete casos de uso de la sección 4.2 quedaron construidos; no se aplicó el orden de recorte. Lo que sigue abierto está en el tablero.
+
 ## 6. Riesgos
 
 - **R-01.** **No alcanzar con el tiempo** ([visión](../../vision.md#riesgos)): 58,75 h de trabajo frente a 57,6 h de capacidad. Además, en la iteración 1 las tareas detalladas superaron las horas de la matriz (32,25 h frente a 29 h). *Mitigación:* ejecutar por prioridad y aplicar el orden de recorte.

@@ -1,6 +1,6 @@
 # Validación CU-11: Consultar el estado de la reserva y del pago
 
-Ejecutó: Bairon Vásquez · Revisa: Mariana García · Estado: pendiente de revisión · Ejecutada el 2026-12-09 sobre `feature/CU-02-CU-11` en `0342377` (T-11-14)
+Ejecutó: Bairon Vásquez · Revisa: Mariana García · Estado: revisada por Mariana García, 09/12/2026 · Ejecutada el 2026-12-09 sobre `feature/CU-02-CU-11` en `0342377` (T-11-14)
 
 Spec: [spec.md](spec.md). Formato de [prompts/5-validar.md](../../prompts/5-validar.md).
 

@@ -1,6 +1,6 @@
 # Validación CU-09: Vencer reservas sin pago confirmado
 
-Autor: Sergio Velásquez · Estado: pendiente de revisión · Ejecutada el 2026-12-09 sobre `feature/T-09-11-aviso-vencer-reservas` en `cdacb8b`
+Autor: Sergio Velásquez · Estado: revisada por Mariana García, 09/12/2026 · Ejecutada el 2026-12-09 sobre `feature/T-09-11-aviso-vencer-reservas` en `cdacb8b`
 
 Spec: [spec.md](spec.md). **Resumen:** los **17 escenarios cumplen**. E15 y E16 se validaron con CU-10; los otros 15, en esta corrida.
 
