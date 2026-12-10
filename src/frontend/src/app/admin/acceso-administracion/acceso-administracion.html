@@ -12,4 +12,12 @@
   </form>
 }
 
+<nav class="subnavegacion" aria-label="Administración">
+  <a routerLink="/admin" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">
+    Registrar evento
+  </a>
+  <a routerLink="/admin/borradores" routerLinkActive="activo">Borradores</a>
+  <a routerLink="/admin/publicados" routerLinkActive="activo">Publicados</a>
+</nav>
+
 <router-outlet />

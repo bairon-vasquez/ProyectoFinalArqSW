@@ -1,1 +1,350 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilos globales (docs/mejoras/mejora-visual-frontend). Apuntan a las etiquetas que ya usan las
+   plantillas; las clases son solo para lo que una etiqueta no distingue. */
+
+:root {
+  --fondo: #f4f4f8;
+  --superficie: #ffffff;
+  --texto: #1d1d27;
+  --texto-suave: #52525f;
+  --borde: #d6d6e0;
+  --principal: #3a2d8f;
+  --principal-oscuro: #2a1f6e;
+  --radio: 0.6rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+}
+
+/* Encabezado y navegación */
+
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem max(1rem, calc((100% - 56rem) / 2));
+  background: var(--principal);
+  color: #ffffff;
+}
+
+.marca {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.encabezado nav,
+.subnavegacion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.encabezado nav a {
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radio);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.encabezado nav a:hover {
+  background: var(--principal-oscuro);
+}
+
+.encabezado nav a.activo {
+  background: #ffffff;
+  color: var(--principal);
+  font-weight: 600;
+}
+
+.subnavegacion {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 0;
+}
+
+.subnavegacion a {
+  padding: 0.35rem 0.75rem;
+  border-bottom: 3px solid transparent;
+  text-decoration: none;
+}
+
+.subnavegacion a.activo {
+  border-bottom-color: var(--principal);
+  font-weight: 600;
+}
+
+/* Contenido */
+
+main {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+}
+
+h1 {
+  margin: 0.5rem 0 1rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+a {
+  color: var(--principal);
+}
+
+section {
+  margin-bottom: 1rem;
+  padding: 1.25rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+section > p {
+  margin-top: 0;
+  color: var(--texto-suave);
+  overflow-wrap: anywhere;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: minmax(8rem, max-content) 1fr;
+  gap: 0.35rem 1.25rem;
+}
+
+dt {
+  color: var(--texto-suave);
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+li {
+  overflow-wrap: anywhere;
+}
+
+/* Tablas */
+
+table {
+  width: 100%;
+  margin: 0.75rem 0;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+}
+
+th {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Formularios */
+
+main > form {
+  margin-bottom: 1rem;
+  padding: 1.25rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #8a8a99;
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0 0 1rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+legend {
+  padding: 0 0.35rem;
+  font-weight: 600;
+}
+
+button,
+a.boton {
+  display: inline-block;
+  margin: 0 0.25rem 0.25rem 0;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--principal);
+  border-radius: var(--radio);
+  background: var(--principal);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled),
+a.boton:hover {
+  background: var(--principal-oscuro);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* La barra de la clave queda fuera de <main> */
+
+app-acceso-administracion > form,
+app-acceso-administracion > p {
+  max-width: 56rem;
+  margin: 0.75rem auto 0;
+  padding: 0 1rem;
+}
+
+app-acceso-administracion > form input {
+  margin-right: 0.5rem;
+}
+
+/* Mensajes. El texto dice qué pasó; el color solo lo refuerza. */
+
+[role='alert'],
+p[role='status'],
+.resultado,
+.aviso {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid;
+  border-left-width: 0.4rem;
+  border-radius: var(--radio);
+  overflow-wrap: anywhere;
+}
+
+p[role='status'] {
+  background: #eef2ff;
+  border-color: #3f51b5;
+  color: #1f2a6b;
+}
+
+[role='alert'],
+.resultado--rechazado,
+.resultado--vencida,
+.resultado--anulada,
+.resultado--sin-confirmar {
+  background: #fdeeee;
+  border-color: #a4161a;
+  color: #7c1013;
+}
+
+.resultado--aprobado,
+.resultado--confirmada {
+  background: #e9f7ee;
+  border-color: #1e7a3c;
+  color: #14562a;
+}
+
+.resultado--pendiente,
+.resultado--iniciado,
+.resultado--vigente,
+.aviso {
+  background: #fff6e0;
+  border-color: #9a6700;
+  color: #6b4700;
+}
+
+.resultado--reembolsado {
+  background: #e8f4fb;
+  border-color: #0b6a96;
+  color: #084d6d;
+}
+
+.resultado p {
+  margin: 0.25rem 0;
+}
+
+.destacado {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+/* Teclado */
+
+/* En fecha y hora el foco puede estar en el botón interno del campo, por eso :focus-within. */
+:focus-visible,
+input[type='date']:focus-within,
+input[type='time']:focus-within {
+  outline: 3px solid #d97706;
+  outline-offset: 2px;
+}
+
+.encabezado :focus-visible {
+  outline-color: #ffd54a;
+}
+
+/* Celular */
+
+@media (max-width: 30rem) {
+  section,
+  main > form {
+    padding: 0.9rem;
+  }
+
+  th,
+  td {
+    padding: 0.45rem 0.25rem;
+    font-size: 0.9rem;
+  }
+
+  a.boton {
+    padding: 0.4rem 0.6rem;
+  }
+
+  dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  dd {
+    margin-bottom: 0.5rem;
+  }
+}

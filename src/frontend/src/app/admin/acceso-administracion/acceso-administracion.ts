@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { ClaveAdministracion } from '../../api/clave-administracion';
 
@@ -10,7 +10,7 @@ import { ClaveAdministracion } from '../../api/clave-administracion';
  */
 @Component({
   selector: 'app-acceso-administracion',
-  imports: [ReactiveFormsModule, RouterOutlet],
+  imports: [ReactiveFormsModule, RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './acceso-administracion.html',
 })
 export class AccesoAdministracion {

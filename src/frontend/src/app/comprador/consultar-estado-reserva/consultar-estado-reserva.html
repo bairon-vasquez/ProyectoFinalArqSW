@@ -17,7 +17,9 @@
 
   @if (estado(); as reserva) {
     <section role="status">
-      <h2>Reserva {{ reserva.reserva_id }}: {{ reserva.estado }}</h2>
+      <div [class]="'resultado resultado--' + reserva.estado">
+        <h2>Reserva {{ reserva.reserva_id }}: {{ reserva.estado }}</h2>
+      </div>
       <dl>
         <dt>Evento</dt>
         <dd>
@@ -40,13 +42,15 @@
       </dl>
 
       @if (reserva.pago; as pago) {
-        <p>Estado del pago: {{ pago.estado }}</p>
-        @if (pago.referencia) {
-          <p>Referencia: {{ pago.referencia }}</p>
-        }
-        @if (pago.motivo) {
-          <p>Motivo: {{ pago.motivo }}</p>
-        }
+        <div [class]="'resultado resultado--' + pago.estado">
+          <p>Estado del pago: {{ pago.estado }}</p>
+          @if (pago.referencia) {
+            <p>Referencia: {{ pago.referencia }}</p>
+          }
+          @if (pago.motivo) {
+            <p>Motivo: {{ pago.motivo }}</p>
+          }
+        </div>
       } @else {
         <p>Esta reserva todavía no tiene un pago.</p>
       }
