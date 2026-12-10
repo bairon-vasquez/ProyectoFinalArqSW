@@ -8,13 +8,16 @@ from fastapi import APIRouter, status
 
 from adaptadores.entrada.api.esquemas import (
     EsquemaError,
+    EsquemaEstadoDeReserva,
     EsquemaEventoEnCartelera,
     EsquemaReservaCreada,
     EsquemaResultadoPagarReserva,
+    EsquemaSolicitudEstadoReserva,
     EsquemaSolicitudPagarReserva,
     EsquemaSolicitudReserva,
 )
 from nucleo.puertos.entrada.consultar_cartelera import ConsultarCartelera
+from nucleo.puertos.entrada.consultar_estado_reserva import ConsultarEstadoReserva
 from nucleo.puertos.entrada.pagar_reserva import PagarReserva
 from nucleo.puertos.entrada.reservar_boletas import ReservarBoletas
 
@@ -80,5 +83,29 @@ def crear_rutas_cartelera(consultar_cartelera: ConsultarCartelera) -> APIRouter:
         No pide identificarse; sin eventos responde una lista vacía.
         """
         return [EsquemaEventoEnCartelera.desde_dto(e) for e in consultar_cartelera.consultar()]
+
+    return rutas
+
+
+# Errores de la consulta para el contrato OpenAPI (plan de CU-11); los traduce errores.py.
+ERRORES_DE_LA_CONSULTA: dict[int | str, dict[str, Any]] = {
+    404: {
+        "model": EsquemaError,
+        "description": "No hay una reserva con ese número y ese documento.",
+    },
+    422: {"model": EsquemaError, "description": "Falta el número de la reserva o el documento."},
+}
+
+
+def crear_rutas_estado_reserva(consultar_estado: ConsultarEstadoReserva) -> APIRouter:
+    rutas = APIRouter(tags=["comprador"])
+
+    @rutas.post("/reservas/consulta", responses=ERRORES_DE_LA_CONSULTA)
+    def consultar_estado_de_reserva(
+        solicitud: EsquemaSolicitudEstadoReserva,
+    ) -> EsquemaEstadoDeReserva:
+        """Estado de una reserva y de su último pago (CU-11). Es POST para que el documento no
+        quede en la dirección."""
+        return EsquemaEstadoDeReserva.desde_dto(consultar_estado.consultar(solicitud.a_dto()))
 
     return rutas
