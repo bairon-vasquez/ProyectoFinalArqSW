@@ -19,7 +19,7 @@ Lo mínimo que vale la pena son las tres primeras (1,5 h).
       Escenarios: MV-E02, MV-E07, MV-E08, MV-E09
       Depende de: T-MV-02
 
-- [ ] T-MV-04 Agrega la navegación de la administración (0,25 h)
+- [x] T-MV-04 Agrega la navegación de la administración (0,25 h)
       Archivos: src/frontend/src/app/admin/acceso-administracion/ (plantilla y componente)
       Escenarios: MV-E03
       Depende de: T-MV-03
