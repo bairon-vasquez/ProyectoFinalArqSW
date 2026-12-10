@@ -1,10 +1,12 @@
 # Validación CU-12: Acceder a la parte de administración
 
-Revisa: Bairon Vásquez · Estado: pendiente de revisión · Ejecutada el 08/12/2026 sobre `feature/CU-12-acceso-administracion` en `b6dc5f3` (T-12-12)
+Revisa: Bairon Vásquez · Estado: revisada por Bairon Vásquez, 09/12/2026 · Ejecutada el 08/12/2026 sobre `feature/CU-12-acceso-administracion` en `b6dc5f3` (T-12-12)
 
 Spec: [spec.md](spec.md). Formato de [prompts/5-validar.md](../../prompts/5-validar.md).
 
 **Resumen:** los 11 escenarios **cumplen** y la validación arquitectónica no encontró incumplimientos.
+
+**Repetición en la revisión (09/12/2026, `main` en `65f8841`):** Bairon Vásquez pidió al agente de IA repetir los escenarios en un clon limpio, con PostgreSQL 16 temporal. Los 11 volvieron a cumplir (E04 por revisión de código, en `rutas_admin.py:69`), y `ruff`, `mypy` (73 archivos) e `lint-imports` pasan.
 
 **Repetición tras integrar `main` (`c59c2fd`, con el PR #233 de CU-08):** E01 a E03, E05 a E09 y E11 dieron los mismos resultados (20:36:06 a 20:37:03), y `ruff`, `mypy` (56 archivos) e `lint-imports` pasan. La integración no cambió el frontend. Las horas de las tablas son de la primera corrida.
 

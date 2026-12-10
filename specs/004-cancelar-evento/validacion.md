@@ -1,10 +1,12 @@
 # Validación CU-04: Cancelar evento
 
-Ejecutó: Mariana García · Revisa: Bairon Vásquez · Estado: pendiente de revisión · Ejecutada el 2026-12-09 sobre `main` en `3669368` (T-04-24)
+Ejecutó: Mariana García · Revisa: Bairon Vásquez · Estado: revisada por Bairon Vásquez, 09/12/2026 · Ejecutada el 2026-12-09 sobre `main` en `3669368` (T-04-24)
 
 Spec: [spec.md](spec.md). Formato de [prompts/5-validar.md](../../prompts/5-validar.md).
 
 **Resumen:** los 21 escenarios **cumplen**. No se corrigió código.
+
+**Repetición en la revisión (09/12/2026, `main` en `65f8841`):** Bairon Vásquez pidió al agente de IA repetir los escenarios en un clon limpio, con PostgreSQL 16 temporal. Los 21 volvieron a cumplir: E01 a E15 y E19 a E21 por la API con las dos pasarelas, E16 en Edge, y E17 y E18 cambiando solo la configuración.
 
 ## Entorno
 
