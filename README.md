@@ -25,7 +25,7 @@ Equipo **LasPalomas**. El detalle de las responsabilidades y la revisión cruzad
 | [docs/arquitectura.md](docs/arquitectura.md) | Documento de arquitectura completo, con la deuda técnica aceptada | Disponible |
 | [docs/adr/](docs/adr/) | Decisiones de arquitectura (ADR-001 a ADR-009) | Disponible |
 | [docs/vistas/](docs/vistas/) | Vistas 4+1: están la lógica, la de desarrollo y las secuencias de CU-06, CU-07 y CU-08; faltan procesos y física | En construcción |
-| [specs/](specs/) | Una carpeta por caso de uso: `spec.md`, `plan.md`, `tasks.md` y `validacion.md` | CU-01, CU-03 a CU-10 y CU-12 |
+| [specs/](specs/) | Una carpeta por caso de uso: `spec.md`, `plan.md`, `tasks.md` y `validacion.md` | CU-01 a CU-12 |
 | [docs/demo.md](docs/demo.md) | Guion de la demostración del cambio de pasarela (OB-03) | Disponible |
 | [docs/equipo/](docs/equipo/) | Normas, roles, estándares, lista de verificación de revisión y backlog | Disponible |
 
@@ -190,11 +190,11 @@ npm start
 
 Use `npm ci` y no `npm install`: con npm 10, `npm install` reescribe `package-lock.json` y el repositorio deja de estar limpio.
 
-La aplicación se sirve en `http://localhost:4200`, el origen que permite `CORS_ORIGEN` en `.env`. La cartelera está en `http://localhost:4200/comprador`.
+La aplicación se sirve en `http://localhost:4200`, el origen que permite `CORS_ORIGEN` en `.env`. La cartelera está en `http://localhost:4200/comprador` y la consulta del estado de una reserva, con su número y el documento del comprador, en `http://localhost:4200/comprador/estado`.
 
 ### Entrar a la administración
 
-Las pantallas de administración están en `http://localhost:4200/admin` (registrar un evento), `http://localhost:4200/admin/borradores` (publicar) y `http://localhost:4200/admin/publicados` (cancelar). Escriba la clave que puso en `CLAVE_ADMINISTRACION`. Se conserva mientras dure la pestaña; "Olvidar clave" la borra.
+Las pantallas de administración están en `http://localhost:4200/admin` (registrar un evento), `http://localhost:4200/admin/borradores` (editar y publicar) y `http://localhost:4200/admin/publicados` (cancelar). Escriba la clave que puso en `CLAVE_ADMINISTRACION`. Se conserva mientras dure la pestaña; "Olvidar clave" la borra.
 
 Las solicitudes directas a la API llevan la clave en la cabecera `X-Clave-Administracion`; en `http://localhost:8000/docs` se escribe con el botón "Authorize". Sin ella, o con otra, la API responde 401. Para cambiar la clave, edítela en `.env` y reinicie el backend.
 
