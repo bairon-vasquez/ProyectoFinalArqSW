@@ -34,7 +34,7 @@ Lo mínimo que vale la pena son las tres primeras (1,5 h).
       Escenarios: MV-E05, MV-E06
       Depende de: T-MV-03
 
-- [ ] T-MV-07 Distingue los resultados del pago (0,25 h)
+- [x] T-MV-07 Distingue los resultados del pago (0,25 h)
       Archivos: src/frontend/src/app/comprador/pagar-reserva/pagar-reserva.html
       Escenarios: MV-E07
       Depende de: T-MV-03
