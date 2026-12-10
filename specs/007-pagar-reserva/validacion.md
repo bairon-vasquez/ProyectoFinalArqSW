@@ -478,7 +478,13 @@ index 6972842..a43bc59 100644
 
 ## Revalidación después de CU-10 (2026-12-09, `59517c0`, T-07-24)
 
-Ejecutó: Mariana García · Revisa: Sergio Velásquez · Estado: pendiente de revisión.
+Ejecutó: Mariana García · Revisa: Sergio Velásquez · Estado: revisada por Sergio Velásquez, 09/12/2026.
+
+**Repetición en la revisión (09/12/2026, `main` en `3e2d55f`):** Sergio Velásquez pidió al agente de IA repetir las pruebas por la API, con PostgreSQL 17 temporal y una base vacía por pasarela. Con `simulada_a` y `simulada_b`, los 12 escenarios y los cuatro casos de aprobado tardío dieron los mismos resultados; Ruff, mypy e import-linter pasan (4 contratos cumplidos) y `git diff --name-only HEAD` quedó vacío. Además se cubrió parte de lo que no se había podido probar:
+
+- Evento cancelado mientras la pasarela responde "aprobado": el pago se reembolsa ("el evento fue cancelado"), la reserva queda `ANULADA` y sin boletas.
+- Pago de una reserva ya anulada: 409 `EventoNoDisponible`, "El evento fue cancelado.", sin llamar a la pasarela ni registrar un pago.
+- Margen de sobreventa en el límite del plazo (T-07-25): con aforo 1, el pago se aprueba, la otra compra recibe `CupoAgotado` y queda una sola boleta ocupada.
 
 CU-10 cambió `ServicioPagarReserva`: un "aprobado" que llega cuando la reserva ya no se puede confirmar se entrega a CU-10 ([ADR-005](../../docs/adr/ADR-005-integracion-pasarelas-mensajeria.md)). Se repitieron los escenarios de la spec y se probó esa regla. Los resultados anteriores no se modifican.
 
