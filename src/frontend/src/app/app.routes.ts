@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'comprador' },
   {
     path: 'admin',
     loadChildren: () => import('./admin/admin.routes').then((m) => m.rutasAdmin),

@@ -4,7 +4,7 @@ Estado: propuesta. [Spec](spec.md) · [Plan](plan.md). Una tarea por commit. Tot
 
 Lo mínimo que vale la pena son las tres primeras (1,5 h).
 
-- [ ] T-MV-01 La raíz redirige a la cartelera (0,25 h)
+- [x] T-MV-01 La raíz redirige a la cartelera (0,25 h)
       Archivos: src/frontend/src/app/app.routes.ts
       Escenarios: MV-E01
       Depende de: ninguna
