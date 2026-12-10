@@ -17,6 +17,7 @@ from adaptadores.entrada.api.esquemas import (
     EsquemaSolicitudEvento,
 )
 from nucleo.puertos.entrada.cancelar_evento import CancelarEvento, SolicitudCancelarEvento
+from nucleo.puertos.entrada.editar_evento import EditarEvento
 from nucleo.puertos.entrada.publicar_evento import PublicarEvento, SolicitudPublicarEvento
 from nucleo.puertos.entrada.registrar_evento import RegistrarEvento
 
@@ -124,5 +125,31 @@ def crear_rutas_cancelacion(cancelar_evento: CancelarEvento) -> APIRouter:
         """Cancela un evento publicado, anula sus reservas, reembolsa y avisa (CU-04)."""
         resumen = cancelar_evento.cancelar(SolicitudCancelarEvento(evento_id))
         return EsquemaResumenCancelacion.desde_dto(resumen)
+
+    return rutas
+
+
+# Errores de la edición para el contrato OpenAPI (plan de CU-02); los traduce errores.py.
+ERRORES_DE_LA_EDICION: dict[int | str, dict[str, Any]] = {
+    404: {"model": EsquemaError, "description": "El evento no existe."},
+    409: {"model": EsquemaError, "description": "El evento no está en borrador."},
+    422: {
+        "model": EsquemaError,
+        "description": "La solicitud no es válida o el evento no cumple una regla.",
+    },
+}
+
+
+def crear_rutas_edicion(editar_evento: EditarEvento) -> APIRouter:
+    rutas = APIRouter(tags=["administración"])
+
+    @rutas.put("/eventos/{evento_id}", responses=ERRORES_DE_LA_EDICION)
+    def editar(
+        evento_id: Annotated[int, Path(ge=1, le=ENTERO_MAXIMO)],
+        solicitud: EsquemaSolicitudEvento,
+    ) -> EsquemaEventoRegistrado:
+        """Cambia los datos y las localidades de un evento en borrador (CU-02)."""
+        evento = editar_evento.editar(solicitud.a_dto_edicion(evento_id))
+        return EsquemaEventoRegistrado.desde_dto(evento)
 
     return rutas

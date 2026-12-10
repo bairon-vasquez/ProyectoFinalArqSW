@@ -54,7 +54,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU02-E01, E03
       Depende de: T-02-02
       Responsable: Bairon Vásquez · Estimación: 0,1 h
-- [ ] T-02-08 Ruta `PUT /eventos/{evento_id}`, protegida
+- [x] T-02-08 Ruta `PUT /eventos/{evento_id}`, protegida
       Archivos: src/backend/adaptadores/entrada/api/rutas_admin.py
       Escenarios: CU02-E01, E04, E06, E07
       Depende de: T-02-07
