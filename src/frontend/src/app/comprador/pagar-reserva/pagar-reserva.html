@@ -2,6 +2,9 @@
   <h1>Pagar reserva {{ reservaId || '' }}</h1>
 
   @if (resumen) {
+    @if (resumen.avisoTarifaGeneral) {
+      <p class="aviso">No se pudo verificar su tipo de público: se aplicó la tarifa general.</p>
+    }
     <dl>
       <dt>Monto</dt>
       <dd>{{ resumen.monto | currency: 'COP' : 'symbol-narrow' : '1.0-0' : 'es-CO' }}</dd>

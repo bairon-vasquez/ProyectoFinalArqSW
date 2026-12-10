@@ -160,7 +160,15 @@ Bash:
 PYTHONPATH=src/backend python -m scripts.cargar_datos
 ```
 
-Carga tres eventos publicados, un evento en borrador y ocho compradores de prueba, y muestra lo que cargó. Los estudiantes y egresados del SIA simulado ya vienen en el archivo que indica `SIA_DATOS`.
+Carga tres eventos publicados, un evento en borrador y ocho compradores de prueba, y muestra lo que cargó. Los estudiantes y egresados del SIA simulado ya vienen en el archivo que indica `SIA_DATOS`. Para probar las tarifas, reserve con uno de estos documentos:
+
+- **Estudiantes (50 %):** `2000000001`, `2000000006` y `2000000007`.
+- **Egresados (30 %):** `2000000002`, `2000000008` y `2000000009`.
+- **Estudiante y egresado (50 %):** `2000000003`.
+- **Sin descuento:** `2000000004`.
+- **El SIA no responde (tarifa general con aviso):** `2000000005`.
+
+El descuento aplica a una sola boleta por evento.
 
 Se puede repetir: los eventos que ya están no se duplican. Para empezar de nuevo, borre la base (se pierden todos sus datos) y repita los pasos 3, 5 y 6:
 

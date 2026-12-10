@@ -4,7 +4,32 @@ Equipo LasPalomas · Iteraciones 1 y 2 · Iteración 1 consolidada el 04/12/2026
 
 Cada fila copia, sin cambios, la línea "USO_IA" de la descripción del pull request integrado en `main` que trae el commit de la tarea (`gh pr list --state merged` y `git log`). Cuando el PR agrupa varias tareas, la línea se repite. Cuando el PR no la tiene, se dice y no se reconstruye.
 
+## Resumen
+
+**Agente usado:** Claude Code. Es el único que usamos.
+
+**Fases en que se usó:** en las cinco fases de SDD, cada una con su prompt:
+
+- **Especificar** ([1-especificar.md](../prompts/1-especificar.md)): redactó las `spec.md` con sus escenarios.
+- **Planear** ([2-planear.md](../prompts/2-planear.md)): redactó los `plan.md`.
+- **Descomponer** ([3-descomponer.md](../prompts/3-descomponer.md)): redactó los `tasks.md` y sus estimaciones.
+- **Implementar** ([4-implementar.md](../prompts/4-implementar.md)): escribió el código del backend y del frontend.
+- **Validar** ([5-validar.md](../prompts/5-validar.md)): ejecutó los escenarios y redactó los `validacion.md`.
+
+También lo usamos para los documentos de arquitectura, el README, las actas, el tablero y las descripciones de los pull requests.
+
+**Qué corrigió el equipo a mano:** casi nada. Cuando algo no estaba bien, pedimos el cambio al agente con un nuevo prompt y revisamos el resultado. Las correcciones hechas a mano que quedaron registradas son:
+
+- La solución de un conflicto entre las líneas de este registro de dos integrantes ([#226](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/226)).
+- La redacción de unas líneas de este registro ([#227](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/227)).
+- La capacidad y el reparto de las tareas de CU-02 ([#269](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/269)).
+- El cierre de la DT-10 y el enlace a la validación de CU-04, tras la revisión de Sergio Velásquez ([#274](https://github.com/bairon-vasquez/ProyectoFinalArqSW/pull/274)).
+
+**Cómo controlamos lo que generó:** cada cambio entró por pull request, la regla de dependencia se verificó sobre el núcleo y cada caso de uso se validó escenario por escenario. Las decisiones de arquitectura las tomó el equipo y están en los [ADR](adr/).
+
 ## Cobertura
+
+Estas cifras y notas son el historial de cómo se fue armando el registro; cada una vale para su fecha. El 09/12/2026 se completaron en las descripciones de los pull requests las líneas que tenían vacía la parte de lo que corrigió la persona.
 
 - Tareas con commit en `main`: **70**. Con línea copiada: **35**. Sin línea: **35**.
 - Pull requests que traen esas tareas: 37. Sin línea USO_IA: 16 (#134, #135, #136, #137, #139, #142, #144, #145, #147, #150, #152, #153, #156, #159, #160, #163).
