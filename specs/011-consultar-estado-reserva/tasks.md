@@ -49,7 +49,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores: API
 
-- [ ] T-11-07 Esquemas de la solicitud y la respuesta
+- [x] T-11-07 Esquemas de la solicitud y la respuesta
       Archivos: src/backend/adaptadores/entrada/api/esquemas.py
       Escenarios: CU11-E01, E10
       Depende de: T-11-01

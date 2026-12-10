@@ -8,8 +8,13 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from nucleo.dominio.evento import EstadoEvento
 from nucleo.dominio.pago import EstadoPago
+from nucleo.dominio.reserva import EstadoReserva
 from nucleo.puertos.entrada.cancelar_evento import ResumenCancelacion
 from nucleo.puertos.entrada.consultar_cartelera import EventoEnCartelera
+from nucleo.puertos.entrada.consultar_estado_reserva import (
+    EstadoDeReserva,
+    SolicitudEstadoReserva,
+)
 from nucleo.puertos.entrada.pagar_reserva import ResultadoPagarReserva, SolicitudPagarReserva
 from nucleo.puertos.entrada.procesar_confirmacion_pago import ResultadoConfirmacion
 from nucleo.puertos.entrada.publicar_evento import EventoPublicado
@@ -225,3 +230,39 @@ class EsquemaResumenCancelacion(BaseModel):
     @classmethod
     def desde_dto(cls, resumen: ResumenCancelacion) -> Self:
         return cls.model_validate(asdict(resumen))
+
+
+# --- CU-11 Consultar el estado de la reserva y del pago ---
+
+
+class EsquemaSolicitudEstadoReserva(BaseModel):
+    reserva_id: Entero
+    documento: TextoObligatorio
+
+    def a_dto(self) -> SolicitudEstadoReserva:
+        return SolicitudEstadoReserva(**self.model_dump())
+
+
+class EsquemaUltimoPago(BaseModel):
+    estado: EstadoPago
+    referencia: str | None
+    motivo: str | None
+
+
+class EsquemaEstadoDeReserva(BaseModel):
+    """pago es null si la reserva todavía no tiene ninguno."""
+
+    reserva_id: int
+    evento: str
+    fecha: date
+    hora_inicio: time
+    localidad: str
+    cantidad: int
+    monto: int
+    estado: EstadoReserva
+    vence_en: datetime
+    pago: EsquemaUltimoPago | None
+
+    @classmethod
+    def desde_dto(cls, estado: EstadoDeReserva) -> Self:
+        return cls.model_validate(asdict(estado))
