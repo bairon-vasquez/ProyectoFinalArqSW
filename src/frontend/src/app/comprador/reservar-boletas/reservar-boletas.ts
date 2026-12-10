@@ -78,7 +78,11 @@ export class ReservarBoletas {
 
   /** La pantalla de pago recibe el resumen en el estado de navegación y solo lo muestra. */
   protected irAPagar(reserva: ReservaCreada): void {
-    const resumen: ResumenReserva = { monto: reserva.monto, venceEn: reserva.vence_en };
+    const resumen: ResumenReserva = {
+      monto: reserva.monto,
+      venceEn: reserva.vence_en,
+      avisoTarifaGeneral: reserva.aviso_tarifa_general,
+    };
     void this.router.navigate(['/comprador/pagar', reserva.reserva_id], { state: resumen });
   }
 }

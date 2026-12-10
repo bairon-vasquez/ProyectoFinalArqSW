@@ -64,7 +64,7 @@ Las dos pasarelas implementan `iniciar_pago` con el mismo contrato y responden s
 
 El script de datos (TEC-07) debe incluir compradores de prueba para los tres resultados y los mismos documentos en los archivos de respuestas de A y B.
 
-**Frontend:** Pantalla de pago en `comprador/`: resumen de la reserva (monto y vencimiento) y botón para pagar. Muestra el resultado (aprobado, rechazado con su motivo, o pendiente con el aviso de esperar) y los errores de la tabla de errores con el mensaje que devuelve la API. No calcula montos ni valida plazos (checklist 3.4).
+**Frontend:** Pantalla de pago en `comprador/`: resumen de la reserva (monto y vencimiento), el aviso de tarifa general si el SIA no verificó al comprador (EAC-06) y botón para pagar. Muestra el resultado (aprobado, rechazado con su motivo, o pendiente con el aviso de esperar) y los errores de la tabla de errores con el mensaje que devuelve la API. No calcula montos ni valida plazos (checklist 3.4).
 
 ## Flujo
 
