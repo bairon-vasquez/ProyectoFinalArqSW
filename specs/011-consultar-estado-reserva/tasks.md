@@ -75,7 +75,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Frontend
 
-- [ ] T-11-11 Cliente de la API: consultar el estado
+- [x] T-11-11 Cliente de la API: consultar el estado
       Archivos: src/frontend/src/app/api/reservas-api.ts
       Escenarios: CU11-E12
       Depende de: T-11-08
