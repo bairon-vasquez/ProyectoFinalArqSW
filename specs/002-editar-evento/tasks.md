@@ -15,7 +15,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU02-E01 a E05, E08
       Depende de: ninguna
       Responsable: Bairon Vásquez · Estimación: 0,5 h
-- [ ] T-02-02 Puerto de entrada `EditarEvento` con su DTO
+- [x] T-02-02 Puerto de entrada `EditarEvento` con su DTO
       Archivos: src/backend/nucleo/puertos/entrada/editar_evento.py
       Escenarios: CU02-E01, E02
       Depende de: ninguna
