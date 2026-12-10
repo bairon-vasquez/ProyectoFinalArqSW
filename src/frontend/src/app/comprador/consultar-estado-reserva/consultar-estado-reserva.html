@@ -1,0 +1,59 @@
+<main>
+  <h1>Consultar mi reserva</h1>
+
+  <form [formGroup]="formulario" (ngSubmit)="consultar()">
+    <p>
+      <label for="reservaId">Número de la reserva</label>
+      <input id="reservaId" type="number" formControlName="reservaId" />
+    </p>
+    <p>
+      <label for="documento">Documento</label>
+      <input id="documento" type="text" formControlName="documento" />
+    </p>
+    <button type="submit" [disabled]="consultando()">
+      {{ consultando() ? 'Consultando…' : 'Consultar' }}
+    </button>
+  </form>
+
+  @if (estado(); as reserva) {
+    <section role="status">
+      <h2>Reserva {{ reserva.reserva_id }}: {{ reserva.estado }}</h2>
+      <dl>
+        <dt>Evento</dt>
+        <dd>
+          {{ reserva.evento }},
+          {{
+            reserva.fecha + 'T' + reserva.hora_inicio
+              | date: 'dd/MM/yyyy, h:mm a' : undefined : 'es-CO'
+          }}
+        </dd>
+        <dt>Localidad</dt>
+        <dd>{{ reserva.localidad }}</dd>
+        <dt>Boletas</dt>
+        <dd>{{ reserva.cantidad }}</dd>
+        <dt>Monto</dt>
+        <dd>{{ reserva.monto | currency: 'COP' : 'symbol-narrow' : '1.0-0' : 'es-CO' }}</dd>
+        @if (reserva.estado === 'vigente') {
+          <dt>La reserva vence</dt>
+          <dd>{{ reserva.vence_en | date: 'dd/MM/yyyy, h:mm a' : undefined : 'es-CO' }}</dd>
+        }
+      </dl>
+
+      @if (reserva.pago; as pago) {
+        <p>Estado del pago: {{ pago.estado }}</p>
+        @if (pago.referencia) {
+          <p>Referencia: {{ pago.referencia }}</p>
+        }
+        @if (pago.motivo) {
+          <p>Motivo: {{ pago.motivo }}</p>
+        }
+      } @else {
+        <p>Esta reserva todavía no tiene un pago.</p>
+      }
+    </section>
+  }
+
+  @if (error(); as mensaje) {
+    <p role="alert">{{ mensaje }}</p>
+  }
+</main>

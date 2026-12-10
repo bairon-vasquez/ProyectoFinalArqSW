@@ -167,7 +167,7 @@ Cada caso de uso tiene tres piezas:
 - **El adaptador de entrada**, que solo conoce el puerto. `arranque.py` le entrega el servicio.
 
 **Los llama `rutas_admin`:**
-- `RegistrarEvento`, `EditarEvento` y `PublicarEvento` (CU-01 a CU-03). Usan los repositorios y `UnidadDeTrabajo`; `RegistrarEvento` y `PublicarEvento` usan además `Reloj` para rechazar un evento ya iniciado.
+- `RegistrarEvento`, `EditarEvento` y `PublicarEvento` (CU-01 a CU-03). Usan los repositorios y `UnidadDeTrabajo`; los tres usan además `Reloj` para rechazar un evento ya iniciado.
 - `CancelarEvento` (CU-04). Además usa `PasarelaPago` y `ServicioMensajeria`.
 
 CU-12 (acceder a la administración) no tiene puerto de entrada ni servicio: `rutas_admin` verifica la clave de administración, que `arranque.py` lee del `.env` y le entrega ([ADR-008](../adr/ADR-008-acceso-organizador.md)). El núcleo no cambia.
