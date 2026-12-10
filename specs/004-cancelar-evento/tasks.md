@@ -153,7 +153,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Validación
 
-- [ ] T-04-24 Validar los escenarios y llenar `validacion.md`, con una base temporal fuera del repositorio
+- [x] T-04-24 Validar los escenarios y llenar `validacion.md`, con una base temporal fuera del repositorio
       Archivos: specs/004-cancelar-evento/validacion.md
       Escenarios: CU04-E01 a E21
       Depende de: T-04-20, T-04-23, T-09-12
