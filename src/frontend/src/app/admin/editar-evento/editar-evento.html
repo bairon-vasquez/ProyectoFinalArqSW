@@ -1,0 +1,66 @@
+<main>
+  <h1>Editar evento {{ eventoId }}</h1>
+
+  <p><a routerLink="/admin/borradores">Volver a los borradores</a></p>
+
+  @if (guardado(); as evento) {
+    <p role="status">Cambios guardados: {{ evento.nombre }}.</p>
+  }
+
+  @if (error(); as mensaje) {
+    <p role="alert">{{ mensaje }}</p>
+  }
+
+  @if (clave() && cargado()) {
+    <form [formGroup]="formulario" (ngSubmit)="guardar()">
+      <p>
+        <label for="nombre">Nombre del evento</label>
+        <input id="nombre" type="text" formControlName="nombre" />
+      </p>
+      <p>
+        <label for="fecha">Fecha</label>
+        <input id="fecha" type="date" formControlName="fecha" />
+      </p>
+      <p>
+        <label for="hora_inicio">Hora de inicio</label>
+        <input id="hora_inicio" type="time" formControlName="hora_inicio" />
+      </p>
+      <p>
+        <label for="lugar">Lugar</label>
+        <input id="lugar" type="text" formControlName="lugar" />
+      </p>
+
+      <div formArrayName="localidades">
+        @for (localidad of localidades.controls; track localidad; let indice = $index) {
+          <fieldset [formGroupName]="indice">
+            <legend>Localidad {{ indice + 1 }}</legend>
+            <p>
+              <label [for]="'localidad-nombre-' + indice">Nombre</label>
+              <input [id]="'localidad-nombre-' + indice" type="text" formControlName="nombre" />
+            </p>
+            <p>
+              <label [for]="'localidad-aforo-' + indice">Aforo</label>
+              <input [id]="'localidad-aforo-' + indice" type="number" formControlName="aforo" />
+            </p>
+            <p>
+              <label [for]="'localidad-precio-' + indice">Precio (COP)</label>
+              <input [id]="'localidad-precio-' + indice" type="number" formControlName="precio" />
+            </p>
+            <button type="button" (click)="quitarLocalidad(indice)">
+              Quitar localidad {{ indice + 1 }}
+            </button>
+          </fieldset>
+        }
+      </div>
+      <p>
+        <button type="button" (click)="agregarLocalidad()">Agregar localidad</button>
+      </p>
+
+      <button type="submit" [disabled]="enviando()">
+        {{ enviando() ? 'Guardando…' : 'Guardar cambios' }}
+      </button>
+    </form>
+  } @else if (clave() && !error()) {
+    <p>Cargando el evento…</p>
+  }
+</main>
