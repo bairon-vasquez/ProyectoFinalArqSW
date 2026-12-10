@@ -93,7 +93,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Validación
 
-- [ ] T-11-14 Validar los escenarios y llenar `validacion.md`, con una base temporal fuera del repositorio
+- [x] T-11-14 Validar los escenarios y llenar `validacion.md`, con una base temporal fuera del repositorio
       Archivos: specs/011-consultar-estado-reserva/validacion.md
       Escenarios: CU11-E01 a E12
       Depende de: T-11-10, T-11-13
