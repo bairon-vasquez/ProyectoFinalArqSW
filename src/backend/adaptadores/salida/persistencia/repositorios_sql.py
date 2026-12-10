@@ -15,6 +15,7 @@ from adaptadores.salida.persistencia.mapeadores import (
     comprador_a_dominio,
     evento_a_dominio,
     evento_a_modelo,
+    localidad_a_modelo,
     pago_a_dominio,
     pago_a_modelo,
     reserva_a_dominio,
@@ -107,6 +108,21 @@ class RepositorioEventosSQL(RepositorioEventos):
         sesion = self._unidad_de_trabajo.sesion
         sesion.get_one(EventoModelo, evento.id).estado = evento.estado
         sesion.flush()
+
+    def reemplazar(self, evento: Evento) -> Evento:
+        sesion = self._unidad_de_trabajo.sesion
+        modelo = sesion.get_one(EventoModelo, evento.id)
+        modelo.nombre = evento.nombre
+        modelo.fecha = evento.fecha
+        modelo.hora_inicio = evento.hora_inicio
+        modelo.lugar = evento.lugar
+        # Primero se borran las anteriores: un nombre que se conserva chocaría con la
+        # restricción de nombre único por evento.
+        modelo.localidades.clear()
+        sesion.flush()
+        modelo.localidades.extend(localidad_a_modelo(loc) for loc in evento.localidades)
+        sesion.flush()
+        return evento_a_dominio(modelo)
 
     def listar_borradores(self) -> list[Evento]:
         """En el orden en que se registraron, con las localidades leídas en una sola consulta."""

@@ -28,7 +28,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
 
 ## Adaptadores: persistencia
 
-- [ ] T-02-04 Implementar `reemplazar`, borrando las localidades anteriores antes de insertar
+- [x] T-02-04 Implementar `reemplazar`, borrando las localidades anteriores antes de insertar
       Archivos: src/backend/adaptadores/salida/persistencia/repositorios_sql.py (`RepositorioEventosSQL`)
       Escenarios: CU02-E01, E02
       Depende de: T-02-03
