@@ -59,7 +59,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md). Cada tarea toca una sola c
       Escenarios: CU11-E01, E09, E10
       Depende de: T-11-07
       Responsable: Bairon Vásquez · Estimación: 0,25 h
-- [ ] T-11-09 Parámetro `consultar_estado` en `crear_aplicacion`
+- [x] T-11-09 Parámetro `consultar_estado` en `crear_aplicacion`
       Archivos: src/backend/adaptadores/entrada/api/aplicacion.py
       Escenarios: CU11-E01
       Depende de: T-11-08
